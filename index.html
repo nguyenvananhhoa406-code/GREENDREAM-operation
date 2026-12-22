@@ -860,15 +860,9 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
           <div class="card">
             <div class="lbl">Nhân sự</div>
             <p style="font-size:12.5px;color:var(--ink-2);margin:-2px 0 10px">
-              Thêm người, sửa lương và thông tin ở Google Sheet, tab Nhân sự. App tự đọc lại.</p>
+              Thêm người và sửa thông tin ở tab Nhân sự trong sheet. App tự đọc lại.</p>
             <div id="staff"></div>
-            <div class="fr" style="margin-top:12px">
-              <a class="btn" href="https://docs.google.com/spreadsheets/d/1VzzjLeymlF2iHN8yM6CRmWgID0uOQhshm3JE0gYCDBE/edit" target="_blank" rel="noopener">Mở sheet Nhân sự</a>
-              <button class="btn" id="st-tai">Tải lại từ sheet</button>
-            </div>
             <p id="st-tt" style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0"></p>
-            <p style="font-size:11.5px;color:var(--ink-3);margin:6px 0 0">
-              Mã PIN chấm công không nằm trong sheet: lần đầu nhân viên đăng nhập ở mục Chấm công sẽ tự đặt.</p>
           </div>
         </div>
       </div>
@@ -3203,15 +3197,15 @@ function renderShift(){
        <td class="num"><button class="btn sm" data-sx="${esc(s.id)}">Xoá</button></td></tr>`;
     }).join("")+"</tbody></table>":'<div class="empty">Chưa có ca nào.</div>';
   $("#shifts").querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{
-    S.shifts=S.shifts.filter(x=>x.id!==b.dataset.sx);renderShift();xoa("shifts/"+b.dataset.sx);});
+    const sh=S.shifts.find(x=>x.id===b.dataset.sx);
+    S.shifts=S.shifts.filter(x=>x.id!==b.dataset.sx);renderShift();xoa("shifts/"+b.dataset.sx);
+    if(sh)guiSheet({action:"xoaca",id:sh.id,nhanVien:sh.staff});});
 
   $("#staff").innerHTML=S.staff.length?S.staff.map(p=>
     `<div class="mrow" style="gap:8px"><div class="nm">${esc(p.ten)}
        <small>${[p.vaiTro,p.loai,p.sdt].filter(Boolean).map(esc).join(" · ")||"—"} · ${
-         p.coTaiKhoan?esc(p.quyen||"Nhân viên"):'<span style="color:var(--crit)">chưa có tài khoản</span>'}</small></div>
-     <b style="white-space:nowrap;font-size:13px">${p.luong?esc(tienVN(p.luong))+"/giờ":
-       '<span style="color:var(--crit)">chưa có lương</span>'}</b></div>`).join("")
-    :'<div class="empty" style="padding:14px">Chưa có ai. Thêm tên ở tab Nhân sự trong sheet rồi bấm Tải lại.</div>';
+         p.coTaiKhoan?esc(p.quyen||"Nhân viên"):'<span style="color:var(--crit)">chưa có tài khoản</span>'}</small></div></div>`).join("")
+    :'<div class="empty" style="padding:14px">Chưa có ai. Thêm tên ở tab Nhân sự trong sheet, app tự đọc lại.</div>';
 
   /* Tai khoan, mat khau, quyen dat o sheet Nhan su — app khong giu mat khau. */
 }
@@ -3504,7 +3498,6 @@ function bind(){
   document.querySelectorAll(".nb[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 
-  $("#st-tai").onclick=()=>docNhanSu(true);
 
   $("#cg-out").onclick=()=>dangXuat();
   $("#dx-btn").onclick=()=>dangXuat();
