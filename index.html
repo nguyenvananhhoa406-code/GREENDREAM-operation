@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Xanh Mơ">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
@@ -634,7 +634,9 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
 .dn[hidden],.nb[hidden],.srow[hidden],.tb[hidden],.grp[hidden]{display:none!important}
 .dn{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .dn-the{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 24px 22px}
-.dn-the .mark{margin-bottom:14px}
+.dn-the .mark{margin-bottom:14px;width:64px;height:64px;border-radius:16px}
+.mark img,.mk img{width:100%;height:100%;display:block;border-radius:inherit;object-fit:cover}
+.mark,.mk{overflow:hidden}
 .dn-the h1{font-size:24px;margin:0 0 4px}
 .dn-the p{color:var(--ink-2);font-size:13.5px;margin:0 0 18px;line-height:1.45}
 .dn-the label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:10px 0 5px}
@@ -650,7 +652,7 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
 <!-- ============ ĐĂNG NHẬP ============ -->
 <div class="dn" id="dn">
   <form class="dn-the" id="dn-form" autocomplete="on">
-    <span class="mark">XM</span>
+    <span class="mark"><img src="icon-192.png?v=2" alt="greendream"></span>
     <h1>Xanh Mơ</h1>
     <p>Đăng nhập bằng tài khoản quản lý cấp cho bạn.</p>
     <label for="dn-tk">Tài khoản</label>
@@ -664,13 +666,13 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
 </div>
 
 <div class="topbar glass" id="topbar" aria-hidden="true">
-  <span class="mk">XM</span><b id="tb-title">Bếp</b>
+  <span class="mk"><img src="icon-192.png?v=2" alt="greendream"></span><b id="tb-title">Bếp</b>
 </div>
 
 <div class="app">
   <nav class="nav">
     <div class="brand">
-      <span class="mark">XM</span>
+      <span class="mark"><img src="icon-192.png?v=2" alt="greendream"></span>
       <span><b>Xanh Mơ</b><small>Vận hành quán</small></span>
     </div>
 
