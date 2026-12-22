@@ -481,8 +481,6 @@ tbody tr:first-child td{border-top:0}
 .srow:active{transform:scale(.975);background:var(--sunk)}
 .srow svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;
   stroke-linecap:round;stroke-linejoin:round;color:var(--accent);flex:none}
-.srow .lk{margin-left:auto;display:inline-flex}
-.srow .lk svg{width:15px;height:15px;color:var(--ink-3);opacity:.6}
 @keyframes fin{from{opacity:0}to{opacity:1}}
 @keyframes sup{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @media (min-width:1000px){.sheet,.sheetbg{display:none!important}}
@@ -496,12 +494,165 @@ tbody tr:first-child td{border-top:0}
 @media (min-width:1000px){.toast{bottom:26px}}
 @keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.94)}
                to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.stack[hidden]{display:none}
+
+/* ---- Menu, gio, hoa don ---- */
+#b-tabs{overflow-x:auto;scrollbar-width:none}
+#b-tabs::-webkit-scrollbar{display:none}
+#b-tabs button{white-space:nowrap;flex:1 0 auto}
+.mnnhom{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.mnnhom::-webkit-scrollbar{display:none}
+.mnnhom .chip{white-space:nowrap;cursor:pointer;border:0}
+.mnluoi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:640px){.mnluoi{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}}
+.mnc{background:var(--surface);border-radius:18px;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04);
+  transition:transform .15s var(--ease)}
+.mnc:active{transform:scale(.98)}
+.mnimg{aspect-ratio:1/1;background:var(--sunk);display:grid;place-items:center;overflow:hidden}
+.mnimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mnimg span{font-size:34px;font-weight:700;color:var(--ink-3)}
+.mnb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.mnt{font-size:14px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.mnm{font-size:11.5px;color:var(--ink-3)}
+.mnf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.mnf b{font-size:14px}
+.mnadd{width:34px;height:34px;border-radius:99px;border:0;background:var(--accent,#EEFC80);
+  color:#202A14;font-size:21px;font-weight:600;cursor:pointer;line-height:1}
+.mngio{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:20;
+  display:flex;justify-content:space-between;align-items:center;width:100%;border:0;
+  padding:15px 20px;border-radius:16px;background:#202A14;color:#EEFC80;font-size:15px;
+  cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mngio[hidden]{display:none}
+@media (min-width:1000px){.mngio{bottom:18px}}
+.mnmodal{position:fixed;inset:0;z-index:60;background:rgba(20,26,12,.45);
+  display:flex;align-items:flex-end;justify-content:center}
+.mnmodal[hidden]{display:none}
+@media (min-width:640px){.mnmodal{align-items:center}}
+.mnbox{position:relative;background:var(--bg);width:100%;max-width:560px;max-height:92vh;
+  border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:640px){.mnbox{border-radius:22px}}
+.mnbody{overflow-y:auto;flex:1}
+.mnhero{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mnx{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:99px;
+  border:0;background:rgba(255,255,255,.92);font-size:16px;cursor:pointer}
+.mntp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mntp span{background:var(--surface);border-radius:10px;padding:7px 10px;font-size:13.5px}
+.mntc{margin-top:16px}
+.mntc .lbl span{font-weight:400;text-transform:none;color:var(--ink-3)}
+.mnop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:var(--surface);margin-top:6px;cursor:pointer;font-size:14px}
+.mnop.on{outline:2px solid #587929}
+.mnop input{accent-color:#587929;width:18px;height:18px;flex:none}
+.mnop span{flex:1}
+.mnop b{font-weight:600;font-size:13px;color:var(--ink-2)}
+.mnfoot{display:flex;gap:10px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--bg)}
+.step{display:inline-flex;align-items:center;gap:12px;background:var(--surface);border-radius:99px;padding:4px}
+.step button{width:36px;height:36px;border-radius:99px;border:0;background:var(--sunk);font-size:18px;cursor:pointer}
+.step b{min-width:18px;text-align:center}
+.step.sm button{width:28px;height:28px;font-size:15px}
+.mnth{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
+.mntong{margin-top:16px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.mntong div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.mntong .big{font-size:17px;font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.ctchon{display:flex;flex-wrap:wrap;gap:6px}
+.ctchon .chip{cursor:pointer;border:0}
+.toast{pointer-events:none}
+
+/* ---- Lich tong theo thang ---- */
+.lt-cuon{overflow-x:auto;margin:4px -4px 0;padding:0 4px 4px}
+.lt{display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));min-width:756px;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lt-th{background:#587929;color:#fff;font-weight:700;font-size:12.5px;text-align:center;padding:8px 0;letter-spacing:.04em}
+.lt-o{min-height:112px;padding:7px 7px 9px;border-top:1px solid var(--line);border-left:1px solid var(--line);
+  background:var(--surface);display:flex;flex-direction:column;gap:5px}
+.lt-o:nth-child(7n+1){border-left:0}
+.lt-o.qua{opacity:.55;min-height:0}
+.lt-o.nay{background:#F7FBD6;box-shadow:inset 0 0 0 2px #A2C237}
+.lt-n{font-size:12px;font-weight:700;color:var(--ink-2)}
+.lt-ca{font-size:11.5px;line-height:1.35;background:var(--sunk);border-radius:8px;padding:5px 6px;
+  border-left:3px solid #587929}
+.lt-ca.pt{border-left-color:#E8A85C}
+.lt-ca span{color:var(--ink-3);font-size:10.5px}
+.lt-ca i{font-style:normal}
+.lt-ca i.toi{font-weight:700;color:#3E6A0F;text-decoration:underline}
+.lt-ca.trong{background:transparent;border-left-color:var(--line);color:var(--ink-3)}
+.lt-ca.thieu{background:#FDECEC;border-left-color:#C0392B}
+.lt-ca .th{display:inline-block;margin-left:4px;color:#A52A1E;font-weight:700;font-size:10.5px}
+.lt-ca em{font-style:normal;color:#B5651D;font-size:10.5px}
+.lt-o.ngoai{background:var(--sunk);min-height:0}
+.lt-o.qua .lt-n{color:var(--ink-3);font-weight:500}
+.lt-dau{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lt-nut{display:flex;gap:6px;align-items:center}
+.lt-nut button{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:34px;height:30px;
+  font-size:16px;cursor:pointer;color:var(--ink)}
+.lt-nut button:disabled{opacity:.35;cursor:default}
+.lt-nut b{font-size:13.5px;min-width:104px;text-align:center}
+.lt-che{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-right:6px}
+.lt-che button{border:0;background:var(--surface);padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink-2);width:auto;height:auto}
+.lt-che button.on{background:#587929;color:#fff;font-weight:700}
+.lt-o .lt-thu{display:none}
+.lt-nhom{min-width:0}
+/* ---- Lich ranh ---- */
+.rn{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.rn:first-of-type{border-top:0}
+.rn-d{width:74px;flex:none;font-weight:700;font-size:13.5px;padding-top:6px}
+.rn-d small{display:block;font-weight:500;font-size:11px;color:#3E6A0F}
+.rn-d small.cho{color:#B5651D}
+.rn-c{display:flex;flex-wrap:wrap;gap:6px}
+.rn-c button.chip{border:1px solid var(--line)}
+.rn-c button.chip.nghi.on{background:var(--sunk);color:var(--ink-2);border-color:var(--line)}
+.rn.qua{opacity:.45}
+.rn-nut{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.lt.tuan .lt-o{min-height:140px}
+.lt.tuan .lt-o.qua{min-height:0}
+@media (max-width:700px){
+  .lt.tuan{grid-template-columns:1fr;min-width:0}
+  .lt.tuan .lt-th{display:none}
+  .lt.tuan .lt-o{min-height:0}
+  .lt.tuan .lt-o .lt-thu{display:inline}
+  .lt.tuan .lt-o:not(.qua){display:grid;grid-template-columns:1fr 1fr;column-gap:6px}
+  .lt.tuan .lt-o:not(.qua) .lt-n{grid-column:1/-1}
+  .lt-dau{flex-wrap:wrap}
+}
+
+/* ---- Dang nhap ---- */
+body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,body.chua-dn .sheetbg{display:none!important}
+.dn[hidden],.nb[hidden],.srow[hidden],.tb[hidden],.grp[hidden]{display:none!important}
+.dn{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.dn-the{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 24px 22px}
+.dn-the .mark{margin-bottom:14px}
+.dn-the h1{font-size:24px;margin:0 0 4px}
+.dn-the p{color:var(--ink-2);font-size:13.5px;margin:0 0 18px;line-height:1.45}
+.dn-the label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:10px 0 5px}
+.dn-the input{width:100%;font-size:16px;padding:12px 13px}
+.dn-the .btn{width:100%;margin-top:16px;padding:13px;font-size:15px}
+.ai-box{margin:0 8px 8px;padding:10px 12px;border-radius:14px;background:var(--sunk);font-size:13px}
+.ai-box b{display:block;font-size:13.5px}
+.ai-box small{display:block;color:var(--ink-3);font-size:11.5px;margin:1px 0 8px}
 </style>
 </head>
-<body>
+<body class="chua-dn">
+
+<!-- ============ ĐĂNG NHẬP ============ -->
+<div class="dn" id="dn">
+  <form class="dn-the" id="dn-form" autocomplete="on">
+    <span class="mark">XM</span>
+    <h1>Xanh Mơ</h1>
+    <p>Đăng nhập bằng tài khoản quản lý cấp cho bạn.</p>
+    <label for="dn-tk">Tài khoản</label>
+    <input id="dn-tk" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="dn-mk">Mật khẩu</label>
+    <input id="dn-mk" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn pri" id="dn-go" type="submit">Đăng nhập</button>
+    <div class="lockerr" id="dn-loi" role="alert"></div>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:8px 0 0">Chưa có tài khoản hoặc quên mật khẩu thì hỏi quản lý.</p>
+  </form>
+</div>
 
 <div class="topbar glass" id="topbar" aria-hidden="true">
-  <span class="mk">XM</span><b id="tb-title">Trang chủ</b>
+  <span class="mk">XM</span><b id="tb-title">Bếp</b>
 </div>
 
 <div class="app">
@@ -511,109 +662,27 @@ tbody tr:first-child td{border-top:0}
       <span><b>Xanh Mơ</b><small>Vận hành quán</small></span>
     </div>
 
-    <button class="nb" data-v="home" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Trang chủ</span></button>
 
     <div class="grp">Dự án</div>
-    <button class="nb" data-v="duan"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Marketing</span><span class="lock" data-lk><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></button>
+    <button class="nb" data-v="duan"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Marketing</span></button>
 
     <div class="grp">Vận hành</div>
-    <button class="nb" data-v="kitchen"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v4M9 5v2M15 5v2"/><path d="M5 20h14"/></svg><span>Bếp</span></button>
-    <button class="nb" data-v="sale"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.7L14 21l-2-1.7L10 21l-2.5-1.7L5 21z"/><path d="M9 8h6M9 12h6"/></svg><span>Bán hàng</span></button>
+    <button class="nb" data-v="cong"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 14l2.5 2.5L16 11"/></svg><span>Chấm công</span></button>
+    <button class="nb" data-v="kitchen" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v4M9 5v2M15 5v2"/><path d="M5 20h14"/></svg><span>Bếp</span></button>
     <button class="nb" data-v="cyo"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M2 16h20M6 12V8M12 12V6M18 12V9"/></svg><span>Tự chọn món</span></button>
     <button class="nb" data-v="shift"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ca làm</span></button>
     <button class="nb" data-v="perf"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Hiệu năng</span></button>
 
     <div class="navsp"></div>
+    <div class="ai-box"><b id="ai-ten"></b><small id="ai-quyen"></small>
+      <button class="btn sm" id="dx-btn" type="button">Đăng xuất</button></div>
     <button class="nb" id="theme-btn" style="margin-bottom:2px">
       <span id="theme-ic"></span><span id="theme-tx">Chế độ tối</span></button>
     <div class="navft">khỏe tự nhiên,<br>sống tự do</div>
   </nav>
 
   <main class="main">
-    <!-- ============ TRANG CHỦ ============ -->
-    <section id="v-home">
-      <div class="hd">
-        <div><h1 id="h-hi">Chào buổi sáng</h1><p id="h-sub"></p></div>
-      </div>
-      <div class="stack">
-        <div class="tiles" id="tiles"></div>
-
-        <div class="g2">
-          <div class="stack">
-            <div class="card">
-              <div class="lbl">Thời tiết ngoài kia</div>
-              <div class="wx" id="wx"></div>
-              <p style="font-size:11.5px;color:var(--ink-3);margin:9px 0 0">
-                Nhìn ra cửa rồi bấm. Cả quán thấy chung lựa chọn này.</p>
-            </div>
-            <div class="card">
-              <div class="lbl">Công việc phải xong hôm nay</div>
-              <div class="tw"><div id="tasks"></div></div>
-              <div class="fr" style="margin-top:12px">
-                <div class="fl"><label for="t-name">Việc mới</label>
-                  <input type="text" id="t-name" placeholder="Ví dụ: sơ chế rau cho ca chiều"></div>
-                <div class="fl" style="max-width:130px"><label for="t-who">Giao cho</label>
-                  <select id="t-who"></select></div>
-                <div class="fl" style="max-width:120px"><label for="t-pri">Ưu tiên</label>
-                  <select id="t-pri"><option value="cao">Cao</option>
-                    <option value="tb" selected>Trung bình</option>
-                    <option value="thap">Thấp</option></select></div>
-                <button class="btn pri" id="t-add">Thêm</button>
-              </div>
-            </div>
-            <div class="card">
-              <div class="lbl">Checklist vào ca</div>
-              <div class="fr" style="margin-bottom:10px">
-                <div class="fl"><label for="ck-who">Ai đang vào ca</label>
-                  <select id="ck-who"></select></div>
-              </div>
-              <div id="checklist"></div>
-            </div>
-          </div>
-
-          <div class="stack">
-            <div class="card">
-              <div class="lbl">Cảnh báo bếp</div>
-              <div id="alerts"></div>
-            </div>
-            <div class="card">
-              <div class="lbl">Bán hàng hôm nay</div>
-              <div id="h-ban"></div>
-            </div>
-            <div class="card">
-              <div class="lbl">Hôm nay ai làm</div>
-              <div id="ai-lam"></div>
-            </div>
-            <div class="card">
-              <div class="lbl">Nhân sự gửi lên</div>
-              <div id="notices"></div>
-              <div class="fr" style="margin-top:11px">
-                <div class="fl"><label for="n-txt">Báo lên quản lý</label>
-                  <input type="text" id="n-txt" placeholder="Ví dụ: hết rau xà lách, cần nhập gấp"></div>
-                <button class="btn" id="n-add">Gửi</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ KHOÁ ============ -->
-    <section id="v-lock" hidden>
-      <div class="lock">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h2>Khu vực dự án</h2>
-        <p>Phần marketing chỉ dành cho quản lý. Nhập mã để vào.</p>
-        <div class="row">
-          <input type="password" id="pin" inputmode="numeric" maxlength="8" placeholder="••••">
-          <button class="btn pri" id="pin-go">Vào</button>
-        </div>
-        <div class="lockerr" id="pin-err"></div>
-        <p style="font-size:11px;color:var(--ink-3);margin-top:14px">
-          Lần đầu chưa đặt mã thì gõ mã bất kỳ, nó sẽ thành mã của quán.</p>
-      </div>
-    </section>
-
+    
     <!-- ============ DỰ ÁN · MARKETING ============ -->
     <section id="v-duan" hidden>
       <div class="hd">
@@ -723,18 +792,34 @@ tbody tr:first-child td{border-top:0}
     <!-- ============ BẾP ============ -->
     <section id="v-kitchen" hidden>
       <div class="hd">
-        <div><h1>Bếp</h1><p>Tắt món hết nguyên liệu. Gợi ý content sẽ tự tránh món đó.</p></div>
+        <div><h1>Bếp</h1><p>Menu theo Grab · chọn món để xem công thức, thêm vào giỏ và xuất hoá đơn.</p></div>
       </div>
-      <div class="stack">
-        <div class="g2">
-          <div class="card"><div class="lbl">Món đang bán</div><div id="menu"></div></div>
-          <div class="card">
-            <div class="lbl">11 loại sốt</div>
+      <div class="tabs" id="b-tabs" style="margin-bottom:16px">
+        <button data-bt="nay" aria-current="true">Menu</button>
+        <button data-bt="ca">Quy trình ca</button>
+        <button data-bt="soche">Sơ chế</button>
+        <button data-bt="congthuc">Công thức</button>
+        <button data-bt="phieu">Phiếu sơ chế</button>
+        <button data-bt="kho">Sốt & nguyên liệu</button>
+      </div>
+
+      <div class="stack" id="b-nay">
+        <div class="card">
+          <div class="fl"><label for="mn-tim">Tìm món</label>
+            <input type="text" id="mn-tim" placeholder="Ví dụ: salmon, quinoa, latte"></div>
+          <div class="mnnhom" id="mn-nhom"></div>
+        </div>
+        <div class="mnluoi" id="mn-luoi"></div>
+        <button class="mngio" id="mn-gio" hidden></button>
+      </div>
+
+      <div class="stack" id="b-kho" hidden>
+        <div class="card">
+            <div class="lbl">Sốt</div>
             <div id="sauces" style="display:flex;flex-wrap:wrap;gap:6px"></div>
             <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
-              Mỗi phần chuẩn 60ml. Bấm để đánh dấu sốt đã hết.</p>
+              Bấm để đánh dấu đã hết.</p>
           </div>
-        </div>
         <div class="card">
           <div class="lbl">Nhập nguyên liệu trong ngày</div>
           <div class="fr" style="margin:-4px 0 12px">
@@ -761,64 +846,63 @@ tbody tr:first-child td{border-top:0}
             <button class="btn pri" id="k-add">Thêm</button>
           </div>
         </div>
+      </div>
+
+      <div class="stack" id="b-ca" hidden>
         <div class="card">
-          <div class="lbl">Quy trình làm món</div>
-          <div id="recipes"></div>
+          <div class="fr" style="align-items:flex-end">
+            <div class="fl" style="max-width:190px"><label for="qt-ca">Ca</label>
+              <select id="qt-ca"><option value="sang">Ca sáng</option>
+                <option value="toi">Ca tối</option></select></div>
+            <span id="qt-dem" style="font-size:12.5px;color:var(--ink-2);
+              font-weight:600;padding-bottom:10px"></span>
+          </div>
+          <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
+            Tick theo thứ tự từ trên xuống. Việc đã tick lưu theo ngày, cả bếp thấy chung.</p>
         </div>
+        <div id="qt-ds"></div>
+        <div id="qt-catdo"></div>
+        <div id="qt-bg"></div>
+      </div>
+
+      <div class="stack" id="b-soche" hidden>
+        <div class="card">
+          <div class="fl"><label for="sc-tim">Tìm nguyên liệu</label>
+            <input type="text" id="sc-tim" placeholder="Ví dụ: quinoa, trứng, bò"></div>
+        </div>
+        <div id="sc-bang"></div>
+        <div id="sc-them"></div>
+      </div>
+
+      <div class="stack" id="b-congthuc" hidden>
+        <div class="card">
+          <p style="font-size:13px;color:var(--ink-2);margin:0">
+            Cân theo gram, không ước lượng · Dụng cụ phải khô hoàn toàn ·
+            Mỗi hũ một muôi riêng · Dán nhãn: tên – giờ làm – hạn</p>
+        </div>
+        <div class="card"><div class="lbl">Chọn món cần làm</div>
+          <div class="ctchon" id="ct-chon"></div></div>
+        <div id="ct-mot"></div>
+      </div>
+
+      <div class="stack" id="b-phieu" hidden>
+        <div class="card">
+          <div class="fr" style="align-items:flex-end">
+            <div class="fl" style="max-width:170px"><label for="ph-ngay">Ngày</label>
+              <input type="date" id="ph-ngay"></div>
+            <div class="fl" style="max-width:150px"><label for="ph-cu">Cữ</label>
+              <select id="ph-cu"><option value="sang">Sáng</option>
+                <option value="chieu">Chiều</option></select></div>
+            <span id="ph-dem" style="font-size:12.5px;color:var(--ink-2);
+              font-weight:600;padding-bottom:10px"></span>
+          </div>
+        </div>
+        <div id="ph-ds"></div>
+        <div id="ph-cuoi"></div>
       </div>
     </section>
 
-    <!-- ============ BÁN HÀNG ============ -->
-    <section id="v-sale" hidden>
-      <div class="hd">
-        <div><h1>Bán hàng</h1><p>Đưa số từ máy in hoá đơn vào đây. Bếp và hiệu năng tự tính theo.</p></div>
-      </div>
-      <div class="stack">
-        <div class="tiles" id="s-tiles"></div>
-
-        <div class="card">
-          <div class="lbl">Nhập số bán</div>
-          <div class="fr" style="margin:-4px 0 13px">
-            <div class="fl" style="max-width:170px"><label for="s-ngay">Ngày</label>
-              <input type="date" id="s-ngay"></div>
-            <button class="btn sm" id="s-clear">Xoá số ngày này</button>
-          </div>
-          <div class="tabs" id="s-tabs" style="margin-bottom:14px">
-            <button data-st="dan" aria-current="true">Dán bill</button>
-            <button data-st="file">File POS</button>
-            <button data-st="tay">Đếm tay</button>
-          </div>
-
-          <div id="s-dan">
-            <textarea id="s-txt" placeholder="Dán nguyên cuộn bill vào đây, hoặc dán bảng kê cuối ca in ra từ máy. Dán bao nhiêu bill một lượt cũng được."></textarea>
-            <div class="fr" style="margin-top:11px;align-items:center">
-              <button class="btn pri" id="s-doc">Đọc số</button>
-              <button class="btn" id="s-ai">Đọc bằng Claude</button>
-              <span class="hint" id="s-stat" hidden></span>
-            </div>
-            <p class="hint" style="margin:11px 0 0">Đọc xong sẽ hiện bảng để soát lại trước khi lưu. Dòng nào đọc sai thì sửa tay ở tab Đếm tay.</p>
-          </div>
-
-          <div id="s-file" hidden>
-            <input type="file" id="s-csv" accept=".csv,.txt,.tsv">
-            <p class="hint" style="margin:10px 0 0">Mở phần mềm bán hàng → Báo cáo → Bán theo món → xuất CSV rồi chọn file ở đây. Nếu chỉ xuất được Excel, mở file lên và Lưu thành .csv.</p>
-          </div>
-
-          <div id="s-tay" hidden></div>
-        </div>
-
-        <div class="g11">
-          <div class="card"><div class="lbl">Doanh thu 7 ngày</div><div id="s-chart"></div></div>
-          <div class="card"><div class="lbl">Bán được gì</div><div class="tw"><div id="s-top"></div></div></div>
-        </div>
-
-        <div class="card">
-          <div class="lbl">Máy in hoá đơn nối vào đây kiểu gì</div>
-          <div id="s-note"></div>
-        </div>
-      </div>
-    </section>
-
+    
     <!-- ============ TỰ CHỌN MÓN ============ -->
     <section id="v-cyo" hidden>
       <div class="hd">
@@ -860,6 +944,7 @@ tbody tr:first-child td{border-top:0}
         <div><h1>Ca làm</h1><p id="s-sub"></p></div>
       </div>
       <div class="stack">
+        <div id="lich-tong"></div>
         <div class="card">
           <div class="lbl">Lịch làm việc</div>
           <div class="fr" style="margin:-4px 0 12px;align-items:center">
@@ -883,19 +968,28 @@ tbody tr:first-child td{border-top:0}
           </div>
           <div class="card">
             <div class="lbl">Nhân sự</div>
+            <p style="font-size:12.5px;color:var(--ink-2);margin:-2px 0 10px">
+              Thêm người, sửa lương và thông tin ở Google Sheet, tab Nhân sự. App tự đọc lại.</p>
             <div id="staff"></div>
-            <div class="fr" style="margin-top:11px">
-              <div class="fl"><label for="st-name">Tên</label>
-                <input type="text" id="st-name" placeholder="Tên nhân viên"></div>
-              <div class="fl" style="max-width:120px"><label for="st-role">Vị trí</label>
-                <select id="st-role">
-                  <option>Bếp</option><option>Phục vụ</option>
-                  <option>Thu ngân</option><option>Marketing</option></select></div>
-              <button class="btn pri" id="st-add">Thêm</button>
+            <div class="fr" style="margin-top:12px">
+              <a class="btn" href="https://docs.google.com/spreadsheets/d/1VzzjLeymlF2iHN8yM6CRmWgID0uOQhshm3JE0gYCDBE/edit" target="_blank" rel="noopener">Mở sheet Nhân sự</a>
+              <button class="btn" id="st-tai">Tải lại từ sheet</button>
             </div>
+            <p id="st-tt" style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0"></p>
+            <p style="font-size:11.5px;color:var(--ink-3);margin:6px 0 0">
+              Mã PIN chấm công không nằm trong sheet: lần đầu nhân viên đăng nhập ở mục Chấm công sẽ tự đặt.</p>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ CHẤM CÔNG ============ -->
+    <section id="v-cong" hidden>
+      <div class="hd">
+        <div><h1>Chấm công</h1><p id="cg-sub"></p></div>
+        <button class="btn sm" id="cg-out">Đăng xuất</button>
+      </div>
+      <div class="stack" id="cg-body"></div>
     </section>
 
     <!-- ============ HIỆU NĂNG ============ -->
@@ -930,14 +1024,14 @@ tbody tr:first-child td{border-top:0}
         </div>
       </div>
     </section>
+    <div class="mnmodal" id="mn-modal" hidden></div>
   </main>
 </div>
 
 <nav class="tabbar glass" id="tabbar" aria-label="Điều hướng">
-  <button class="tb" data-tv="home"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Trang chủ</span></button>
-  <button class="tb" data-tv="sale"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.7L14 21l-2-1.7L10 21l-2.5-1.7L5 21z"/><path d="M9 8h6M9 12h6"/></svg><span>Bán hàng</span></button>
-  <button class="tb" data-tv="cyo"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M2 16h20M6 12V8M12 12V6M18 12V9"/></svg><span>Tự chọn</span></button>
   <button class="tb" data-tv="kitchen"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M12 3v4M9 5v2M15 5v2"/><path d="M5 20h14"/></svg><span>Bếp</span></button>
+  <button class="tb" data-tv="cong"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 14l2.5 2.5L16 11"/></svg><span>Chấm công</span></button>
+  <button class="tb" data-tv="cyo"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M2 16h20M6 12V8M12 12V6M18 12V9"/></svg><span>Tự chọn</span></button>
   <button class="tb" id="tb-more" aria-haspopup="true" aria-expanded="false">
     <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Thêm</span></button>
 </nav>
@@ -947,9 +1041,9 @@ tbody tr:first-child td{border-top:0}
   <div class="grab"></div>
   <button class="srow" data-sv="shift"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ca làm</button>
   <button class="srow" data-sv="perf"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hiệu năng</button>
-  <button class="srow" data-sv="duan"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Marketing
-    <span class="lk"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></button>
+  <button class="srow" data-sv="duan"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Marketing</button>
   <button class="srow" id="sheet-theme"><span id="sheet-ic"></span><span id="sheet-tx">Chế độ tối</span></button>
+  <button class="srow" id="sheet-dx"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span id="sheet-ai">Đăng xuất</span></button>
 </div>
 
 <!-- Firebase (thay cho "db" của Claude Artifact) - đã đủ dùng, không cần sửa link này -->
@@ -960,8 +1054,7 @@ tbody tr:first-child td{border-top:0}
 /* ===================== HẰNG SỐ ===================== */
 const BRAND={protein:32,kcal:420,gioDong:21};
 const PLATFORMS=["Facebook","Instagram","TikTok","Threads","Zalo OA"];
-const SAUCES=["Sour Cream","Spicy Mayo","Lime Cilantro","Pesto","Peanut","Caesar",
-              "Burger","Chimichurri","Korean","Balsamic","Guacamole"];
+const SAUCES=["Guacamole"];
 const WX=[{k:"NONG_GAT",i:"🔥",n:"Nắng gắt"},{k:"NONG",i:"☀️",n:"Nóng"},
           {k:"AM",i:"🌤️",n:"Ấm"},{k:"MAT",i:"🍃",n:"Mát"},
           {k:"MUA_NHE",i:"🌦️",n:"Mưa nhẹ"},{k:"MUA_TO",i:"🌧️",n:"Mưa to"},
@@ -971,14 +1064,11 @@ const DONG=["salad","bowl","smoothie"];
 const CHECKLIST=["Rửa tay, thay tạp dề","Kiểm tra tủ lạnh và hạn nguyên liệu",
   "Sơ chế rau cho ca","Kiểm tra đủ 11 loại sốt","Lau quầy và bàn",
   "Đếm hộp bã mía còn lại","Bật thiết bị, kiểm tra máy xay"];
-const MENU0=[
-  {id:"m1",ten:"Salad Ức Gà Nướng",dong:"salad",gia:"65k",on:true},
-  {id:"m2",ten:"Salad Cá Ngừ",dong:"salad",gia:"72k",on:true},
-  {id:"m3",ten:"Salad Chay Mầm Mơ",dong:"salad",gia:"55k",on:true},
-  {id:"m4",ten:"Bowl Gà Teriyaki",dong:"bowl",gia:"78k",on:true},
-  {id:"m5",ten:"Bowl Bò Chimichurri",dong:"bowl",gia:"89k",on:true},
-  {id:"m6",ten:"Smoothie Xoài Dừa",dong:"smoothie",gia:"45k",on:true},
-  {id:"m7",ten:"Smoothie Xanh Cải Kale",dong:"smoothie",gia:"49k",on:true}];
+/* Menu lay tu API GrabMerchant (19/12/2026): 50 mon dang ban, kem anh, cong thuc
+   (thanh phan tu mo ta Grab) va 17 nhom tuy chon co gia. Bo qua 2 mon Grab dang tat:
+   apple juice, kids meal and a toy. dong = nhom cho may cham diem nhu cau. */
+const TUY_CHON={"083245": {"ten": "Sữa", "min": 1, "max": 1, "ds": [{"ten": "meji no lactose", "gia": 10000}, {"ten": "oatside", "gia": 0}]}, "945508": {"ten": "Thêm", "min": 0, "max": 1, "ds": [{"ten": "10g dark chocolate", "gia": 8900}, {"ten": "15g honey", "gia": 8900}, {"ten": "100g yogurt", "gia": 18900}]}, "530695": {"ten": "Trái cây", "min": 1, "max": 12, "ds": [{"ten": "100g strawbery", "gia": 18900}, {"ten": "50g strawberry", "gia": 9900}, {"ten": "100g red dragon fruit", "gia": 17900}, {"ten": "50g red dragon fruit", "gia": 8900}, {"ten": "100g grape", "gia": 17900}, {"ten": "50g grape", "gia": 8900}, {"ten": "100g banana", "gia": 17900}, {"ten": "50g banana", "gia": 8900}, {"ten": "80g apple", "gia": 8900}, {"ten": "40g apple", "gia": 8900}, {"ten": "80g mango", "gia": 17900}, {"ten": "40g mango", "gia": 8900}, {"ten": "100g pineapple", "gia": 17900}, {"ten": "50g pineapple", "gia": 8900}]}, "482845": {"ten": "Hummus", "min": 0, "max": 1, "ds": [{"ten": "50g original hummus", "gia": 12900}, {"ten": "100g original hummus", "gia": 24900}]}, "857581": {"ten": "Sốt kèm gà", "min": 1, "max": 1, "ds": [{"ten": "60ml lime cillantro", "gia": 0}, {"ten": "60ml pesto", "gia": 0}, {"ten": "60ml chimichurri", "gia": 0}, {"ten": "60ml ceasar", "gia": 0}, {"ten": "60ml korean", "gia": 0}, {"ten": "60ml teriyaki", "gia": 0}, {"ten": "60ml seame", "gia": 0}, {"ten": "40ml spicymayo", "gia": 0}, {"ten": "40ml sourcream", "gia": 0}]}, "662088": {"ten": "Độ chín bò", "min": 1, "max": 1, "ds": [{"ten": "WELL DONE/CHÍN", "gia": 0}, {"ten": "MEDIUM/VỪA", "gia": 0}]}, "729516": {"ten": "Cách làm falafel", "min": 1, "max": 1, "ds": [{"ten": "AIR-FRY/NƯỚNG KHÔNG DẦU", "gia": 5000}, {"ten": "DEEP-FRY/CHIÊN VỚI DẦU", "gia": 0}]}, "136076": {"ten": "Chọn bowl", "min": 1, "max": 1, "ds": [{"ten": "High Protein Bowl", "gia": 0}, {"ten": "Low Carb Bowl", "gia": 0}]}, "829435": {"ten": "Nước ép kèm", "min": 1, "max": 1, "ds": [{"ten": "apple juice", "gia": 0}, {"ten": "lemon juice", "gia": 0}, {"ten": "probiotics juice", "gia": 0}, {"ten": "coconut", "gia": 0}]}, "795620": {"ten": "Dụng cụ ăn", "min": 1, "max": 1, "ds": [{"ten": "Fork + napkin | Nĩa + giấy ăn", "gia": 1000}, {"ten": "No | Không", "gia": 0}]}, "258048": {"ten": "Đá", "min": 1, "max": 1, "ds": [{"ten": "ICE ON THE SIDE", "gia": 1000}, {"ten": "NO ICE", "gia": 0}, {"ten": "ICE", "gia": 0}]}, "618113": {"ten": "Sốt", "min": 0, "max": 14, "ds": [{"ten": "120ml pesto", "gia": 24900}, {"ten": "120ml lime cilantro", "gia": 24900}, {"ten": "60ml vinaigrette", "gia": 15900}, {"ten": "60ml lime cilantro", "gia": 12900}, {"ten": "60ml pesto", "gia": 12900}, {"ten": "40ml chimichurri", "gia": 12900}, {"ten": "100g guacamole", "gia": 23900}, {"ten": "60ml yuzu ponzu", "gia": 13900}, {"ten": "60ml ceasar", "gia": 12900}, {"ten": "60ml thousand island", "gia": 12900}, {"ten": "60ml teriyaki", "gia": 12900}, {"ten": "40ml oregano olive oil", "gia": 12900}, {"ten": "40ml seame", "gia": 12900}, {"ten": "40ml balsamic vinaigrette", "gia": 12900}, {"ten": "40ml spicy mayo", "gia": 12900}, {"ten": "40ml sour cream", "gia": 12900}, {"ten": "40ml extra virgin olive", "gia": 12900}, {"ten": "1 lime", "gia": 1900}, {"ten": "1 lemon wedge", "gia": 3900}]}, "153697": {"ten": "Phô mai", "min": 0, "max": 10, "ds": [{"ten": "1 happy cow cheese", "gia": 9900}, {"ten": "2 happy cow cheeses", "gia": 18900}, {"ten": "15g feta", "gia": 22900}, {"ten": "30g feta", "gia": 44900}, {"ten": "15g parmesan", "gia": 26900}, {"ten": "30g parmesan", "gia": 52900}, {"ten": "25g goat cheese", "gia": 31900}, {"ten": "50g goat cheese", "gia": 62900}, {"ten": "40g ricotta cheese", "gia": 21900}, {"ten": "80g ricotta cheese", "gia": 42900}, {"ten": "1 mini burrata", "gia": 64900}, {"ten": "2 mini burrata", "gia": 124900}]}, "521095": {"ten": "Protein", "min": 0, "max": 14, "ds": [{"ten": "1 boiled egg", "gia": 7900}, {"ten": "2 boiled eggs", "gia": 15900}, {"ten": "4 boiled egg", "gia": 34900}, {"ten": "35g AB chicken", "gia": 13900}, {"ten": "70g AB free chicken", "gia": 28900}, {"ten": "140g AB free chicken", "gia": 54900}, {"ten": "210g AB free chicken", "gia": 83900}, {"ten": "35g herb chicken", "gia": 15900}, {"ten": "70g herb chicken", "gia": 31900}, {"ten": "140g herb chicken", "gia": 60900}, {"ten": "50g taco ground beef", "gia": 49900}, {"ten": "100g taco ground beef", "gia": 96900}, {"ten": "40g ragu beef", "gia": 49900}, {"ten": "80g ragu beef", "gia": 93900}, {"ten": "160g ragu beef", "gia": 179000}, {"ten": "40g medium steak", "gia": 43900}, {"ten": "80g medium steak", "gia": 87900}, {"ten": "160g medium steak", "gia": 169900}, {"ten": "50g paprika shrimp", "gia": 34900}, {"ten": "100g paprika shrimp", "gia": 69900}, {"ten": "40g norway salmon", "gia": 54900}, {"ten": "80g norway salmon", "gia": 109900}, {"ten": "160g norway salmon", "gia": 200000}, {"ten": "50g sauté tempeh", "gia": 25900}, {"ten": "100g sauté tempeh", "gia": 50900}, {"ten": "4 deep-fry falafels", "gia": 28900}, {"ten": "8 deep-fry falafels", "gia": 54900}, {"ten": "4 air-fry falafels", "gia": 34900}, {"ten": "8 air-fry falafels", "gia": 69900}, {"ten": "50g boiled chickpeas", "gia": 8900}, {"ten": "100g boiled chickpeas", "gia": 17900}, {"ten": "50g boiled black beans", "gia": 8900}, {"ten": "100g boiled black beans", "gia": 17900}]}, "461801": {"ten": "Topping", "min": 0, "max": 24, "ds": [{"ten": "50g strawberry", "gia": 9900}, {"ten": "40g pico de gallo", "gia": 9900}, {"ten": "80g pico da gallo", "gia": 18900}, {"ten": "50g green bean", "gia": 8900}, {"ten": "100g green bean", "gia": 17900}, {"ten": "30g premium avocado", "gia": 10900}, {"ten": "60g premium avocado", "gia": 19000}, {"ten": "50g cherry tomato", "gia": 8900}, {"ten": "100g cherry tomato", "gia": 17900}, {"ten": "50g cucumber", "gia": 8900}, {"ten": "100g cucumber", "gia": 17900}, {"ten": "50g broccoli", "gia": 8900}, {"ten": "100g broccoli", "gia": 17900}, {"ten": "50g white broccoli", "gia": 10900}, {"ten": "100g white broccoli", "gia": 22900}, {"ten": "50g corn", "gia": 8900}, {"ten": "100g corn", "gia": 17900}, {"ten": "50g sauté broccoli", "gia": 9900}, {"ten": "100g sauté broccoli", "gia": 19900}, {"ten": "50g sauté asparagus", "gia": 10900}, {"ten": "50g bell pepper+onion", "gia": 8900}, {"ten": "100g bell pepper+onion", "gia": 17900}, {"ten": "30g pickled olive", "gia": 14900}, {"ten": "30g pickled cucumber", "gia": 8900}, {"ten": "30g pickled red onion", "gia": 8900}, {"ten": "40g pickled beetroot", "gia": 10900}, {"ten": "50g pickled red cabbage", "gia": 8900}, {"ten": "100g pickled red cabbage", "gia": 17900}, {"ten": "40g pickled carrot", "gia": 8900}, {"ten": "80g pickled carrot", "gia": 17900}, {"ten": "40g apple", "gia": 8900}, {"ten": "80g apple", "gia": 17900}, {"ten": "50g pineapple", "gia": 8900}, {"ten": "100g pineapple", "gia": 17900}, {"ten": "40g mango", "gia": 10900}, {"ten": "80g mango", "gia": 20900}, {"ten": "50g banana", "gia": 8900}, {"ten": "100g banana", "gia": 17900}, {"ten": "100g tomato cucumber salad", "gia": 17900}]}, "928092": {"ten": "Rau nền", "min": 0, "max": 8, "ds": [{"ten": "60g mixed lettuce", "gia": 9900}, {"ten": "120g mixed lettuce", "gia": 17900}, {"ten": "30g kale", "gia": 11900}, {"ten": "60g kale", "gia": 19900}, {"ten": "30g spinach", "gia": 11900}, {"ten": "60g spinach", "gia": 19900}, {"ten": "30g rocket", "gia": 11900}, {"ten": "60g rocket", "gia": 19900}, {"ten": "30g romaine", "gia": 11900}, {"ten": "60g romaine", "gia": 19900}]}, "291196": {"ten": "Tinh bột", "min": 0, "max": 8, "ds": [{"ten": "100g Soba", "gia": 13900}, {"ten": "200g Soba", "gia": 27900}, {"ten": "100g roasted babypotato", "gia": 23900}, {"ten": "200g roasted babypotato", "gia": 46900}, {"ten": "30g fried taco", "gia": 27900}, {"ten": "15g fried taco", "gia": 13900}, {"ten": "100g brown rice", "gia": 6900}, {"ten": "200g brown rice", "gia": 13900}, {"ten": "100g jasmine rice", "gia": 6900}, {"ten": "200g jasmine rice", "gia": 13900}, {"ten": "100g quinoa", "gia": 13900}, {"ten": "200g quinoa", "gia": 27900}, {"ten": "100g sweet potato", "gia": 11900}, {"ten": "200g sweet potato", "gia": 22900}]}};
+const MENU0=[{"id": "g01", "nhom": "Món mới", "ten": "tempeh teriyaki soba", "grab": "tempeh teriyaki soba (470K P32 C60 F13)", "giaN": 118900, "gia": "118.900", "anh": "https://food-cms.grab.com/item/VNITE2026121816322189907/photos/menueditor_item_2c218bc190dc40d0aa7338a3da20958c_1797610907427928673.jpg", "kcal": 470.0, "p": 32.0, "c": 60.0, "f": 13.0, "thanhPhan": ["150g soba", "100g tempeh", "50g broccoli", "40g pickled carrot", "50g cucumber", "1 lime wedge", "40ml Teriyaki dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g02", "nhom": "Món mới", "ten": "tempeh bowl", "grab": "tempeh bowl (488K P29 C55 F19)", "giaN": 99900, "gia": "99.900", "anh": "https://food-cms.grab.com/item/VNITE2026121619555296452/photos/menueditor_item_d5436d9183bf4ab18a958199d90f8bda_1797450874920745649.jpg", "kcal": 488.0, "p": 29.0, "c": 55.0, "f": 19.0, "thanhPhan": ["100g sweet potato", "100g quinoa", "100g soy sauce tempeh", "30g spinach", "40ml sesame dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g03", "nhom": "Món mới", "ten": "Abe Taco Beef Bowl", "grab": "Abe Taco Beef Bowl (500K P33 C51 F18)", "giaN": 129000, "gia": "129.000", "anh": "https://food-cms.grab.com/item/VNITE2026120919024725905/photos/menueditor_item_f764668e6c8345b69e5aafbcff249ff3_1796842629218163198.jpeg", "kcal": 500.0, "p": 33.0, "c": 51.0, "f": 18.0, "thanhPhan": ["100g taco ground beef", "100g white rice", "50g saute bell pepper & onion", "50g sweet corn", "1 boiled egg", "20g sour cream", "60g lime sauce", "1 lime"], "moTa": "SHOUT OUT TO ABE", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g04", "nhom": "Signature", "ten": "Build your fruit bowl", "grab": "Build your fruit bowl", "giaN": 6900, "gia": "6.900", "anh": "https://food-cms.grab.com/item/VNITE2026112519124615996/photos/menueditor_item_5d4563154ce64ac78caf410d25c04551_1795853533497983183.jpg", "kcal": null, "p": null, "c": null, "f": null, "thanhPhan": [], "moTa": "Custom your fresh fruit Tươi mát, đầy sắc màu trái cây—một lựa chọn nhẹ nhàng, ngon lành cho ngày mới.", "tc": ["153697", "530695", "945508", "795620"], "dong": "bowl", "on": true}, {"id": "g05", "nhom": "Signature", "ten": "build your bowl", "grab": "build your bowl", "giaN": 6900, "gia": "6.900", "anh": "https://food-cms.grab.com/item/VNITE2026101007310176139/photos/menueditor_item_6cbd3ec7bec646beb12b70ae8dd1bca7_1792392619148127062.jpg", "kcal": null, "p": null, "c": null, "f": null, "thanhPhan": [], "moTa": "Giá 6.900đ là tiền hộp và túi giấy, topping tính riêng.", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g06", "nhom": "Combo", "ten": "high protein bowl is your like,pick juice u love combo", "grab": "\"high protein bowl is your like,pick juice u love\" combo", "giaN": 119900, "gia": "119.900", "anh": "https://food-cms.grab.com/item/VNITE2026101803542517525/photos/menueditor_item_13d36144c2cd48bf93d5f253bfbd1ff4_1792295623948117237.jpeg", "kcal": null, "p": null, "c": null, "f": null, "thanhPhan": [], "moTa": "who u love best", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "829435", "795620"], "dong": "bowl", "on": true}, {"id": "g07", "nhom": "Combo", "ten": "DUO SALAD COMBO (greek salad + pesto salad + coconut)", "grab": "DUO SALAD COMBO (greek salad + pesto salad + coconut)", "giaN": 192000, "gia": "192.000", "anh": "https://food-cms.grab.com/item/VNITE2026101803325471724/photos/menueditor_item_5e6fb911a02a455cb5b84ae875a1d69e_1792294280280421223.jpeg", "kcal": 948.0, "p": 79.0, "c": 33.0, "f": 34.5, "thanhPhan": [], "moTa": "original price: 213.000đ", "tc": ["795620"], "dong": "bowl", "on": true}, {"id": "g08", "nhom": "Snack", "ten": "no lactose milk", "grab": "no lactose milk (192K P9,6 C13,8 F10)", "giaN": 55000, "gia": "55.000", "anh": "https://food-cms.grab.com/item/VNITE2026121104143324528/photos/menueditor_item_763a0bf8f78247c6a33f8beded1bff78_1796962279923140861.jpg", "kcal": 192.0, "p": 9.6, "c": 13.8, "f": 10.0, "thanhPhan": [], "moTa": "300ml, Thức uống không lactose, bổ sung vitamin B12, không đường. 300ml, no lactose, supply vitamin B12, no sugar", "tc": [], "dong": "bowl", "on": true}, {"id": "g09", "nhom": "Snack", "ten": "Guacamole Taco", "grab": "Guacamole Taco", "giaN": 42900, "gia": "42.900", "anh": "https://food-cms.grab.com/item/VNITE2026112808062400401/photos/menueditor_item_9b638f6ad7c3480683650a8728a339b1_1795853102652006229.jpg", "kcal": 270.0, "p": 4.0, "c": 28.0, "f": 18.0, "thanhPhan": [], "moTa": "bánh taco chiên giòn cùng sốt bơ", "tc": [], "dong": "bowl", "on": true}, {"id": "g10", "nhom": "Snack", "ten": "oat chocolate cookie", "grab": "oat chocolate cookie (125K P2 C18 F5)", "giaN": 7800, "gia": "7.800", "anh": "https://food-cms.grab.com/item/VNITE2026110518121623436/photos/menueditor_item_7d466681bab34ef587e9f0938445aa62_1795829672276955364.jpg", "kcal": 125.0, "p": 2.0, "c": 18.0, "f": 5.0, "thanhPhan": [], "moTa": "bánh cookie yến mạnh của munchy munchy’s oat cookie", "tc": [], "dong": "bowl", "on": true}, {"id": "g11", "nhom": "Snack", "ten": "100GHUMMUS with vegie", "grab": "100GHUMMUS with vegie", "giaN": 49000, "gia": "49.000", "anh": "https://food-cms.grab.com/item/VNITE2026102404175847389/photos/menueditor_item_2427ae9296ba4a8c95dd79ff83fe689b_1793992716237773641.jpeg", "kcal": 190.0, "p": 9.0, "c": 28.0, "f": 7.0, "thanhPhan": ["60g cucumber", "50g tomato", "40g bell pepper", "100g hummus"], "moTa": "", "tc": [], "dong": "bowl", "on": true}, {"id": "g12", "nhom": "Meal bowl", "ten": "lean burrito+80g beef ragu", "grab": "lean burrito+80g beef ragu", "giaN": 131000, "gia": "131.000", "anh": "https://food-cms.grab.com/item/VNITE2026120308082233128/photos/menueditor_item_9f88aa0eb7fc4b95940d95f4bc2fecf1_1796284873315069286.jpg", "kcal": 546.0, "p": 29.0, "c": 49.0, "f": 26.0, "thanhPhan": ["120g jasmine rice", "50g black bean,100g guacamole", "80g beef ragu"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g13", "nhom": "Meal bowl", "ten": "tropical fruit bowl", "grab": "tropical fruit bowl (365K P8,3 C59,5 F12,2)", "giaN": 69900, "gia": "69.900", "anh": "https://food-cms.grab.com/item/VNITE2026120617064059192/photos/menueditor_item_07d43b3a80844dc59ba36cfe4f9d929c_1796576795436524570.jpg", "kcal": 365.0, "p": 8.3, "c": 59.5, "f": 12.2, "thanhPhan": ["50g mango", "50g pineapple", "50g red dragonfruit", "50g apple", "50g banana", "100g yogurt", "10g dark chocolate", "20g granola"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g14", "nhom": "Meal bowl", "ten": "beef potato bowl", "grab": "beef potato bowl (449K P32 C43 F13)", "giaN": 199900, "gia": "199.900", "anh": "https://food-cms.grab.com/item/VNITE2026113018483871428/photos/menueditor_item_b521b88077c04a0ba92a3f0426c001d0_1796064445457799575.jpg", "kcal": 449.0, "p": 32.0, "c": 43.0, "f": 13.0, "thanhPhan": ["200g roasted baby potato", "120g steak beef", "50g sauté asparagus", "40ml chimichurri dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "662088", "795620"], "dong": "bowl", "on": true}, {"id": "g15", "nhom": "Meal bowl", "ten": "mexican taco bowl", "grab": "mexican taco bowl (650K P37 C67 F27)", "giaN": 178900, "gia": "178.900", "anh": "https://food-cms.grab.com/item/VNITE2026112508335501946/photos/menueditor_item_2aed9e1c77f940a9843d241dc2cb3c11_1795632788165534316.jpg", "kcal": 650.0, "p": 37.0, "c": 67.0, "f": 27.0, "thanhPhan": ["60g mixed lettuce", "100g quinoa", "50g black pea", "40g pico de gallo", "50g corn", "15g purple onion", "15g tortilla chip", "80g taco ground beef", "100g guacamole", "2g cilantro"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g16", "nhom": "Meal bowl", "ten": "teriyaki low carb 40g SALMON bowl", "grab": "teriyaki low carb 40g SALMON bowl", "giaN": 111900, "gia": "111.900", "anh": "https://food-cms.grab.com/item/VNITE2026101002481328474/photos/menueditor_item_c11ef6e351d449ce9aff0851a8d257cf_1793903914178864348.jpeg", "kcal": 396.0, "p": 25.0, "c": 38.0, "f": 17.0, "thanhPhan": ["30g spinach", "100g quinoa", "40g cooked salmon", "1 egg", "50g broccoli", "40g pickled carrot", "50g blackpea", "60ml teriyaki dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g17", "nhom": "Meal bowl", "ten": "fuel steak bowl", "grab": "fuel steak bowl (K710 P40 C59 F37)", "giaN": 189900, "gia": "189.900", "anh": "https://food-cms.grab.com/item/VNITE2026112505435139406/photos/menueditor_item_82677a2271664113918d17b0c8f8bfe7_1795632822133306741.jpg", "kcal": 710.0, "p": 40.0, "c": 59.0, "f": 37.0, "thanhPhan": ["200g sweet potato", "100g sauté bell pepper onion", "120g steak beef", "100g guacamole", "20g sour cream"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "662088", "795620"], "dong": "bowl", "on": true}, {"id": "g18", "nhom": "Meal bowl", "ten": "high protein bowl + 70G CHICKEN", "grab": "high protein bowl + 70G CHICKEN", "giaN": 77800, "gia": "77.800", "anh": "https://food-cms.grab.com/item/VNITE2026101002445931186/photos/menueditor_item_001d59c509f0432f9f363ab1642c9f1a_1797451235770882081.jpg", "kcal": 435.0, "p": 31.0, "c": 45.0, "f": 16.0, "thanhPhan": ["100g brown rice", "70g cooked chicken", "50g black beans", "100g guacamole dressing", "1 lime wedge"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g19", "nhom": "Meal bowl", "ten": "teriyaki salmon bowl", "grab": "teriyaki salmon bowl (K524 P30 C64 F16)", "giaN": 138900, "gia": "138.900", "anh": "https://food-cms.grab.com/item/VNITE2026112505382350073/photos/menueditor_item_84cfb952e5974233813a158ea41bf3cd_1795632835538870164.jpg", "kcal": 524.0, "p": 30.0, "c": 64.0, "f": 16.0, "thanhPhan": ["200g white rice", "50g purple cabbage", "50 sauté broccoli", "1 egg", "80g salomon", "60ml teriyaki dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g20", "nhom": "Meal bowl", "ten": "buddha bowl + 100G FALAFEL", "grab": "buddha bowl + 100G FALAFEL", "giaN": 99000, "gia": "99.000", "anh": "https://food-cms.grab.com/item/VNITE2026100903521930040/photos/menueditor_item_814c5446407b42629d01908889b09a87_1797265481861409966.jpg", "kcal": 647.0, "p": 27.0, "c": 68.0, "f": 32.0, "thanhPhan": ["60g mixed lettuce", "100g quinoa", "50g tomato", "cucumber", "50g hummus", "15g pickled olive", "10g feta", "100g falafel", "60ml tzatziki dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g21", "nhom": "Meal bowl", "ten": "harvest bowl", "grab": "harvest bowl (724K P40 C85 F24)", "giaN": 132900, "gia": "132.900", "anh": "https://food-cms.grab.com/item/VNITE2026112505340833482/photos/menueditor_item_f8743ac897074b23807fbbe698bbb49c_1795632857069981766.jpg", "kcal": 724.0, "p": 40.0, "c": 85.0, "f": 24.0, "thanhPhan": ["50g kale", "200g rosted sweet potato", "100g brown rice", "40g apple", "70g chicken", "25g goat cheese", "10g almonds", "40ml balsamic dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g22", "nhom": "Meal bowl", "ten": "burrito bowl + 35G CHICKEN", "grab": "burrito bowl + 35G CHICKEN", "giaN": 83900, "gia": "83.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359031358/photos/menueditor_item_7790cbd28b634683b9f62a9db4251dc4_1793992389895098930.jpeg", "kcal": 506.0, "p": 21.0, "c": 56.0, "f": 24.0, "thanhPhan": ["60g mixed lettuce", "100g brown rice", "50g tomato", "50g corn", "50g stir-fried bell pepper+onion", "50g black beans", "30g avocado", "20ml sourcream", "20ml spicy mayo", "35g cooked chicken", "60ml lime cilantro dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "bowl", "on": true}, {"id": "g23", "nhom": "Salad", "ten": "mango chicken salad", "grab": "mango chicken salad (208K P14 C22 F10)", "giaN": 79900, "gia": "79.900", "anh": "https://food-cms.grab.com/item/VNITE2026120617213796158/photos/menueditor_item_c43068d0bc9f498da880f905c825ca57_1796577691642153754.jpg", "kcal": 208.0, "p": 14.0, "c": 22.0, "f": 10.0, "thanhPhan": ["60g mixed lettuce", "80g mango", "30g avocado", "50g tomato", "35g chicken", "60ml lime cilantro"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g24", "nhom": "Salad", "ten": "burrata rocket chicken salad", "grab": "burrata rocket chicken salad (K641 P29 C30 F41.9)", "giaN": 139900, "gia": "139.900", "anh": "https://food-cms.grab.com/item/VNITE2026102113134749748/photos/menueditor_item_6edef5ddb52842799edb483545aa0184_1792729274005827525.jpg", "kcal": 641.0, "p": 29.0, "c": 30.0, "f": 41.9, "thanhPhan": ["30g rocket", "100g quinoa", "50g tomato", "1 mini burata", "1 lime wedge", "35G CHICKEN", "60ml pesto dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g25", "nhom": "Salad", "ten": "no green chicken salad", "grab": "no green chicken salad (K401 P30 C35 F12)", "giaN": 79900, "gia": "79.900", "anh": "https://food-cms.grab.com/item/VNITE2026102112580172004/photos/menueditor_item_67c170d3ff944a5da7675c950840863a_1792729254711339909.jpg", "kcal": 401.0, "p": 30.0, "c": 35.0, "f": 12.0, "thanhPhan": ["50g tomato", "50g corn", "50g pineapple", "50g bell pepper & onion", "50g blackpea", "70G CHICKEN", "60ml lime cilantro dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g26", "nhom": "Salad", "ten": "mexican taco salad", "grab": "mexican taco salad (590K P33 C47 F31)", "giaN": 159900, "gia": "159.900", "anh": "https://food-cms.grab.com/item/VNITE2026112508205431437/photos/menueditor_item_7759e9000c344db5899c51eb1a3018e9_1795632802137074503.jpg", "kcal": 590.0, "p": 33.0, "c": 47.0, "f": 31.0, "thanhPhan": ["60g mixed lettuce", "40g pico de gallo", "30g avocado", "50g corn", "50g blackpea", "10g pickled jalapenos", "1 slice cheddar", "15g taco", "80g taco ground beef", "20g sour cream", "60ml lime cilantro"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g27", "nhom": "Salad", "ten": "greek salad + 140G CHICKEN", "grab": "greek salad + 140G CHICKEN", "giaN": 102900, "gia": "102.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359011790/photos/menueditor_item_4e9cbb1e8d634425a3afde94abc58411_1793903963109966034.jpeg", "kcal": 417.0, "p": 47.0, "c": 9.0, "f": 19.1, "thanhPhan": ["100g tomato cucumber salad", "20g hành tây tím", "9g pickled olives", "140g cooked chicken", "12g feta", "40ml oregano olive oil dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g28", "nhom": "Salad", "ten": "guacamole chicken salad", "grab": "guacamole chicken salad (353K P15 C22 F22)", "giaN": 79900, "gia": "79.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359077242/photos/menueditor_item_ff5fdf8f546849f7af4635f36121382e_1791803632526890352.jpg", "kcal": 353.0, "p": 15.0, "c": 22.0, "f": 22.0, "thanhPhan": ["60g mixed lettuce", "30g avocado", "50g pickled red cabbage", "50g tomato", "15g taco", "35g cooked chicken", "60ml lime cilantro dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g29", "nhom": "Salad", "ten": "ceasar chicken salad", "grab": "ceasar chicken salad (329K P21 C14 F25)", "giaN": 89900, "gia": "89.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359120282/photos/menueditor_item_b6ab8c768897453786eadbe33cea4119_1797320586474554709.jpg", "kcal": 329.0, "p": 21.0, "c": 14.0, "f": 25.0, "thanhPhan": ["75g mixed lettuce", "15g toasted bread", "30g parmesan", "1 lime wedge", "70g cooked chicken", "60ml ceasar dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g30", "nhom": "Salad", "ten": "chicken pesto parm", "grab": "chicken pesto parm (309K P15 C13 F23)", "giaN": 89900, "gia": "89.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359068863/photos/menueditor_item_c9902982ea064caebfd36182fcce0f27_1793992079990832163.jpeg", "kcal": 309.0, "p": 15.0, "c": 13.0, "f": 23.0, "thanhPhan": ["60g mixed lettuce", "50g broccoli", "50g tomato", "30g avocado", "15g parmesan", "35g cooked chicken", "60ml pesto dressing"], "moTa": "", "tc": ["928092", "291196", "521095", "461801", "153697", "482845", "618113", "795620"], "dong": "salad", "on": true}, {"id": "g31", "nhom": "Protein plate", "ten": "210G CHICKEN with the dressing", "grab": "210G CHICKEN with the dressing", "giaN": 89900, "gia": "89.900", "anh": "https://food-cms.grab.com/item/VNITE2026101906530888716/photos/menueditor_item_4f3a82abbc3d412faab8572bf99944fd_1793617976997027040.jpeg", "kcal": 347.0, "p": 65.0, "c": 0.0, "f": 8.0, "thanhPhan": ["210g tender chicken and the dressing you choose"], "moTa": "210g ức gà chín mềm, giàu protein, ít chất béo; ăn kèm sốt tùy chọn; phù hợp cho chế độ ăn tăng cơ và kiểm soát cân nặng.", "tc": ["482845", "618113"], "dong": "bowl", "on": true}, {"id": "g32", "nhom": "Protein plate", "ten": "8 FALAFELS with the dressing", "grab": "8 FALAFELS with the dressing", "giaN": 49900, "gia": "49.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359049027/photos/menueditor_item_44e01e41410d42b2b5932100f4971a16_1792405507893242266.jpeg", "kcal": 621.0, "p": 14.0, "c": 45.0, "f": 43.0, "thanhPhan": ["200g falafel and the dressing you choose"], "moTa": "", "tc": ["482845", "618113", "729516", "795620"], "dong": "bowl", "on": true}, {"id": "g33", "nhom": "Protein plate", "ten": "120g STEAK with the chimichurri dressing", "grab": "120g STEAK with the chimichurri dressing", "giaN": 138900, "gia": "138.900", "anh": "https://food-cms.grab.com/item/VNITE20261003045359089948/photos/menueditor_item_73023d8ab75340df82615f86445722fd_1793288133733524157.jpg", "kcal": 526.0, "p": 28.0, "c": 22.0, "f": 36.0, "thanhPhan": ["120g cooked beef", "40ml chimichurri dressing"], "moTa": "", "tc": ["291196", "482845", "662088", "795620"], "dong": "bowl", "on": true}, {"id": "g34", "nhom": "Coffee", "ten": "decaf oatside latte", "grab": "decaf oatside latte", "giaN": 44900, "gia": "44.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003224020335/photos/menueditor_item_c7c2b75a73dc4c9282cf5c98809f6cdf_1793993112141915828.jpeg", "kcal": 109.0, "p": 2.0, "c": 17.0, "f": 4.0, "thanhPhan": ["1 shot decaf coffee", "200g oatside milk"], "moTa": "", "tc": ["083245", "258048"], "dong": "smoothie", "on": true}, {"id": "g35", "nhom": "Coffee", "ten": "oatside latte", "grab": "oatside latte", "giaN": 38900, "gia": "38.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003193361879/photos/menueditor_item_f500b0283f5b47e38eb5ab692ce70c1b_1793993201393351381.jpeg", "kcal": 109.0, "p": 2.0, "c": 17.0, "f": 4.0, "thanhPhan": ["1 shot coffee", "200g oatside milk"], "moTa": "", "tc": ["083245", "258048"], "dong": "smoothie", "on": true}, {"id": "g36", "nhom": "Coffee", "ten": "decaf tonic expresso+lime", "grab": "decaf tonic expresso+lime", "giaN": 44900, "gia": "44.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003173111851/photos/menueditor_item_447123b2cc934525b7f741b4670c55c1_1793993260673484957.jpeg", "kcal": 129.0, "p": 0.0, "c": 32.0, "f": 0.0, "thanhPhan": ["1 shot decaf coffee", "1 tonic", "1 slice of lime"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g37", "nhom": "Coffee", "ten": "tonic expresso + lime", "grab": "tonic expresso + lime", "giaN": 40900, "gia": "40.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003153664859/photos/menueditor_item_16dc61921e894d5e9b56662bb74cfbc8_1793993352843578967.jpeg", "kcal": 133.0, "p": 0.0, "c": 33.0, "f": 0.0, "thanhPhan": ["1 shot coffee", "1 tonic", "1 slice of lime"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g38", "nhom": "Coffee", "ten": "decaf americano", "grab": "decaf americano", "giaN": 38900, "gia": "38.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003074121143/photos/menueditor_item_8f9ab76056bc4c1fa8eb5f174db56dbc_1793993396920108437.jpeg", "kcal": 1.0, "p": 0.0, "c": 0.0, "f": 0.0, "thanhPhan": ["1 shot decaf coffee", "300ml water"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g39", "nhom": "Coffee", "ten": "americano dừa xiêm", "grab": "americano dừa xiêm", "giaN": 40900, "gia": "40.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003064312538/photos/menueditor_item_3f7ee2ab870e4600a98e981cf0cdf2e0_1792266620947172625.jpeg", "kcal": null, "p": null, "c": null, "f": null, "thanhPhan": ["1 shot coffee", "300ml coconut water"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g40", "nhom": "Coffee", "ten": "americano", "grab": "americano", "giaN": 30900, "gia": "30.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003052019848/photos/menueditor_item_b5119f863d7b4000a3909b7149c2d739_1793993442040879888.jpeg", "kcal": 1.0, "p": 0.0, "c": 0.0, "f": 0.0, "thanhPhan": ["1 shot coffee", "300ml water"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g41", "nhom": "Matcha", "ten": "Japan coconut Matcha", "grab": "Japan coconut Matcha", "giaN": 59900, "gia": "59.900", "anh": "https://food-cms.grab.com/item/VNITE2026113008375498594/photos/menueditor_item_506366c2290542f485af1881cdb7cd76_1796027710695823717.jpg", "kcal": 60.0, "p": 2.4, "c": 12.0, "f": 0.6, "thanhPhan": ["4g MH-3 matcha powder with 200ml coconut"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g42", "nhom": "Matcha", "ten": "Japan Matcha oatside latte", "grab": "Japan Matcha oatside latte", "giaN": 55900, "gia": "55.900", "anh": "https://food-cms.grab.com/item/VNITE2026113008303413964/photos/menueditor_item_4860492fa8664f9dbff23a4b6f9b9c73_1796027157159274274.jpg", "kcal": 140.0, "p": 4.0, "c": 18.0, "f": 6.0, "thanhPhan": [], "moTa": "matcha latte ( 4g MH-3 matcha powder) with 200ml oatside milk no sugar,no cream milk.Just matcha flaver", "tc": ["083245", "258048"], "dong": "smoothie", "on": true}, {"id": "g43", "nhom": "Nước ép", "ten": "orange juice", "grab": "orange juice (K113 P2 C26 F0.5)", "giaN": 29900, "gia": "29.900", "anh": "https://food-cms.grab.com/dish-photo-library/stock/photo/DIP-C63XME5TMFCFVN4039.jpeg", "kcal": 113.0, "p": 2.0, "c": 26.0, "f": 0.5, "thanhPhan": ["250 ml fresh orange juice"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g44", "nhom": "Nước ép", "ten": "pomegranate juice", "grab": "pomegranate juice", "giaN": 39900, "gia": "39.900", "anh": "https://food-cms.grab.com/item/VNITE2026102206074697975/photos/menueditor_item_6768fa6b623f4242bd001c695a591092_1793993488429213125.jpeg", "kcal": 135.0, "p": 1.0, "c": 33.0, "f": 1.0, "thanhPhan": ["250ml pomegranate juice (nước lựu)"], "moTa": "Giàu chất chống oxy hóa (punicalagin, anthocyanin), giúp chống viêm, làm chậm lão hóa. Hỗ trợ tim mạch, giúp huyết áp và mạch máu khỏe. Cung cấp vitamin C và kali, hỗ trợ miễn dịch và cân bằng điện giải.", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g45", "nhom": "Nước ép", "ten": "lime juice", "grab": "lime juice", "giaN": 29000, "gia": "29.000", "anh": "https://food-cms.grab.com/item/VNITE2026101702180969055/photos/menueditor_item_a91d7572db0b4f42ba3225bb84f38fbd_1793993532856401748.jpeg", "kcal": 12.0, "p": 0.2, "c": 4.0, "f": 0.0, "thanhPhan": [], "moTa": "Nước chanh tươi không đường; giàu hương vị chua thanh tự nhiên; cung cấp vitamin C; hỗ trợ bổ sung nước, giải khát; ít calo, phù hợp với lối sống lành mạnh.", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g46", "nhom": "Nước ép", "ten": "coconut water", "grab": "coconut water", "giaN": 29900, "gia": "29.900", "anh": "https://food-cms.grab.com/item/VNITE2026101211322429315/photos/menueditor_item_347e525ba37843cdb7ec9628b1ec4a54_1793993577495312695.jpeg", "kcal": 57.0, "p": 2.2, "c": 11.1, "f": 0.6, "thanhPhan": ["250ml nước dừa (coconut water)"], "moTa": "Nước dừa tươi nguyên chất; bổ sung nước và chất điện giải tự nhiên như kali; vị ngọt thanh, giải khát; không thêm đường.", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g47", "nhom": "Nước ép", "ten": "probiotics celery juice", "grab": "probiotics celery juice", "giaN": 29900, "gia": "29.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003042635072/photos/menueditor_item_bfaec44cb4ab4d1797e4e8cb13b6ed09_1793993661190258929.jpeg", "kcal": 84.0, "p": 1.0, "c": 20.0, "f": 0.0, "thanhPhan": ["250ml nước ép mix thơm", "ổi", "cần và men gừng", "250ml mixed pineapple", "guava", "and celery juice and ginger starter culture"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g48", "nhom": "Nước ép", "ten": "probiotics beet juice", "grab": "probiotics beet juice", "giaN": 29900, "gia": "29.900", "anh": "https://food-cms.grab.com/item/VNITE2026101003022357202/photos/menueditor_item_0a65e1723f8e483fb85117275ffde5c2_1793993713551281444.jpeg", "kcal": 89.0, "p": 1.0, "c": 21.0, "f": 0.0, "thanhPhan": ["250ml mixed pineapple", "guava", "and beetroot juice and ginger starter culture", "250ml nước éo mix thơm", "ổi", "củ dền và men gừng"], "moTa": "", "tc": ["258048"], "dong": "smoothie", "on": true}, {"id": "g49", "nhom": "0 calo", "ten": "Pepsi lemon zero", "grab": "Pepsi lemon zero", "giaN": 24900, "gia": "24.900", "anh": "https://food-cms.grab.com/item/VNITE2026111608061379221/photos/menueditor_item_4b3fa8fe24c440a4ae1bb22d2c26f043_1795829771872839402.jpg", "kcal": 0.0, "p": 0.0, "c": 0.0, "f": 0.0, "thanhPhan": [], "moTa": "Pepsi Zero Lemon ()", "tc": [], "dong": "smoothie", "on": true}, {"id": "g50", "nhom": "0 calo", "ten": "CoCa PLUS + zero sugar", "grab": "CoCa PLUS + zero sugar", "giaN": 25900, "gia": "25.900", "anh": "https://food-cms.grab.com/item/VNITE2026110706275022856/photos/menueditor_item_a308a2effe0f4fc1b414f91f06015377_1795829784550691288.jpg", "kcal": null, "p": null, "c": null, "f": null, "thanhPhan": [], "moTa": "Coca-Cola Plus không đường, vị cola sảng khoái với lớp bọt mịn mát lạnh.", "tc": [], "dong": "smoothie", "on": true}];
 
 function khungGio(g){
   if(g<6)return["DEM_KHUYA","Đêm khuya"];      if(g<9)return["SANG_SOM","Sáng sớm"];
@@ -1262,6 +1352,7 @@ function makeSample(){
   return fn;
 }
 let S={wx:"NONG",menu:[],kho:[],nhap:{},ban:{},roster:{},tuan:null,posts:[],trends:[],tasks:[],staff:[],shifts:[],
+  qtca:{},phieu:{},
        notices:[],checks:{},sauceOff:{},seed:null,calM:null,pin:null,
        combos:[],cyo:{sel:{},phu:{}}};
 const ICON={
@@ -1286,7 +1377,13 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const gioVN=()=>{const n=new Date();
   const v=new Date(n.getTime()+n.getTimezoneOffset()*6e4+7*36e5);
   return{h:v.getHours()+v.getMinutes()/60,d:v};};
-const ngayVN=()=>gioVN().d.toISOString().slice(0,10);
+const hai=x=>String(x).padStart(2,"0");
+/* Doc bang getter gio dia phuong tren moc da doi sang gio VN.
+   Dung toISOString o day se ra ngay hom truoc khi may o VN chay truoc 7h sang. */
+const ngayVN=()=>{const v=gioVN().d;
+  return v.getFullYear()+"-"+hai(v.getMonth()+1)+"-"+hai(v.getDate());};
+const phutVN=()=>{const v=gioVN().d;
+  return hai(v.getHours())+":"+hai(v.getMinutes());};
 function toast(m){const t=document.createElement("div");t.className="toast";
   t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400);}
 async function ghi(path,obj){if(!db)return;try{await db.doc(path).set(obj);}catch(e){}}
@@ -1299,6 +1396,7 @@ const offTen=()=>S.menu.filter(x=>!x.on).map(x=>x.ten);
 
 /* ===================== TRANG CHỦ ===================== */
 function renderHome(){
+  if(!$("#v-home"))return;
   const {h}=gioVN(); const[kg,kgN]=khungGio(h);
   const om=offMap(), d=chamDiem(S.wx,kg,om);
   const hh=String(Math.floor(h)).padStart(2,"0"), mm=String(Math.round(h%1*60)).padStart(2,"0");
@@ -1336,6 +1434,7 @@ function renderHome(){
 }
 
 function renderBanHome(){
+  if(!$("#h-ban"))return;
   const hom=ngayVN(), sd=suatTheoDong(hom), dt=doanhThu(hom), b=banNgay(hom);
   const top=S.menu.map(m=>({m,sl:+b[m.id]||0})).filter(x=>x.sl>0)
     .sort((a,c)=>c.sl-a.sl).slice(0,3);
@@ -1358,6 +1457,7 @@ function renderBanHome(){
 }
 
 function renderTasks(){
+  if(!$("#tasks"))return;
   const hom=ngayVN();
   const NH={xong:["good","Hoàn thành"],dang:["idle","Đang làm"],cho:["warn","Chưa làm"]};
   const PR={cao:"Cao",tb:"Trung bình",thap:"Thấp"};
@@ -1388,6 +1488,7 @@ function gioPhut(ms){const t=new Date(ms+7*36e5);
   return String(t.getUTCHours()).padStart(2,"0")+":"+String(t.getUTCMinutes()).padStart(2,"0");}
 
 function renderChecklist(){
+  if(!$("#checklist"))return;
   const who=$("#ck-who").value||"", key=ngayVN()+"__"+(who||"chung");
   const cur=S.checks[key]||{};
   const doc=k=>{const it=cur["i"+k]; return it===true?{v:true,t:null}:(it||{v:false,t:null});};
@@ -1413,6 +1514,7 @@ function renderChecklist(){
 }
 
 function renderNotices(){
+  if(!$("#notices"))return;
   const ds=[...S.notices].sort((a,b)=>b.luc-a.luc).slice(0,6);
   $("#notices").innerHTML=ds.length?ds.map(n=>{
     const t=new Date(n.luc+7*36e5), hom=ngayVN();
@@ -1436,25 +1538,884 @@ function dsNhanSu(){
     el.innerHTML=opt; if([...el.options].some(o=>o.value===cu))el.value=cu;});
 }
 
+/* ===================== MENU · GIỎ · HOÁ ĐƠN ẢNH ===================== */
+/* Thong tin in tren hoa don. Doi so/ dia chi o day. */
+const QUAN={ten:"greendream",khau:"eat well, dream big",
+  dc:"01/7 Phan Hành Sơn, Ngũ Hành Sơn, Đà Nẵng",dt:"0382 982 148",zalo:"0326609454"};
+
+let mnNhom="Tất cả", GIO={ds:[],khach:{ten:"",sdt:"",dc:"",gc:""},ship:0,giam:0};
+try{const g=JSON.parse(localStorage.getItem("xm.gio")||"null");
+  if(g&&Array.isArray(g.ds))GIO={...GIO,...g,khach:{...GIO.khach,...(g.khach||{})}};}catch(e){}
+const luuGio=()=>{try{localStorage.setItem("xm.gio",JSON.stringify(GIO));}catch(e){}};
+const tienD=n=>Math.round(+n||0).toLocaleString("vi-VN")+"đ";
+const monId=id=>S.menu.find(x=>x.id===id);
+const giaDong=l=>{const m=monId(l.id);if(!m)return 0;
+  return (m.giaN+(l.tc||[]).reduce((a,o)=>a+o.gia,0))*l.sl;};
+const tamTinh=()=>GIO.ds.reduce((a,l)=>a+giaDong(l),0);
+const tongCong=()=>Math.max(0,tamTinh()+(+GIO.ship||0)-(+GIO.giam||0));
+const soMonGio=()=>GIO.ds.reduce((a,l)=>a+l.sl,0);
+const macroTxt=x=>x.kcal?`${Math.round(x.kcal)} kcal · P${x.p} C${x.c} F${x.f}`:"";
+
+function renderMenu(){
+  const nhoms=["Tất cả",...new Set(S.menu.map(x=>x.nhom))];
+  $("#mn-nhom").innerHTML=nhoms.map(n=>
+    `<button class="chip${n===mnNhom?" on":""}" data-mn="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#mn-nhom").querySelectorAll("[data-mn]").forEach(b=>b.onclick=()=>{
+    mnNhom=b.dataset.mn;renderMenu();});
+
+  const t=boDau($("#mn-tim").value||"");
+  const ds=S.menu.filter(x=>(mnNhom==="Tất cả"||x.nhom===mnNhom)&&
+    (!t||boDau(x.ten+" "+x.thanhPhan.join(" ")).includes(t)));
+  $("#mn-luoi").innerHTML=ds.length?ds.map(x=>`
+    <div class="mnc" data-mo="${x.id}" role="button" tabindex="0" aria-label="Xem ${esc(x.ten)}">
+      <div class="mnimg">${x.anh
+        ?`<img src="${esc(x.anh)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+        :`<span>${esc(x.ten.slice(0,1).toUpperCase())}</span>`}</div>
+      <div class="mnb">
+        <div class="mnt">${esc(x.ten)}</div>
+        <div class="mnm">${esc(macroTxt(x)||x.nhom)}</div>
+        <div class="mnf"><b>${tienD(x.giaN)}</b>
+          <button class="mnadd" data-them="${x.id}" aria-label="Thêm ${esc(x.ten)}">+</button></div>
+      </div></div>`).join("")
+    :'<div class="empty" style="grid-column:1/-1">Không có món nào khớp.</div>';
+
+  $("#mn-luoi").querySelectorAll("[data-mo]").forEach(el=>{
+    el.onclick=e=>{if(e.target.closest("[data-them]"))return;moMon(el.dataset.mo);};
+    el.onkeydown=e=>{if(e.key==="Enter")moMon(el.dataset.mo);};});
+  $("#mn-luoi").querySelectorAll("[data-them]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const m=monId(b.dataset.them);
+    /* Mon co tuy chon bat buoc (vd build your bowl, do uong chon da) thi mo chi tiet */
+    if((m.tc||[]).some(g=>TUY_CHON[g].min>0&&TUY_CHON[g].ds.length>1)||m.giaN<10000)moMon(m.id);
+    else themGio({id:m.id,sl:1,tc:macDinh(m),gc:""});});
+  veThanhGio();
+}
+
+/* Nhom bat buoc chon 1 thi chon san: da = ICE, dung cu = khong lay; nhom khac lay lua chon 0d. */
+const MAC_DINH={"258048":"ICE","795620":"No | Không"};
+/* Lua chon in ra gio va hoa don: bo "khong lay dung cu", con lai giu. */
+const tcIn=l=>l.tc.filter(o=>!(o.g==="795620"&&o.gia===0));
+function macDinh(m){
+  const o=[];(m.tc||[]).forEach(g=>{const G=TUY_CHON[g];
+    if(G.min>0){const c=G.ds.find(x=>x.ten===(MAC_DINH[g]||""))||G.ds.find(x=>x.gia===0)||G.ds[0];
+      o.push({g,ten:c.ten,gia:c.gia});}});
+  return o;
+}
+
+function themGio(l){
+  const k=JSON.stringify([l.id,l.tc.map(o=>o.g+o.ten).sort(),l.gc]);
+  const f=GIO.ds.find(x=>JSON.stringify([x.id,x.tc.map(o=>o.g+o.ten).sort(),x.gc])===k);
+  if(f)f.sl+=l.sl; else GIO.ds.push(l);
+  luuGio(); veThanhGio(); toast("Đã thêm "+monId(l.id).ten);
+}
+
+function veThanhGio(){
+  const n=soMonGio(), b=$("#mn-gio");
+  b.hidden=!n;
+  if(n)b.innerHTML=`<span><b>${n} món</b> · ${tienD(tongCong())}</span><span>Xem giỏ →</span>`;
+}
+
+function dongModal(){$("#mn-modal").hidden=true;$("#mn-modal").innerHTML="";
+  document.body.style.overflow="";}
+function moModal(html){const m=$("#mn-modal");m.innerHTML=html;m.hidden=false;
+  document.body.style.overflow="hidden";
+  m.onclick=e=>{if(e.target===m||e.target.closest("[data-dong]"))dongModal();};}
+
+/* ---------- Chi tiet mon: anh + cong thuc + tuy chon ---------- */
+function moMon(id){
+  const x=monId(id); if(!x)return;
+  let sl=1, gc="", chon={};
+  macDinh(x).forEach(o=>{chon[o.g]=[o.ten];});
+  const tienMot=()=>x.giaN+Object.entries(chon).reduce((a,[g,arr])=>
+    a+arr.reduce((s,t)=>s+(TUY_CHON[g].ds.find(o=>o.ten===t)||{gia:0}).gia,0),0);
+  const thieu=()=>(x.tc||[]).filter(g=>(chon[g]||[]).length<TUY_CHON[g].min)
+    .map(g=>TUY_CHON[g].ten);
+
+  const ve=()=>{
+    const cuon=$("#mn-modal .mnbody")?$("#mn-modal .mnbody").scrollTop:0;
+    moModal(`<div class="mnbox" role="dialog" aria-label="${esc(x.ten)}">
+      <button class="mnx" data-dong aria-label="Đóng">✕</button>
+      <div class="mnbody">
+        ${x.anh?`<img class="mnhero" src="${esc(x.anh)}" alt="" referrerpolicy="no-referrer">`:""}
+        <div style="padding:16px 20px 8px">
+          <div class="lbl">${esc(x.nhom)}</div>
+          <h2 style="margin:2px 0 4px;font-size:21px">${esc(x.ten)}</h2>
+          <div class="mnm" style="font-size:13px">${esc(macroTxt(x))}</div>
+          ${x.thanhPhan.length?`<div class="lbl" style="margin-top:16px">Công thức món</div>
+            <div class="mntp">${x.thanhPhan.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+          ${x.moTa?`<p style="font-size:13px;color:var(--ink-2);margin:12px 0 0;line-height:1.5">${esc(x.moTa)}</p>`:""}
+          ${(x.tc||[]).map(g=>{const G=TUY_CHON[g], c=chon[g]||[], mot=G.max===1;
+            return `<div class="mntc"><div class="lbl">${esc(G.ten)}
+              <span>${G.min>0?"bắt buộc · ":""}${mot?"chọn 1":"tối đa "+G.max}</span></div>
+              ${G.ds.map((o,i)=>`<label class="mnop${c.includes(o.ten)?" on":""}">
+                <input type="${mot?"radio":"checkbox"}" name="tc${g}" data-g="${g}" data-o="${i}"
+                  ${c.includes(o.ten)?"checked":""}>
+                <span>${esc(o.ten)}</span><b>${o.gia?"+"+tienD(o.gia):""}</b></label>`).join("")}
+            </div>`;}).join("")}
+          <div class="fl" style="margin-top:14px"><label for="mn-gc">Ghi chú món</label>
+            <input type="text" id="mn-gc" value="${esc(gc)}" placeholder="Ví dụ: ít sốt, không hành"></div>
+        </div>
+      </div>
+      <div class="mnfoot">
+        <div class="step"><button data-sl="-1" aria-label="Bớt">−</button><b>${sl}</b>
+          <button data-sl="1" aria-label="Thêm">+</button></div>
+        <button class="btn pri" id="mn-ok" style="flex:1">Thêm vào giỏ · ${tienD(tienMot()*sl)}</button>
+      </div></div>`);
+    $("#mn-modal .mnbody").scrollTop=cuon;
+    $("#mn-gc").oninput=e=>{gc=e.target.value;};
+    $("#mn-modal").querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{
+      sl=Math.max(1,sl+(+b.dataset.sl));ve();});
+    $("#mn-modal").querySelectorAll("[data-g]").forEach(i=>i.onchange=()=>{
+      const g=i.dataset.g, G=TUY_CHON[g], t=G.ds[+i.dataset.o].ten;
+      if(G.max===1)chon[g]=[t];
+      else{const a=chon[g]||[];
+        if(i.checked){if(a.length>=G.max){toast(G.ten+": tối đa "+G.max);i.checked=false;return;}
+          chon[g]=[...a,t];}
+        else chon[g]=a.filter(z=>z!==t);}
+      ve();});
+    $("#mn-ok").onclick=()=>{
+      const th=thieu(); if(th.length){toast("Chưa chọn: "+th.join(", "));return;}
+      const tc=[];(x.tc||[]).forEach(g=>(chon[g]||[]).forEach(t=>{
+        const o=TUY_CHON[g].ds.find(z=>z.ten===t);if(o)tc.push({g,ten:o.ten,gia:o.gia});}));
+      themGio({id:x.id,sl,tc,gc:gc.trim()}); dongModal();};
+  };
+  ve();
+}
+
+/* ---------- Gio hang ---------- */
+function moGio(){
+  if(!GIO.ds.length){dongModal();return;}
+  const k=GIO.khach;
+  moModal(`<div class="mnbox" role="dialog" aria-label="Giỏ hàng">
+    <button class="mnx" data-dong aria-label="Đóng">✕</button>
+    <div class="mnbody"><div style="padding:18px 20px 8px">
+      <h2 style="margin:0 0 12px;font-size:20px">Giỏ hàng · ${soMonGio()} món</h2>
+      ${GIO.ds.map((l,i)=>{const m=monId(l.id);if(!m)return"";
+        const tc=tcIn(l);
+        return `<div class="mrow" style="align-items:flex-start;gap:10px">
+          ${m.anh?`<img src="${esc(m.anh)}" alt="" referrerpolicy="no-referrer" class="mnth">`:""}
+          <div class="nm">${esc(m.ten)}
+            ${tc.length?`<small>${tc.map(o=>esc(o.ten)).join(" · ")}</small>`:""}
+            ${l.gc?`<small style="font-style:italic">“${esc(l.gc)}”</small>`:""}
+            <div class="step sm" style="margin-top:8px"><button data-gs="${i}" data-d="-1" aria-label="Bớt">−</button>
+              <b>${l.sl}</b><button data-gs="${i}" data-d="1" aria-label="Thêm">+</button></div></div>
+          <b style="white-space:nowrap">${tienD(giaDong(l))}</b></div>`;}).join("")}
+
+      <div class="lbl" style="margin-top:18px">Khách hàng</div>
+      <div class="fr">
+        <div class="fl"><label for="kh-ten">Tên</label><input type="text" id="kh-ten" data-kh="ten" value="${esc(k.ten)}"></div>
+        <div class="fl"><label for="kh-sdt">Số điện thoại</label><input type="tel" id="kh-sdt" data-kh="sdt" value="${esc(k.sdt)}"></div>
+      </div>
+      <div class="fl" style="margin-top:8px"><label for="kh-dc">Địa chỉ giao</label>
+        <input type="text" id="kh-dc" data-kh="dc" value="${esc(k.dc)}"></div>
+      <div class="fl" style="margin-top:8px"><label for="kh-gc">Ghi chú đơn</label>
+        <input type="text" id="kh-gc" data-kh="gc" value="${esc(k.gc)}"></div>
+      <div class="fr" style="margin-top:8px">
+        <div class="fl"><label for="gio-ship">Phí ship (đ)</label>
+          <input type="number" id="gio-ship" inputmode="numeric" value="${+GIO.ship||""}" placeholder="0"></div>
+        <div class="fl"><label for="gio-giam">Giảm giá (đ)</label>
+          <input type="number" id="gio-giam" inputmode="numeric" value="${+GIO.giam||""}" placeholder="0"></div>
+      </div>
+      <div class="mntong">
+        <div><span>Tạm tính</span><span>${tienD(tamTinh())}</span></div>
+        ${+GIO.ship?`<div><span>Phí ship</span><span>${tienD(GIO.ship)}</span></div>`:""}
+        ${+GIO.giam?`<div><span>Giảm giá</span><span>−${tienD(GIO.giam)}</span></div>`:""}
+        <div class="big"><span>Tổng cộng</span><span>${tienD(tongCong())}</span></div>
+      </div>
+    </div></div>
+    <div class="mnfoot">
+      <button class="btn" id="gio-xoa">Xoá giỏ</button>
+      <button class="btn pri" id="gio-hd" style="flex:1">Xuất hoá đơn ảnh</button>
+    </div></div>`);
+
+  $("#mn-modal").querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{
+    const l=GIO.ds[+b.dataset.gs]; l.sl+=+b.dataset.d;
+    if(l.sl<=0)GIO.ds.splice(+b.dataset.gs,1);
+    luuGio();veThanhGio();moGio();});
+  $("#mn-modal").querySelectorAll("[data-kh]").forEach(i=>i.oninput=()=>{
+    GIO.khach[i.dataset.kh]=i.value;luuGio();});
+  const tien=(id,k)=>$(id).onchange=e=>{GIO[k]=Math.max(0,+e.target.value||0);luuGio();veThanhGio();moGio();};
+  tien("#gio-ship","ship"); tien("#gio-giam","giam");
+  $("#gio-xoa").onclick=()=>{GIO={ds:[],khach:{ten:"",sdt:"",dc:"",gc:""},ship:0,giam:0};
+    luuGio();veThanhGio();dongModal();toast("Đã xoá giỏ");};
+  $("#gio-hd").onclick=xuatHoaDon;
+}
+
+/* ---------- Hoa don anh ---------- */
+function taiAnh(u){return new Promise(r=>{if(!u)return r(null);
+  const im=new Image(); im.crossOrigin="anonymous";
+  im.onload=()=>r(im); im.onerror=()=>r(null);
+  im.src="/api/anh?u="+encodeURIComponent(u);
+  setTimeout(()=>r(null),6000);});}
+
+function catDong(ctx,txt,w){const tu=String(txt).split(" "),out=[];let d="";
+  tu.forEach(t=>{const th=d?d+" "+t:t; if(ctx.measureText(th).width>w&&d){out.push(d);d=t;}else d=th;});
+  if(d)out.push(d); return out;}
+
+async function veHoaDon(coAnh){
+  const W=720,P=40,font=getComputedStyle(document.body).fontFamily;
+  const F=(s,w=400)=>`${w} ${s}px ${font}`;
+  const now=gioVN().d, ma="HD"+now.getFullYear()+hai(now.getMonth()+1)+hai(now.getDate())+"-"+hai(now.getHours())+hai(now.getMinutes());
+  const luc=hai(now.getHours())+":"+hai(now.getMinutes())+" · "+hai(now.getDate())+"/"+hai(now.getMonth()+1)+"/"+now.getFullYear();
+  const anh=coAnh?await Promise.all(GIO.ds.map(l=>taiAnh((monId(l.id)||{}).anh))):GIO.ds.map(()=>null);
+
+  const thu=document.createElement("canvas").getContext("2d");
+  const dong=GIO.ds.map(l=>{const m=monId(l.id);
+    thu.font=F(17,600); const ten=catDong(thu,m.ten,W-P*2-230);
+    thu.font=F(13); const tc=tcIn(l).map(o=>o.ten+(o.gia?" +"+tienD(o.gia):""));
+    const tcD=tc.length?catDong(thu,tc.join(" · "),W-P*2-230):[];
+    const gcD=l.gc?catDong(thu,"“"+l.gc+"”",W-P*2-230):[];
+    const h=Math.max(76,22+ten.length*22+(tcD.length+gcD.length)*18+24);
+    return {l,m,ten,tcD,gcD,h};});
+  const k=GIO.khach, khD=[k.ten&&"Khách: "+k.ten,k.sdt&&"SĐT: "+k.sdt,k.dc&&"Giao: "+k.dc,k.gc&&"Ghi chú: "+k.gc].filter(Boolean);
+  const H=200+(khD.length?khD.length*24+30:0)+dong.reduce((a,d)=>a+d.h,0)+60+
+    (+GIO.ship?32:0)+(+GIO.giam?32:0)+90+110;
+
+  const cv=document.createElement("canvas"), s=2;
+  cv.width=W*s; cv.height=H*s; const c=cv.getContext("2d"); c.scale(s,s);
+  c.fillStyle="#F7F7F2"; c.fillRect(0,0,W,H);
+  c.fillStyle="#587929"; c.fillRect(0,0,W,150);
+  c.fillStyle="#EEFC80"; c.font=F(44,800); c.fillText(QUAN.ten,P,72);
+  c.fillStyle="#E8F0D2"; c.font=F(15,500); c.fillText(QUAN.khau,P,100);
+  c.font=F(12.5); c.fillStyle="#D9E4BE";
+  c.fillText(QUAN.dc+" · "+QUAN.dt+" · Zalo "+QUAN.zalo,P,128);
+  c.textAlign="right"; c.fillStyle="#FFFFFF"; c.font=F(20,700); c.fillText("HOÁ ĐƠN",W-P,64);
+  c.font=F(13); c.fillStyle="#E8F0D2"; c.fillText(ma,W-P,86); c.fillText(luc,W-P,106);
+  c.textAlign="left";
+
+  let y=184;
+  if(khD.length){c.fillStyle="#202A14"; c.font=F(14.5);
+    khD.forEach(t=>{catDong(c,t,W-P*2).forEach(z=>{c.fillText(z,P,y);y+=24;});}); y+=8;
+    c.strokeStyle="#D6DCC8"; c.beginPath(); c.moveTo(P,y); c.lineTo(W-P,y); c.stroke(); y+=24;}
+
+  dong.forEach((d,i)=>{
+    const im=anh[i], x0=P+(im?76:0);
+    if(im){c.save(); const r=12; c.beginPath();
+      c.roundRect?c.roundRect(P,y,64,64,r):c.rect(P,y,64,64); c.clip();
+      const sz=Math.min(im.naturalWidth,im.naturalHeight);
+      c.drawImage(im,(im.naturalWidth-sz)/2,(im.naturalHeight-sz)/2,sz,sz,P,y,64,64); c.restore();}
+    let yy=y+18;
+    c.fillStyle="#202A14"; c.font=F(17,600); d.ten.forEach(t=>{c.fillText(t,x0,yy);yy+=22;});
+    c.fillStyle="#6B7265"; c.font=F(13); d.tcD.forEach(t=>{c.fillText(t,x0,yy);yy+=18;});
+    c.font="italic "+F(13); d.gcD.forEach(t=>{c.fillText(t,x0,yy);yy+=18;});
+    c.font=F(13.5); c.fillStyle="#6B7265";
+    c.fillText(d.l.sl+" × "+tienD(giaDong(d.l)/d.l.sl),x0,yy+2);
+    c.textAlign="right"; c.fillStyle="#202A14"; c.font=F(17,700);
+    c.fillText(tienD(giaDong(d.l)),W-P,y+18); c.textAlign="left";
+    y+=d.h;
+    c.strokeStyle="#E3E7D8"; c.beginPath(); c.moveTo(P,y-10); c.lineTo(W-P,y-10); c.stroke();
+  });
+
+  y+=14;
+  const hang=(a,b,f)=>{c.font=f; c.fillStyle="#3E4A2C"; c.fillText(a,P,y);
+    c.textAlign="right"; c.fillText(b,W-P,y); c.textAlign="left"; y+=32;};
+  hang("Tạm tính",tienD(tamTinh()),F(15));
+  if(+GIO.ship)hang("Phí ship",tienD(GIO.ship),F(15));
+  if(+GIO.giam)hang("Giảm giá","−"+tienD(GIO.giam),F(15));
+  y+=4; c.fillStyle="#EEFC80";
+  c.roundRect?(c.beginPath(),c.roundRect(P-12,y-30,W-P*2+24,52,14),c.fill()):c.fillRect(P-12,y-30,W-P*2+24,52);
+  c.fillStyle="#202A14"; c.font=F(22,800); c.fillText("Tổng cộng",P,y+4);
+  c.textAlign="right"; c.fillText(tienD(tongCong()),W-P,y+4); c.textAlign="left";
+  y+=70;
+  c.textAlign="center"; c.fillStyle="#587929"; c.font=F(15,600);
+  c.fillText("Cảm ơn bạn đã chọn greendream",W/2,y); c.font=F(12.5); c.fillStyle="#8A9180";
+  c.fillText("greendream.com.vn",W/2,y+22); c.textAlign="left";
+  return {cv,ma};
+}
+
+async function xuatHoaDon(){
+  if(!GIO.ds.length){toast("Giỏ đang trống");return;}
+  const b=$("#gio-hd"); if(b){b.disabled=true;b.textContent="Đang tạo ảnh…";}
+  let kq=await veHoaDon(true), blob=null;
+  try{blob=await new Promise(r=>kq.cv.toBlob(r,"image/png"));}catch(e){blob=null;}
+  /* Anh mon khong ve duoc (vd chua deploy api/anh) thi ve lai khong anh */
+  if(!blob){kq=await veHoaDon(false); blob=await new Promise(r=>kq.cv.toBlob(r,"image/png"));}
+  const ten=kq.ma+".png", file=new File([blob],ten,{type:"image/png"});
+  ghi("hoadon/"+kq.ma,{ma:kq.ma,luc:Date.now(),khach:GIO.khach,ship:+GIO.ship||0,giam:+GIO.giam||0,
+    tong:tongCong(),ds:GIO.ds.map(l=>({mon:(monId(l.id)||{}).ten,sl:l.sl,tc:l.tc.map(o=>o.ten),gc:l.gc,tien:giaDong(l)}))});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"Hoá đơn "+kq.ma});
+    }else throw 0;
+  }catch(e){
+    if(e&&e.name==="AbortError"){} else{
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=ten;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+  }
+  if(b){b.disabled=false;b.textContent="Xuất hoá đơn ảnh";}
+  toast("Đã tạo hoá đơn "+kq.ma);
+}
+
+/* ===================== BẾP · TÀI LIỆU ===================== */
+/* Chep tu 4 to giay dan o bep. Cho nao tren giay con de trong thi o day
+   cung de trong va danh dau CHUA_CHOT — khong tu dien so. */
+const CHUA_CHOT="__CHUA_CHOT__";
+
+const SOCHE=[
+ {nhom:"Tinh bột",
+  note:"Đong bằng cup đong cơm, cùng một cup cho cả gạo và nước",
+  ds:[
+  {ten:"Cơm gạo lứt",thongSo:"1 cup gạo : 1,5 cup nước",
+   dat:"Hạt rời, không lõi cứng",han:"Đông · để mát 24 giờ"},
+  {ten:"Cơm trắng",thongSo:"1 cup gạo : 1,3 cup nước",
+   dat:"Hạt rời, không nhão",han:"Đông · để mát 24 giờ"},
+  {ten:"Quinoa",thongSo:"Không vo · 1 cup : 2,5 cup nước",
+   dat:"Nở bật vòng mầm trắng",han:"Đông · để mát 24 giờ"},
+  {ten:"Khoai lang mật",thongSo:"Rửa, chà vỏ · cắt đôi · 2000W – 15–20 phút",
+   dat:"Xiên đũa lọt, không sạn",han:"Đông · để mát 2 ngày"},
+  {ten:"Khoai tây mini",
+   thongSo:"Rửa, chà vỏ · cắt đôi · hấp 2000W – 10 phút · rồi lò nướng 250°C – 10 phút",
+   dat:"Xiên đũa lọt · vỏ se vàng, mặt cắt hơi cháy cạnh",han:"Mát 2 ngày"}]},
+
+ {nhom:"Đậu & trứng",
+  note:"Đậu phải ngâm 8–12 giờ trong tủ mát từ chiều hôm trước",
+  ds:[
+  {ten:"Đậu gà",
+   thongSo:"Nước = 2/3 đậu · ít muối · 1600W – 10–15 phút → thêm baking soda → 800W – 20 phút",
+   dat:"Bóp bở, hạt còn nguyên hình",han:"Đông · đã nấu để mát 3 ngày"},
+  {ten:"Đậu đen",thongSo:"Như đậu gà, bước cuối 800W – 10 phút",
+   dat:"Mềm, vỏ không bung",han:"Đông · đã nấu để mát 3 ngày"},
+  {ten:"Trứng",thongSo:"Một lớp, không chồng · 2000W – 9 phút → nước đá 5 phút",
+   dat:"Lòng đỏ không viền xám",han:"Mát · bóc 2 ngày, nguyên vỏ 4 ngày"}]},
+
+ {nhom:"Rau",note:"",ds:[
+  {ten:"Rau ăn sống",phu:"mix · kale · spinach · rocket · ngò · mùi tây",
+   thongSo:"3 chậu nước lạnh: trôi đất → rửa sạch → xả cuối · nhấc rau lên, không đổ cả chậu qua rá · quay ráo nửa rổ một lần",
+   dat:"Đáy chậu cuối trong · lá khô ráo, bóp không ra nước",han:"Mát 2 ngày"},
+  {ten:"Bông cải xanh",
+   thongSo:"Tách bông bằng mũi dao, đừng quá nhỏ · một lớp · 2000W – 2 phút → nước đá 30 giây",
+   dat:"Xanh đậm hơn lúc sống, cắn còn giòn",han:"Mát 2 ngày"},
+  {ten:"Bắp",thongSo:"Rạch dọc thân rồi tách hạt · một lớp · 2000W – 2 phút",
+   dat:"Hạt căng bóng, cắn có tiếng",han:"Đông · để mát 2 ngày"},
+  {ten:"Ớt chuông",thongSo:"Rửa · bỏ cuống, lõi trắng và toàn bộ hạt · cắt 4×4cm",
+   dat:"Không sót hạt, sót là đắng",han:"Mát 2 ngày"},
+  {ten:"Hành tây tím",thongSo:"Lột vỏ · cắt đôi · cắt 4×4cm",
+   dat:"",han:"Mát 2 ngày, hộp kín riêng"},
+  {ten:"Cà chua",thongSo:"Rửa · cắt đôi · chỉ cắt lượng dùng trong cữ",
+   dat:"",han:"Mát 1 ngày"}]},
+
+ {nhom:"Trái cây",
+  note:"Quả xanh để ngoài ủ chín, chín rồi mới vào tủ mát · không bỏ quả xanh vào tủ lạnh",
+  ds:[
+  {ten:"Bơ",
+   thongSo:"Ủ chín ngoài · chín rồi mới vào mát · gọt, bỏ hột, cắt "+CHUA_CHOT+" · chỉ cắt theo cữ, vắt chút chanh lên mặt cắt",
+   dat:"Ấn nhẹ gần cuống thấy hơi lún · ruột xanh vàng, không xơ đen",
+   han:"Mát khi quả chín · đã cắt dùng trong cữ"},
+  {ten:"Chuối",
+   thongSo:"Không bỏ tủ lạnh khi còn xanh, vỏ thâm đen và không chín được · chín rồi mới cho vào mát · cắt "+CHUA_CHOT,
+   dat:"Vỏ vàng đều, lấm tấm đốm nâu, không còn xanh ở cuống",
+   han:"Để ngoài đến khi chín · đã cắt dùng ngay"},
+  {ten:"Xoài",thongSo:"Ủ chín ngoài · chín rồi vào mát · gọt vỏ, bỏ hột, cắt "+CHUA_CHOT,
+   dat:"Ấn nhẹ thấy mềm đều, thơm ở cuống",han:"Mát 2 ngày · đã cắt 1 ngày"},
+  {ten:"Thơm",thongSo:"Gọt vỏ · cắt mắt · bỏ lõi cứng · cắt miếng vừa ăn",
+   dat:"",han:"Mát 2 ngày, hộp riêng"}]},
+
+ {nhom:"Protein · sous vide",
+  note:"Thớt đỏ, dao đỏ, làm sau cùng trong cữ · xong phải rửa sạch và tráng nước sôi",
+  ds:[
+  {ten:"Gà",
+   thongSo:"Ngâm trước theo công thức · bể 63°C — tổng 2 tiếng. Thừa sức tiệt trùng: ở 63°C gà chỉ cần giữ 13 phút sau khi lõi đạt",
+   dat:"Túi kín, không nổi · đủ 2 tiếng",han:"Đông · để mát 2 ngày"},
+  {ten:"Bò steak",
+   thongSo:"Bể 59°C — 1 tiếng rưỡi. Chỉ đủ cho miếng dày tối đa 25 mm · 30 mm cần 1¾ h · 40 mm cần 2¼ h",
+   dat:"Đo độ dày trước khi thả túi",han:"Đông · để mát 2 ngày"}]}
+];
+
+const SV_SAI=[
+ "Thời gian giữ tính từ lúc lõi đạt nhiệt, không phải từ lúc thả túi. Riêng phần lên nhiệt có thể mất 45 phút trở lên.",
+ "Độ dày quyết định, không phải cân nặng. Dày gấp đôi thì lên nhiệt gấp bốn. Làm phẳng túi một lớp, không xếp túi đè nhau.",
+ "Bò steak 59°C – 1h30 chỉ đủ cho miếng dày đến 25 mm. Dày hơn là chưa tiệt trùng xong: 30 mm cần 1¾ h, 40 mm cần 2¼ h. Đo thước trước khi thả."];
+
+const QUY_TAC_9=[
+ "Rửa tay mỗi lần đổi nhóm nguyên liệu",
+ "Thớt: đỏ thịt sống · xanh rau sống · trắng đồ chín",
+ "Làm đồ sống xong: rửa sạch rồi tráng nước sôi thớt, dao, khay",
+ "Tủ mát ≤5°C, đọc và ghi sổ 2 lần/ngày",
+ "Không để đồ ngoài quá 2 tiếng",
+ "Làm nguội dàn mỏng trên khay trước khi vào tủ",
+ "Mọi hộp có nhãn: tên – giờ làm – hạn",
+ "Hàng cũ ra ngoài, hàng mới vào trong",
+ "Hết hạn là bỏ, ghi sổ hủy"];
+
+const THU_TU_CU=["Bật nồi đậu trước, lâu nhất","Vận cơm và quinoa",
+ "Hấp: khoai lang → khoai tây → trứng → bắp → bông cải",
+ "Trong lúc chờ: rửa rau ăn sống","Cắt rau củ","Protein sau cùng",
+ "Làm nguội → vào hộp → dán nhãn → vào tủ"];
+
+const CA_SANG=[
+ {ten:"Mở ca",phu:"Trước giờ mở bán",ds:[
+  "Đọc nhiệt kế tủ mát và tủ đông, ghi số vào sổ",
+  "Mở tủ, lấy hết hộp hết hạn bỏ đi, ghi sổ hủy",
+  "Kiểm hàng mới nhận, ký nhận hoặc trả ngay tại chỗ",
+  "Lau và sát khuẩn mặt bàn, thớt, dao, rổ quay rau",
+  "Buộc tóc, tháo nhẫn đồng hồ, mặc tạp dề, rửa tay",
+  "Xem bảng số lượng cần làm, lấy phiếu sơ chế mới"]},
+ {ten:"Bật bể sous vide",phu:"Việc đầu tiên, chạy nền",ds:[
+  "Cài nhiệt độ bể, kiểm bằng nhiệt kế chứ không đọc màn hình máy",
+  "Đo độ dày miếng dày nhất, tra ra tổng thời gian",
+  "Ghi giờ thả túi và giờ phải vớt lên bảng",
+  "Làm phẳng túi một lớp, không xếp túi đè nhau"]},
+ {ten:"Sơ chế cữ sáng",phu:"Theo đúng thứ tự",ds:[
+  "Bật nồi đậu, lâu nhất","Vận cơm và quinoa",
+  "Hấp: khoai lang → khoai tây → trứng → bắp → bông cải",
+  "Trong lúc chờ: rửa rau ăn sống","Cắt rau củ",
+  "Làm nguội dàn khay → vào hộp → dán nhãn → vào tủ"]},
+ {ten:"Sốt và bán thành phẩm",phu:"",ds:[
+  "Kiểm hũ sốt còn lại, làm bù loại nào sắp hết",
+  "Kiểm đồ ngâm và hummus, làm bù theo công thức",
+  "Cân theo gram, dụng cụ phải khô hoàn toàn",
+  "Mỗi hũ một muôi riêng, dán nhãn đầy đủ"]},
+ {ten:"Soạn line và mở bán",phu:"",ds:[
+  "Xếp topping ra line theo đúng vị trí cố định",
+  "Kiểm đủ hộp, nắp, muỗng, túi, tem",
+  "Điền số lượng đã làm vào phiếu sơ chế",
+  "Mở bán trên Grab"]}];
+
+const CA_TOI=[
+ {ten:"Nhận ca",phu:"",ds:[
+  "Đọc phần bàn giao của ca sáng, hỏi lại chỗ nào chưa rõ",
+  "Đọc nhiệt kế tủ, ghi số vào sổ",
+  "Đi một vòng line: món nào sắp hết, món nào trông không ổn",
+  "Rửa tay, mặc tạp dề"]},
+ {ten:"Cữ bổ sung",phu:"14:00 – 15:00",ds:[
+  "Làm bù đúng những món đã hết, không làm thừa",
+  "Ưu tiên theo thứ tự: protein → cơm → rau sống → rau củ",
+  "Làm nguội và dán nhãn y như cữ sáng",
+  "Điền tiếp số lượng vào phiếu sơ chế của cữ chiều"]},
+ {ten:"Giờ cao điểm tối",phu:"",ds:[
+  "Giữ topping lạnh, không để khay ngoài line quá 2 tiếng",
+  "Hết món nào thì tắt món đó trên Grab ngay, đừng để khách đặt rồi mới báo",
+  "Không trộn hàng mới vào khay hàng cũ, thay khay"]},
+ {ten:"Đóng ca",phu:"",ds:[
+  "Cất đồ theo checklist Cất đồ cuối ca",
+  "Ngâm đậu cho cữ sáng mai, đậy nắp, để tủ mát, dán nhãn giờ ngâm",
+  "Ghi sổ hủy trong ngày",
+  "Ghi lượng tồn từng nguyên liệu để đặt hàng",
+  "Nhập hai phiếu sơ chế vào sheet Nhật ký",
+  "Đọc nhiệt kế tủ lần cuối, ghi sổ",
+  "Rửa và úp khô rổ quay rau, thớt, dao, khay",
+  "Lau bàn, sát khuẩn, đổ rác",
+  "Viết phần bàn giao cho ca mai"]}];
+
+const BA_VIEC="Ba việc không được bỏ dù trễ giờ: ngâm đậu · ghi nhiệt độ tủ · nhập phiếu sơ chế. Bỏ một trong ba thì sáng mai cả bếp phải chạy bù.";
+
+const BA_CAU_HOI=[
+ "Nó nằm ngoài tủ bao lâu rồi? Quá 2 tiếng ở nhiệt độ phòng thì bỏ, dù trông vẫn ổn.",
+ "Nhãn còn hạn không? Hết hạn thì bỏ và ghi sổ hủy. Không ngửi, không nếm thử.",
+ "Có đang định trộn mẻ mới vào mẻ cũ không? Không bao giờ. Hai mẻ là hai hộp, hai nhãn."];
+
+const CAT_DO_NOI=[
+ {ten:"Vào tủ đông",
+  noiDung:"Quinoa · Cơm gạo lứt · Cơm trắng · Khoai lang mật · Bắp · Gà đã sous vide · Bò đã sous vide · Falafel · Đậu gà đã nấu · Đậu gà đã ngâm · Đậu đen đã nấu · Đậu đen đã ngâm · Sốt lime cilantro · Chimichurri · Pesto · Nước ép",
+  them:"Hạn tủ đông: "+CHUA_CHOT},
+ {ten:"Vào tủ mát",
+  noiDung:"Tất cả những thứ còn lại. Rau ăn sống · rau củ cắt · cà chua · thơm · hành tây tím · khoai tây mini · trứng · toàn bộ đồ ngâm · hummus · pico de gallo · các loại sốt còn lại.",
+  them:"Hạn của từng món xem tab Sơ chế."},
+ {ten:"Để ngoài — khu ủ chín",
+  noiDung:"Chỉ trái cây còn xanh: bơ, chuối, xoài, thơm chưa chín. Quả xanh bỏ tủ lạnh là hỏng chứ không chín — chuối thâm vỏ, bơ sượng. Mỗi tối kiểm một lượt, quả nào chín thì chuyển vào tủ mát ngay tối đó.",
+  them:"Dùng theo độ chín, không theo ngày nhập."},
+ {ten:"Rã đông",
+  noiDung:"1. Rã trong tủ mát, không để ngoài bàn, không ngâm nước nóng. 2. Đã rã đông thì không cấp đông lại. 3. Rã xong thì tính hạn như đồ mát, kể từ lúc rã xong. 4. Cấp đông theo từng phần nhỏ để chỉ rã đúng lượng cần.",
+  them:""}];
+
+const LAM_NGUOI="Đồ nóng vừa nấu không được bỏ thẳng vào tủ đông. Dàn mỏng ra khay cho nguội trước, rồi mới chia phần và cấp đông. Bỏ nguyên nồi cơm nóng vào tủ đông thì lõi vẫn nằm trong vùng nhiệt nguy hiểm hàng tiếng, và còn làm mấy thứ đang đông xung quanh bị rã ra.";
+
+const CAT_DO=[
+ {nhom:"Rau ăn sống",cach:"Để thật ráo · thay giấy thấm mới · hộp kín, không nén chặt · ngăn trên",
+  bo:"Lá nhụn, đáy hộp đọng nước, có mùi chua"},
+ {nhom:"Rau củ cắt",phu:"ớt chuông, bông cải, bắp",
+  cach:"Hộp kín riêng từng loại, không dồn chung",bo:"Chảy nước nhiều, đổi màu, mềm oặt"},
+ {nhom:"Hành tây tím",cach:"Hộp nắp đậy thật chặt, để riêng một ngăn",bo:"Nhớt ở mặt cắt"},
+ {nhom:"Cà chua cắt · Thơm",cach:"Hộp riêng có nắp, không để lẫn với rau lá",
+  bo:"Cà chua cắt từ cữ sáng thì bỏ, không để qua đêm"},
+ {nhom:"Trái cây",phu:"bơ, chuối, xoài, thơm",
+  cach:"Quả chín → hộp kín, tủ mát · quả còn xanh → để ngoài khu ủ chín, không bỏ tủ lạnh",
+  bo:"Bơ đã cắt còn thừa · chuối cắt còn thừa · quả có đốm mềm úng"},
+ {nhom:"Cơm · Quinoa",cach:"Kiểm đã nguội hẳn chưa rồi mới đậy nắp · nhãn rõ giờ nấu",
+  bo:"Quá 24 giờ kể từ giờ nấu ghi trên nhãn"},
+ {nhom:"Khoai · Bắp · Trứng · Đậu",cach:"Hộp kín, nhãn đầy đủ",bo:"Quá hạn ghi trên nhãn"},
+ {nhom:"Protein sous vide",phu:"gà, bò steak",
+  cach:"Ngăn riêng, không chung ngăn với rau ăn sống · túi hoặc hộp kín",
+  bo:"Phần đã hâm lại một lần · túi bị xì nước"},
+ {nhom:"Sốt",cach:"Lau sạch miệng hũ · đậy kín · lấy muôi ra đem rửa, không để muôi trong hũ qua đêm",
+  bo:"Có váng, đổi mùi, đổi màu, tách nước"},
+ {nhom:"Đồ ngâm",cach:"Kiểm nguyên liệu còn ngập nước ngâm không, chèn cho chìm lại",
+  bo:"Phần nổi lên bị thâm · nước ngâm đục hoặc có váng"},
+ {nhom:"Hummus · Falafel sống",cach:"Hộp kín, ép màng sát mặt cho hummus",
+  bo:"Quá hạn trên nhãn · mặt hummus đổi màu sẫm"},
+ {nhom:"Pico de gallo · Salad trộn",cach:CHUA_CHOT,
+  bo:"Chưa chốt: cuối ngày cất lại hay bỏ hết? Hai món này ra nước nhanh"}];
+
+const QUET_CUOI=[
+ "Không còn hộp nào nằm ngoài tủ",
+ "Mọi hộp trong tủ đều có nhãn đọc được",
+ "Hàng cũ kéo ra ngoài, hàng mới đẩy vào trong",
+ "Cửa tủ đóng kín, không bị hộp kênh ra",
+ "Không còn khay nào để quên trong lò hoặc xửng"];
+
+const SO_SACH=[
+ "Ghi sổ hủy: tên, lượng, lý do",
+ "Đọc và ghi nhiệt độ tủ lần cuối",
+ "Ngâm đậu cho mai, dán nhãn giờ ngâm",
+ "Nhập hai phiếu sơ chế vào sheet Nhật ký",
+ "Viết phần bàn giao cho ca sau"];
+
+/* ---- Cong thuc ban thanh pham. g = gram cho MOT me. ---- */
+const NGAM=[
+ {ten:"Hành tây tím",chinh:250,giam:100,nuoc:100,duong:35,muoi:5,
+  cat:"Bóc vỏ, thái lát mỏng 2–3 mm"},
+ {ten:"Ớt jalapeño",chinh:250,giam:150,nuoc:100,duong:25,muoi:7,
+  cat:"Rửa, để thật ráo, thái lát 3–4 mm"},
+ {ten:"Củ dền",chinh:500,giam:200,nuoc:160,duong:40,muoi:8,
+  cat:"Gọt vỏ, rửa, để thật ráo · hạt lựu 4–5 mm hoặc bào lát mỏng · dùng sống, không hấp"},
+ {ten:"Cà rốt",chinh:1000,giam:200,nuoc:1200,duong:200,muoi:null,
+  cat:"Thành phẩm ≈ 1.000 g · chưa có lượng muối, hỏi quản lý trước khi làm"},
+ {ten:"Bắp cải tím",chinh:1000,giam:300,nuoc:1200,duong:300,muoi:null,
+  cat:"Thành phẩm ≈ 1.000 g · chưa có lượng muối, hỏi quản lý trước khi làm"}];
+
+const NGAM_BUOC=[
+ "Sơ chế nguyên liệu chính theo cột Cắt",
+ "Hòa giấm táo + nước lọc + đường + muối, đun nhẹ cho tan hoàn toàn, không đun sôi lâu",
+ "Để nước ngâm bớt nhiệt rồi mới đổ lên nguyên liệu",
+ "Đảm bảo nguyên liệu ngập hoàn toàn, chèn cho chìm",
+ "Để nguội hẳn mới đậy nắp → vào tủ mát → dán nhãn"];
+
+const NGAM_LOI=[
+ "Đổ nước ngâm còn nóng già → rau củ chín mềm, mất giòn",
+ "Nguyên liệu nổi lên khỏi mặt nước → phần nổi hỏng trước, kéo hỏng cả hũ",
+ "Đậy nắp khi còn ấm → hơi đọng trên nắp nhỏ xuống, hũ nhanh có váng"];
+
+const CONG_THUC=[
+ {id:"ga",ten:"Ngâm gà",quy:"cho 10 kg gà",dv:"g",
+  ds:[{ten:"Muối",g:300},{ten:"Dầu hào",g:200},{ten:"Đường",g:100},
+      {ten:"Nước nấu",g:1000,dv:"ml"},{ten:"Nước lọc",g:6000,dv:"ml"}],
+  tong:"Tổng nước ngâm 7 L",
+  buoc:["Đun 1 L nước, hòa tan hoàn toàn muối, đường, dầu hào",
+        "Đổ 6 L nước lọc lạnh vào để hạ nhiệt",
+        "Nước ngâm phải nguội hẳn mới cho gà vào",
+        "Ngâm trong tủ mát, gà ngập hoàn toàn",
+        "Vớt ra, để ráo, vào túi sous vide"],
+  canh:"Không bao giờ đổ nước ngâm còn ấm lên gà sống — gà rơi vào vùng nhiệt vi khuẩn sinh sôi nhanh nhất. Không dùng lại nước ngâm cho mẻ sau.",
+  thieu:"Thời gian ngâm chưa chốt"},
+
+ {id:"hummus",ten:"Hummus",quy:"mẻ 304 g",dv:"g",
+  ds:[{ten:"Chickpeas đã nấu chín",g:240},{ten:"Tahini",g:10},
+      {ten:"Nước cốt chanh xanh",g:10},{ten:"Tỏi",g:3},{ten:"Olive oil",g:8},
+      {ten:"Nước lạnh",g:30},{ten:"Muối",g:2.5},{ten:"Sweet paprika",g:0.5}],
+  tong:"Tổng 304 g",
+  dat:["Creamy, mịn, không bở","Vét bằng muỗng vẫn giữ form",
+       "Không có nước tự do ở đáy hộp","Phết bánh mì dễ dàng"],
+  canh:"Nước lạnh là biến số duy nhất để chỉnh. Thêm hoặc bớt từng 5 g, không đổ ước chừng.",
+  bien:"Beet Hummus: thêm 60 g củ dền hấp chín để thật ráo, hạ chanh còn 8 g và nước còn 15–25 g."},
+
+ {id:"falafel",ten:"Falafel",quy:"mẻ 1.305 g",dv:"g",
+  ds:[{ten:"Đậu gà ngâm",g:700},{ten:"Đậu gà luộc",g:300},{ten:"Ngò rí",g:80},
+      {ten:"Hành tây trắng",g:80},{ten:"Mùi tây",g:80},{ten:"Tỏi",g:30},
+      {ten:"Bột cumin",g:5},{ten:"Bột coriander",g:5},{ten:"Muối",g:15},
+      {ten:"Bột mì",g:10}],
+  tong:"Tổng 1.305 g",
+  buoc:["Xay đậu gà cùng ngò rí, hành tây, mùi tây, tỏi",
+        "Xay thô, không thành paste mịn",
+        "Thêm cumin, coriander, muối, bột mì",
+        "Trộn đều, để lạnh cho hỗn hợp ổn định",
+        "Vo viên theo định lượng bán hàng"],
+  canh:"Hai loại đậu gà không thay nhau được. Đậu ngâm giữ kết cấu, đậu luộc làm chất kết dính."},
+
+ {id:"pico",ten:"Pico de gallo",quy:"≈ 500 g",dv:"g",
+  ds:[{ten:"Cà chua",g:350},{ten:"Hành tây tím",g:65},{ten:"Ngò rí",g:20},
+      {ten:"Nước cốt chanh",g:30},{ten:"Ớt xanh / jalapeño",g:15},
+      {ten:"Muối",g:5},{ten:"Đường",g:3},{ten:"Tiêu đen",g:0.5}],
+  tong:"Tổng ≈ 500 g",
+  buoc:["Cà chua bỏ ruột hạt, cắt hạt lựu","Hành tím cắt hạt lựu nhỏ",
+        "Ớt bỏ hạt, băm nhỏ","Ngò rí thái nhỏ",
+        "Trộn đều với chanh, muối, đường, tiêu"],
+  canh:"Bỏ ruột hạt cà chua là bước quyết định. Để nguyên thì pico chảy nước, đáy hộp đọng nước, khách thấy ngay."},
+
+ {id:"tcs",ten:"Tomato cucumber salad",quy:"chưa chốt",dv:"g",ds:[],
+  thieu:"Cả công thức chưa chốt: dưa leo có bỏ ruột không, và trộn sẵn theo cữ hay trộn khi lên đơn. Cà chua và dưa leo đều ra nước nhanh."}];
+
+const CT_CHUA_CHOT=[
+ "Lượng muối cho cà rốt và bắp cải tím.",
+ "Nước ngâm cà rốt và bắp cải tím loãng hơn hẳn ba món kia (1 giấm : 4–6 nước, so với 1 : 0,7–1) — vị nhạt hơn và giữ được ngắn hơn; nếu cố ý thì ghi rõ, nếu không thì nên thử lại.",
+ "Hạn dùng của đồ ngâm, hummus, falafel sống và pico (món nước ngâm loãng để hạn ngắn nhất)."];
+
+/* ---- Phieu so che ---- */
+const PHIEU=[
+ {nhom:"Tinh bột",ds:[["Cơm lứt","cup"],["Cơm trắng","cup"],["Quinoa","cup"],
+   ["Khoai lang","kg"],["Khoai tây","kg"]]},
+ {nhom:"Đậu & trứng",ds:[["Đậu gà","kg"],["Đậu đen","kg"],["Trứng","quả"]]},
+ {nhom:"Rau ăn sống",ds:[["Rau mix","kg"],["Kale","kg"],["Spinach","kg"],
+   ["Rocket","kg"],["Ngò","kg"],["Mùi tây","kg"]]},
+ {nhom:"Rau củ",ds:[["Bông cải","kg"],["Bắp","kg"],["Cà chua","kg"],
+   ["Ớt chuông","kg"],["Hành tím","kg"],["Thơm","trái"]]},
+ {nhom:"Protein",ds:[["Gà","kg"],["Bò steak","kg"]]},
+ {nhom:"Sốt",ds:[["Tổng số hộp sốt","hộp"]]}];
+
+/* ===================== BẾP · TAB TÀI LIỆU ===================== */
+let tabBep="nay", meSo={};
+const BEP_TABS=["nay","ca","soche","congthuc","phieu","kho"];
+
+function tabBepGo(t){
+  tabBep=t;
+  BEP_TABS.forEach(x=>{$("#b-"+x).hidden=(x!==t);});
+  document.querySelectorAll("#b-tabs button").forEach(b=>
+    b.setAttribute("aria-current",String(b.dataset.bt===t)));
+  try{localStorage.setItem("xm.bt",t);}catch(e){}
+  ({nay:renderMenu,ca:renderQuyTrinh,soche:renderSoChe,congthuc:renderCongThuc,
+    phieu:renderPhieu,kho:renderSotKho}[t]||(()=>{}))();
+}
+
+/* Danh dau nhung cho tren giay con bo trong, de nguoi lam di hoi chu khong doan. */
+const veChuaChot=s=>String(s??"").split(CHUA_CHOT)
+  .map(esc).join('<b style="color:var(--crit)">chưa chốt</b>');
+const coChuaChot=s=>String(s??"").includes(CHUA_CHOT);
+/* Gram sau khi nhan me: bo duoi .0, giu toi da 1 so le. */
+const gam=n=>{const v=Math.round(n*10)/10;
+  return (Number.isInteger(v)?v:v.toFixed(1)).toString().replace(".",",");};
+
+/* ---------- Tab Quy trinh ca ---------- */
+function khoaQT(){return ngayVN()+"__"+($("#qt-ca").value||"sang");}
+function layQT(){return S.qtca[khoaQT()]||{};}
+function datQT(k,v){
+  const key=khoaQT(), o={...layQT()};
+  if(v)o[k]=Date.now(); else delete o[k];
+  S.qtca[key]=o; ghi("qtca/"+key,o);
+}
+
+function renderQuyTrinh(){
+  const ca=$("#qt-ca").value||"sang", cur=layQT();
+  const nhom=ca==="sang"?CA_SANG:CA_TOI, tien=ca==="sang"?"s":"t";
+
+  const tong=nhom.reduce((a,g)=>a+g.ds.length,0);
+  const xong=nhom.reduce((a,g,gi)=>a+g.ds.filter((_,i)=>cur[tien+gi+"-"+i]).length,0);
+  $("#qt-dem").textContent=xong+"/"+tong+" việc";
+
+  const oTick=(k,t)=>`<div class="ck${cur[k]?" done":""}">
+    <input type="checkbox" id="qt${k}" data-qt="${k}"${cur[k]?" checked":""}>
+    <label for="qt${k}">${esc(t)}</label>
+    <span style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">${
+      cur[k]?gioPhut(cur[k]):""}</span></div>`;
+
+  $("#qt-ds").innerHTML=nhom.map((g,gi)=>
+    `<div class="card"><div class="lbl">${gi+1} · ${esc(g.ten)}${
+       g.phu?' <span style="font-weight:400;text-transform:none">· '+esc(g.phu)+"</span>":""}</div>
+     ${g.ds.map((t,i)=>oTick(tien+gi+"-"+i,t)).join("")}</div>`).join("")+
+    (ca==="toi"?`<div class="banner">${esc(BA_VIEC)}</div>`:"");
+
+  $("#qt-catdo").innerHTML=ca!=="toi"?"":`
+    <div class="card"><div class="lbl">Ba câu hỏi cho mỗi hộp</div>
+      ${BA_CAU_HOI.map((t,i)=>`<div class="mrow"><div class="nm">${i+1}. ${esc(t)}</div></div>`).join("")}
+    </div>
+    <div class="g2">${CAT_DO_NOI.map(x=>
+      `<div class="card"><div class="lbl">${esc(x.ten)}</div>
+       <p style="font-size:13.5px;line-height:1.55;margin:0">${esc(x.noiDung)}</p>
+       ${x.them?`<p style="font-size:11.5px;color:${coChuaChot(x.them)?"var(--crit)":"var(--ink-3)"};margin:9px 0 0">${veChuaChot(x.them)}</p>`:""}
+       </div>`).join("")}</div>
+    <div class="banner">${esc(LAM_NGUOI)}</div>
+    <div class="card"><div class="lbl">Cất đồ cuối ca</div>
+      <div class="tw"><table><thead><tr><th style="width:30px"></th><th>Nhóm</th>
+        <th>Cất thế nào</th><th>Bỏ ngay nếu</th></tr></thead><tbody>${
+        CAT_DO.map((r,i)=>`<tr><td><input type="checkbox" data-qt="c${i}"${
+          cur["c"+i]?" checked":""} aria-label="${esc(r.nhom)}"></td>
+          <td><b>${esc(r.nhom)}</b>${r.phu?`<br><small style="color:var(--ink-3)">${esc(r.phu)}</small>`:""}</td>
+          <td style="font-size:13px">${veChuaChot(r.cach)}</td>
+          <td style="font-size:13px">${esc(r.bo)}</td></tr>`).join("")}
+      </tbody></table></div></div>
+    <div class="g2">
+      <div class="card"><div class="lbl">Quét cuối</div>
+        ${QUET_CUOI.map((t,i)=>oTick("q"+i,t)).join("")}</div>
+      <div class="card"><div class="lbl">Việc sổ sách đi kèm</div>
+        ${SO_SACH.map((t,i)=>oTick("b"+i,t)).join("")}</div>
+    </div>`;
+
+  $("#qt-bg").innerHTML=`<div class="card"><div class="lbl">Bàn giao cho ca sau</div>
+    <div class="fr" style="margin-top:4px">
+      <div class="fl"><label for="bg1">Món sắp hết, cần làm bù</label>
+        <input type="text" id="bg1" data-bg="hetMon" value="${esc(cur.hetMon||"")}"></div>
+      <div class="fl"><label for="bg2">Sự cố, hàng hỏng, thiếu hàng</label>
+        <input type="text" id="bg2" data-bg="suCo" value="${esc(cur.suCo||"")}"></div>
+      <div class="fl"><label for="bg3">Việc chưa làm xong</label>
+        <input type="text" id="bg3" data-bg="chuaXong" value="${esc(cur.chuaXong||"")}"></div>
+    </div></div>`;
+
+  document.querySelectorAll("#v-kitchen [data-qt]").forEach(el=>el.onchange=()=>{
+    datQT(el.dataset.qt,el.checked); renderQuyTrinh();});
+  document.querySelectorAll("#v-kitchen [data-bg]").forEach(el=>el.onchange=()=>{
+    const key=khoaQT(), o={...layQT()};
+    o[el.dataset.bg]=el.value.trim(); S.qtca[key]=o; ghi("qtca/"+key,o);
+    toast("Đã lưu bàn giao");});
+}
+
+/* ---------- Tab So che ---------- */
+function renderSoChe(){
+  const tim=boDau($("#sc-tim").value||"");
+  const loc=g=>g.ds.filter(x=>!tim||boDau(x.ten+" "+(x.phu||"")+" "+x.thongSo).includes(tim));
+  const nhom=SOCHE.map(g=>({...g,ds:loc(g)})).filter(g=>g.ds.length);
+
+  $("#sc-bang").innerHTML=nhom.length?nhom.map(g=>
+    `<div class="card"><div class="lbl">${esc(g.nhom)}</div>
+     ${g.note?`<p style="font-size:11.5px;color:var(--ink-3);margin:-2px 0 10px">${esc(g.note)}</p>`:""}
+     <div class="tw"><table><thead><tr><th>Nguyên liệu</th><th>Thông số</th>
+       <th>Đạt khi</th><th>Hạn dùng</th></tr></thead><tbody>${
+       g.ds.map(x=>`<tr>
+         <td><b>${esc(x.ten)}</b>${x.phu?`<br><small style="color:var(--ink-3)">${esc(x.phu)}</small>`:""}</td>
+         <td style="font-size:13px">${veChuaChot(x.thongSo)}</td>
+         <td style="font-size:13px">${esc(x.dat||"—")}</td>
+         <td style="font-size:13px;white-space:nowrap">${esc(x.han)}</td></tr>`).join("")}
+     </tbody></table></div></div>`).join("")
+    :'<div class="card"><div class="empty">Không có nguyên liệu nào khớp.</div></div>';
+
+  $("#sc-them").innerHTML=tim?"":`
+    <div class="g2">
+      <div class="card"><div class="lbl">Sous vide · ba điều dễ sai</div>
+        ${SV_SAI.map((t,i)=>`<div class="mrow"><div class="nm">${i+1}. ${esc(t)}</div></div>`).join("")}</div>
+      <div class="card"><div class="lbl">Thứ tự làm trong cữ</div>
+        ${THU_TU_CU.map((t,i)=>`<div class="mrow"><div class="nm">${i+1}. ${esc(t)}</div></div>`).join("")}
+        <p style="font-size:11.5px;color:var(--crit);margin:11px 0 0">
+          Bước 4 và bước 6 không được đổi chỗ.</p></div>
+    </div>
+    <div class="card"><div class="lbl">9 quy tắc chung</div>
+      ${QUY_TAC_9.map((t,i)=>`<div class="mrow"><div class="nm">${i+1}. ${esc(t)}</div></div>`).join("")}</div>`;
+}
+
+/* ---------- Tab Cong thuc ---------- */
+function soMe(id){return +meSo[id]||1;}
+/* Dong tong nhan theo so me; 1 me thi giu nguyen chu tren to giay. */
+function tongMe(c,n){
+  if(n===1)return c.tong;
+  if(c.id==="ga")return "Tổng nước ngâm "+gam(7*n)+" L · cho "+gam(10*n)+" kg gà";
+  const s=c.ds.filter(x=>!x.dv).reduce((a,x)=>a+x.g,0);
+  return "Tổng "+(c.tong.includes("≈")?"≈ ":"")+gam(s*n)+" g";
+}
+
+/* Moi cong thuc thanh mot muc de chon: 5 mon ngam tach rieng, con lai giu nguyen. */
+const CT_DS=[
+  ...NGAM.map((x,i)=>({id:"ngam"+i,ten:x.ten+" ngâm",ngam:x})),
+  ...CONG_THUC.map(c=>({id:c.id,ten:c.ten,ct:c}))];
+const HAN_CHUA_CHOT={ngam:"Hạn dùng đồ ngâm chưa chốt",hummus:"Hạn dùng hummus chưa chốt",
+  falafel:"Hạn dùng falafel sống chưa chốt",pico:"Hạn dùng pico chưa chốt"};
+let ctChon=null;
+try{ctChon=localStorage.getItem("xm.ct");}catch(e){}
+
+function renderCongThuc(){
+  if(!CT_DS.some(x=>x.id===ctChon))ctChon=CT_DS[0].id;
+  $("#ct-chon").innerHTML=CT_DS.map(x=>
+    `<button class="chip${x.id===ctChon?" on":""}" data-ct="${x.id}">${esc(x.ten)}</button>`).join("");
+  $("#ct-chon").querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{
+    ctChon=b.dataset.ct; try{localStorage.setItem("xm.ct",ctChon);}catch(e){}
+    renderCongThuc();});
+
+  const it=CT_DS.find(x=>x.id===ctChon), n=soMe(ctChon);
+  const oMe=`<div class="fr" style="margin:2px 0 10px;align-items:flex-end">
+      <div class="fl" style="max-width:140px"><label for="me-${it.id}">Làm mấy mẻ</label>
+        <input type="number" id="me-${it.id}" data-me="${it.id}" min="0.5" step="0.5" value="${n}"></div></div>`;
+  const ds=(t,arr)=>arr&&arr.length?`<div class="lbl" style="margin-top:14px">${t}</div>
+    ${arr.map((s,i)=>`<div class="mrow"><div class="nm">${i+1}. ${esc(s)}</div></div>`).join("")}`:"";
+  const doDo=s=>`<p style="font-size:12.5px;color:var(--crit);margin:10px 0 0;font-weight:500">${esc(s)}</p>`;
+  let html;
+
+  if(it.ngam){
+    const x=it.ngam, loang=x.muoi===null;
+    const nl=[[x.ten,x.chinh],["Giấm táo",x.giam],["Nước lọc",x.nuoc],["Đường",x.duong],["Muối",x.muoi]];
+    html=`<div class="card"><div class="lbl">${esc(it.ten)} · mẻ ${gam(x.chinh)} g nguyên liệu chính</div>
+      ${oMe}
+      <div class="tw"><table><tbody>${nl.map(([t,g])=>`<tr><td>${esc(t)}</td>
+        <td class="num">${g===null?'<b style="color:var(--crit)">chưa chốt</b>':"<b>"+gam(g*n)+"</b> g"}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="banner" style="margin-top:12px">Cắt: ${esc(x.cat)}</div>
+      ${ds("Cách làm",NGAM_BUOC)}${ds("Ba lỗi làm hỏng cả mẻ",NGAM_LOI)}
+      ${loang?doDo("Nước ngâm món này loãng hơn hẳn ba món kia (1 giấm : 4–6 nước), vị nhạt hơn và giữ được ngắn hơn. Hỏi quản lý trước khi làm."):""}
+      ${doDo(HAN_CHUA_CHOT.ngam)}</div>`;
+  }else{
+    const c=it.ct;
+    html=`<div class="card"><div class="lbl">${esc(c.ten)} · ${esc(c.quy)}</div>
+      ${c.ds.length?oMe+`<div class="tw"><table><tbody>${c.ds.map(x=>
+        `<tr><td>${esc(x.ten)}</td><td class="num"><b>${gam(x.g*n)}</b> ${esc(x.dv||c.dv)}</td></tr>`).join("")}
+        ${c.tong?`<tr><td><b>${esc(tongMe(c,n))}</b></td><td></td></tr>`:""}</tbody></table></div>`:""}
+      ${ds("Cách làm",c.buoc)}${ds("Đạt khi",c.dat)}
+      ${c.canh?`<div class="banner" style="margin-top:12px">${esc(c.canh)}</div>`:""}
+      ${c.bien?`<p style="font-size:12.5px;color:var(--ink-2);margin:10px 0 0">${esc(c.bien)}</p>`:""}
+      ${c.thieu?doDo(c.thieu):""}${HAN_CHUA_CHOT[c.id]?doDo(HAN_CHUA_CHOT[c.id]):""}</div>`;
+  }
+  $("#ct-mot").innerHTML=html;
+  const i=$("#ct-mot [data-me]");
+  if(i)i.oninput=()=>{meSo[i.dataset.me]=Math.max(0.5,+i.value||1);
+    const pos=i.value; renderCongThuc(); const j=$("#ct-mot [data-me]"); if(j){j.focus();}};
+}
+
+/* ---------- Tab Phieu so che ---------- */
+function khoaPhieu(){return ($("#ph-ngay").value||ngayVN())+"__"+($("#ph-cu").value||"sang");}
+function layPhieu(){return S.phieu[khoaPhieu()]||{};}
+
+function renderPhieu(){
+  const cur=layPhieu();
+  const soO=PHIEU.reduce((a,g)=>a+g.ds.length,0);
+  const daDien=PHIEU.reduce((a,g,gi)=>
+    a+g.ds.filter((_,i)=>cur["p"+gi+"-"+i]!==undefined&&cur["p"+gi+"-"+i]!=="").length,0);
+  $("#ph-dem").textContent=daDien+"/"+soO+" ô đã điền";
+
+  $("#ph-ds").innerHTML=PHIEU.map((g,gi)=>
+    `<div class="card"><div class="lbl">${esc(g.nhom)}</div>
+     ${g.ds.map(([ten,dv],i)=>`<div class="mrow" style="gap:8px">
+       <div class="nm">${esc(ten)}<small>${esc(dv)}</small></div>
+       <input type="number" step="0.1" data-ph="p${gi}-${i}" style="width:100px;flex:none;text-align:right"
+         value="${cur["p"+gi+"-"+i]??""}" aria-label="${esc(ten)} (${esc(dv)})"></div>`).join("")}
+     </div>`).join("");
+
+  $("#ph-cuoi").innerHTML=`<div class="card">
+    <div class="fr">
+      <div class="fl"><label for="ph-nguoi">Người làm</label>
+        <select id="ph-nguoi" data-phm="nguoi"><option value="">— chọn —</option>${
+          S.staff.map(p=>`<option value="${esc(p.ten)}"${
+            cur.nguoi===p.ten?" selected":""}>${esc(p.ten)}</option>`).join("")}</select></div>
+      <div class="fl"><label for="ph-gc">Ghi chú: hàng hỏng, thiếu hàng, sự cố</label>
+        <input type="text" id="ph-gc" data-phm="ghiChu" value="${esc(cur.ghiChu||"")}"></div>
+      <button class="btn pri" id="ph-gui">Chốt cữ, đẩy lên sheet</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
+      Món không làm thì để trống, đừng ghi 0.${
+      cur.daGui?' · Đã đẩy lên sheet lúc '+esc(gioPhut(cur.daGui)):""}</p></div>`;
+
+  document.querySelectorAll("#v-kitchen [data-ph]").forEach(el=>el.onchange=()=>{
+    const key=khoaPhieu(), o={...layPhieu()};
+    if(el.value==="")delete o[el.dataset.ph]; else o[el.dataset.ph]=+el.value;
+    S.phieu[key]=o; ghi("phieu/"+key,o); renderPhieu();});
+  document.querySelectorAll("#v-kitchen [data-phm]").forEach(el=>el.onchange=()=>{
+    const key=khoaPhieu(), o={...layPhieu()};
+    o[el.dataset.phm]=el.value; S.phieu[key]=o; ghi("phieu/"+key,o);});
+  $("#ph-gui").onclick=guiPhieu;
+}
+
+async function guiPhieu(){
+  const key=khoaPhieu(), cur=layPhieu();
+  const dong=[];
+  PHIEU.forEach((g,gi)=>g.ds.forEach(([ten,dv],i)=>{
+    const v=cur["p"+gi+"-"+i];
+    if(v!==undefined&&v!=="")dong.push({ten,dv,so:v});}));
+  if(!dong.length){toast("Chưa điền số nào");return;}
+
+  const ok=await guiSheet({action:"phieu",phieu:{
+    ngay:$("#ph-ngay").value||ngayVN(),
+    cu:$("#ph-cu").value==="chieu"?"Chiều":"Sáng",
+    nguoi:cur.nguoi||"", ghiChu:cur.ghiChu||"", muc:dong}});
+  if(!ok){toast("Chưa đẩy lên sheet được, số vẫn lưu trong app");return;}
+  const o={...cur,daGui:Date.now()}; S.phieu[key]=o; ghi("phieu/"+key,o);
+  renderPhieu(); toast("Đã đẩy "+dong.length+" mục lên sheet Nhật ký");
+}
+
 /* ===================== BẾP ===================== */
 function renderKitchen(){
-  $("#menu").innerHTML=S.menu.map(x=>
-    `<div class="mrow"><div class="nm">${esc(x.ten)}
-     <small>${esc(x.dong)} · ${esc(x.gia)}</small></div>
-     <button class="tog" data-mid="${esc(x.id)}" aria-pressed="${!!x.on}"
-       aria-label="Bật tắt ${esc(x.ten)}"></button></div>`).join("");
-  $("#menu").querySelectorAll("[data-mid]").forEach(b=>b.onclick=()=>{
-    const it=S.menu.find(x=>x.id===b.dataset.mid);if(!it)return;
-    it.on=!it.on;renderKitchen();ghi("menu/"+it.id,it);});
+  if(tabBep!=="nay"){tabBepGo(tabBep);return;}
+  renderMenu();
+}
+function renderSotKho(){
   $("#sauces").innerHTML=SAUCES.map(s=>
     `<button class="chip${S.sauceOff[s]?" off":""}" data-sc="${esc(s)}"
        aria-pressed="${!S.sauceOff[s]}">${esc(s)}</button>`).join("");
   $("#sauces").querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{
     S.sauceOff[b.dataset.sc]=!S.sauceOff[b.dataset.sc];
-    renderKitchen();ghi("state/sauces",S.sauceOff);});
-  $("#recipes").innerHTML=
-    `<div class="banner">Chưa có quy trình nào. Gửi công thức cho Claude, nó sẽ điền vào đây:
-     mỗi món một thẻ gồm nguyên liệu, định lượng, các bước, thời gian chuẩn và lưu ý.</div>`;
+    renderSotKho();ghi("state/sauces",S.sauceOff);});
   renderKho();
 }
 
@@ -1495,7 +2456,7 @@ function renderKho(){
     if(el.value==="")delete o[el.dataset.kt]; else o[el.dataset.kt]=+el.value||0;
     S.nhap[ngay]=o; ghi("nhap/"+ngay,o);
     // ve lai sau khi thoat event, tranh xoa DOM dang focus
-    setTimeout(()=>{renderKho(); if(!$("#v-home").hidden)renderHome();},0);});
+    setTimeout(()=>{renderKho(); if(!anHien("#v-home"))renderHome();},0);});
   $("#kho").querySelectorAll("[data-kx]").forEach(b=>b.onclick=()=>{
     S.kho=S.kho.filter(x=>x.id!==b.dataset.kx); renderKho(); xoa("stock/"+b.dataset.kx);});
 }
@@ -1733,10 +2694,11 @@ function tabBanGo(t){
   document.querySelectorAll("#s-tabs button").forEach(b=>
     b.setAttribute("aria-current",String(b.dataset.st===t)));
 }
-function ngayBan(){ return $("#s-ngay").value||ngayVN(); }
-function veLaiBan(){ renderSale(); if(!$("#v-home").hidden)renderHome(); }
+function ngayBan(){ const e=$("#s-ngay"); return (e&&e.value)||ngayVN(); }
+function veLaiBan(){ renderSale(); if(!anHien("#v-home"))renderHome(); }
 
 function renderSale(){
+  if(!$("#v-sale"))return;
   const ngay=ngayBan(), b=banNgay(ngay), sd=suatTheoDong(ngay), dt=doanhThu(ngay);
   const nMon=Object.keys(b).filter(k=>+b[k]>0).length;
   const tb=sd.tong?tien(Math.round(dt/sd.tong)):"0";
@@ -1749,6 +2711,7 @@ function renderSale(){
 }
 
 function renderBanTay(){
+  if(!$("#s-tay"))return;
   const ngay=ngayBan(), b=banNgay(ngay);
   $("#s-tay").innerHTML=S.menu.length
     ? '<div class="qg">'+S.menu.map(m=>
@@ -1773,6 +2736,7 @@ function renderBanTay(){
 }
 
 function renderChart(){
+  if(!$("#s-chart"))return;
   const cur=ngayBan(), base=new Date(cur+"T00:00:00Z"), ds=[];
   for(let i=6;i>=0;i--){
     const t=new Date(base.getTime()-i*864e5), k=t.toISOString().slice(0,10);
@@ -1791,6 +2755,7 @@ function renderChart(){
 }
 
 function renderTopMon(){
+  if(!$("#s-top"))return;
   const b=banNgay(ngayBan());
   const ds=S.menu.map(m=>({...m,sl:+b[m.id]||0}))
     .filter(x=>x.sl>0).sort((a,c)=>c.sl-a.sl);
@@ -1873,11 +2838,377 @@ async function docBillAI(){
   }finally{b.disabled=false;}
 }
 
+/* ===================== CHẤM CÔNG ===================== */
+/* Nhan vien tu dang nhap bang ma PIN rieng roi tu bam vao ca / ket ca.
+   Moi lan ghi deu day len Google Sheet qua /api/sheet. Firestore van la
+   noi giu so that, sheet chi de soi lai va tinh luong. */
+let nvDangNhap=null;
+
+const tienVN=n=>Math.round(+n||0).toLocaleString("vi-VN")+"đ";
+const timNV=ten=>S.staff.find(p=>p.ten===ten)||null;
+const luongGio=ten=>{const p=timNV(ten);return +(p&&p.luong)||0;};
+const caDangMo=ten=>S.shifts.find(s=>s.ngay===ngayVN()&&s.staff===ten&&!s.ra)||null;
+
+function gioThangNay(ten){
+  const v=gioVN().d, thang=v.getFullYear()+"-"+hai(v.getMonth()+1);
+  return S.shifts.filter(s=>s.staff===ten&&String(s.ngay).startsWith(thang))
+    .reduce((a,s)=>a+(+s.gio||0),0);
+}
+
+/* Loi mang khong duoc chan viec cham cong: bao o console roi thoi. */
+async function guiSheet(payload){
+  try{
+    const r=await apiSheet("/api/sheet",{method:"POST",
+      headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+    if(!r.ok){const d=await r.json().catch(()=>({}));
+      console.warn("Sheet:",d.error||r.status);return false;}
+    return true;
+  }catch(e){console.warn("Sheet:",e);return false;}
+}
+const guiCa=sh=>guiSheet({action:"ca",ca:{id:sh.id,ngay:sh.ngay,nhanVien:sh.staff,
+  vao:sh.vao,ra:sh.ra||"",soGio:+sh.gio||0,ghiChu:sh.ghiChu||""}});
+/* Nhan su lay tu Google Sheet (tab Nhan su) — sheet la ban goc.
+   Firestore chi giu ban sao de app chay khi mat mang, va giu ma PIN tung nguoi. */
+let lanDocNS=0;
+const khoaTen=t=>boDau(String(t||"")).replace(/\s+/g," ").trim();
+let staffDaNap=false;
+async function docNhanSu(bao){
+  lanDocNS=Date.now();
+  /* Doi Firestore nap xong danh sach cu (giu ma PIN, giu ma nhan vien) roi moi gop. */
+  for(let i=0;i<50&&db&&!staffDaNap;i++)await new Promise(r=>setTimeout(r,100));
+  let d;
+  try{const r=await apiSheet("/api/sheet?action=nhansu",{cache:"no-store"});
+    d=await r.json(); if(!r.ok)throw new Error(d.error||r.status);}
+  catch(e){
+    const tt=$("#st-tt"); if(tt)tt.textContent="Chưa đọc được sheet: "+(e.message||e);
+    if(bao)toast("Chưa tải được danh sách nhân sự"); return false;}
+  const cu=Object.fromEntries(S.staff.map(p=>[khoaTen(p.ten),p]));
+  const moi=(d.nhanSu||[]).map(r=>{const c=cu[khoaTen(r.ten)];
+    return {id:c?c.id:"e"+khoaTen(r.ten).replace(/[^a-z0-9]+/g,"-"),...r};});
+  /* Chi may cua quan ly moi ghi danh sach ve Firestore: nhan vien nhan ban da che luong nguoi khac. */
+  if(laQuanLy()){
+    moi.forEach(p=>{const c=S.staff.find(x=>x.id===p.id);
+      if(!c||JSON.stringify({...c,id:0})!==JSON.stringify({...p,id:0}))ghi("staff/"+p.id,p);});
+    S.staff.filter(c=>!moi.some(p=>p.id===c.id)).forEach(c=>{xoa("staff/"+c.id);});
+  }
+  S.staff=moi; dsNhanSu();
+  const tt=$("#st-tt"); if(tt)tt.textContent="Đã đọc "+moi.length+" người từ sheet lúc "+phutVN();
+  if(!$("#v-shift").hidden)renderShift(); if(!$("#v-cong").hidden)renderCong();
+  if(bao)toast("Đã tải "+moi.length+" nhân viên từ sheet");
+  return true;
+}
+
+/* Dung chung cho man Cham cong va o "Cham ca hom nay" ben Ca lam. */
+function moCa(ten){
+  if(caDangMo(ten)){toast(ten+" đang trong ca rồi");return null;}
+  const id="s"+Date.now().toString(36);
+  const sh={id,staff:ten,ngay:ngayVN(),vao:phutVN(),ra:"",gio:0};
+  const cl=caTheoLich(ten,sh.ngay,sh.vao);
+  if(cl){sh.caLich={ca:cl.ca,vao:cl.vao,ra:cl.ra};sh.tre=cl.tre;}
+  S.shifts.push(sh);ghi("shifts/"+id,sh);guiCa(sh);
+  toast("Đã vào ca lúc "+sh.vao+(cl?(cl.tre>NGUONG_TRE?" · trễ "+cl.tre+" phút so với ca "+cl.ca:" · đúng giờ ca "+cl.ca)
+    :(lichTong.ds.length||lichNV.ds.length?" · hôm nay không có trong lịch":"")));
+  return sh;
+}
+function dongCa(id){
+  const sh=S.shifts.find(x=>x.id===id); if(!sh)return null;
+  sh.ra=phutVN(); sh.gio=gioGiua(sh.vao,sh.ra);
+  ghi("shifts/"+sh.id,sh); guiCa(sh);
+  const tc=sh.gio*luongGio(sh.staff), som=veSom(sh);
+  toast("Đã kết ca: "+sh.gio.toFixed(1)+" giờ"+(tc?" · "+tienVN(tc):"")+(som>NGUONG_TRE?" · về sớm "+som+" phút":""));
+  return sh;
+}
+
+function renderCong(){
+  const body=$("#cg-body"); if(!nguoiDung)return;
+  nvDangNhap=nguoiDung.ten;
+  const nv=timNV(nguoiDung.ten)||{ten:nguoiDung.ten,vaiTro:nguoiDung.vaiTro||"",luong:0};
+  veBangCham(body,nv);
+}
+
+/* Lich lam cua nguoi dang nhap, doc tu tab "Lich lam" trong Google Sheet.
+   Doc toi da 5 phut/lan; doc xong tu ve lai man Cham cong. */
+let lichNV={ten:null,ds:[],luc:0,loi:"",dangTai:false};
+const thuVN=s=>["CN","T2","T3","T4","T5","T6","T7"][new Date(s+"T12:00:00Z").getUTCDay()];
+function ngayCong(s,n){const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+async function layLich(ten,ep){
+  if(!ep&&lichNV.ten===ten&&Date.now()-lichNV.luc<5*60e3)return;
+  lichNV={ten,ds:lichNV.ten===ten?lichNV.ds:[],luc:Date.now(),loi:"",dangTai:true};
+  try{
+    const r=await apiSheet("/api/sheet?action=lich&ten="+encodeURIComponent(ten),{cache:"no-store"});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||r.status);
+    lichNV.ds=d.lich||[];
+  }catch(e){lichNV.loi=String((e&&e.message)||e);}
+  lichNV.dangTai=false;
+  if(nvDangNhap===ten&&!$("#v-cong").hidden)renderCong();
+}
+
+/* Lich ranh: nhan vien tu bao ngay nao, ca nao minh ranh (toi da 6 tuan toi).
+   Quan ly bam "Xep tu dong" trong sheet: chi nguoi da bao ranh moi duoc xep vao ca do. */
+let ranhNV={ten:null,da:{},luc:0,loi:"",dangTai:false}, ranhSua={}, tuanRanh=0;
+const TUAN_RANH_MAX=5;
+async function layRanh(ten,ep){
+  if(!ep&&ranhNV.ten===ten&&Date.now()-ranhNV.luc<5*60e3)return;
+  ranhNV={ten,da:ranhNV.ten===ten?ranhNV.da:{},luc:Date.now(),loi:"",dangTai:true};
+  try{
+    const r=await apiSheet("/api/sheet?action=ranh&ten="+encodeURIComponent(ten),{cache:"no-store"});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||r.status);
+    const da={}; (d.ranh||[]).forEach(x=>{da[x.ngay]=x.ca||[];}); ranhNV.da=da;
+  }catch(e){ranhNV.loi=String((e&&e.message)||e);}
+  ranhNV.dangTai=false;
+  if(nvDangNhap===ten&&!$("#v-cong").hidden)renderCong();
+}
+/* Ca dung loai cua nguoi nay (full-time / part-time), theo thu tu bang ca trong sheet. */
+function caCuaToi(nv){
+  const loai=nv&&nv.loai||"", da={}, ds=[];
+  lichTong.ds.slice().sort((a,b)=>((a.thu===undefined?99:a.thu)-(b.thu===undefined?99:b.thu)))
+    .forEach(x=>{if(!da[x.ca]){da[x.ca]=1;ds.push(x);}});
+  let ca=ds.filter(x=>!loai||!x.loai||x.loai===loai).map(x=>x.ca);
+  if(!ca.length)ca=loai==="Part-time"?["PT sáng","PT trưa","PT tối"]:loai==="Full-time"?["Sáng","Gãy","Tối"]
+    :["Sáng","Gãy","Tối","PT sáng","PT trưa","PT tối"];
+  return ca;
+}
+const ranhCua=(ten,n)=>ranhSua[n]!==undefined?ranhSua[n]:(ranhNV.ten===ten?ranhNV.da[n]:undefined);
+function tuanRanhNgay(){const hom=ngayVN();
+  const t2=ngayCong(hom,-((new Date(hom+"T12:00:00Z").getUTCDay()+6)%7)+7*tuanRanh);
+  return [...Array(7)].map((_,i)=>ngayCong(t2,i));}
+function veRanh(nv){
+  const hom=ngayVN(), ngay=tuanRanhNgay(), ca=caCuaToi(nv), dm=n=>n.slice(8,10)+"/"+n.slice(5,7);
+  const chuaGui=ngay.some(n=>n>=hom&&ranhSua[n]!==undefined);
+  const dong=ngay.map(n=>{
+    const qua=n<hom, v=ranhCua(nv.ten,n)||[], daGui=ranhNV.ten===nv.ten&&ranhNV.da[n]!==undefined, sua=ranhSua[n]!==undefined;
+    const tt=sua?'<small class="cho">chưa gửi</small>':daGui?'<small>đã gửi</small>':"";
+    return `<div class="rn${qua?" qua":""}"><div class="rn-d">${thuVN(n)} ${dm(n)}${qua?"":tt}</div>
+      <div class="rn-c">${qua?'<span style="font-size:12.5px;color:var(--ink-3);padding-top:6px">đã qua</span>'
+        :ca.map(c=>`<button class="chip${v.includes(c)?" on":""}" data-rn="${n}" data-rc="${esc(c)}">${esc(c)}</button>`).join("")
+         +`<button class="chip nghi${(daGui||sua)&&!v.length?" on":""}" data-rn="${n}" data-rc="">Nghỉ</button>`}</div></div>`;}).join("");
+  const tt=ranhNV.dangTai&&ranhNV.ten!==nv.ten?"Đang tải…":ranhNV.loi?"Chưa đọc được lịch rảnh đã gửi. "+ranhNV.loi:"";
+  return `<div class="card"><div class="lt-dau"><div class="lbl" style="margin:0">Lịch rảnh của bạn</div>
+      <div class="lt-nut"><button data-rt="-1" aria-label="Tuần trước"${tuanRanh<=0?" disabled":""}>‹</button>
+        <b>${dm(ngay[0])} – ${dm(ngay[6])}</b>
+        <button data-rt="1" aria-label="Tuần sau"${tuanRanh>=TUAN_RANH_MAX?" disabled":""}>›</button></div></div>
+    ${tt?`<div class="empty" style="padding:10px">${esc(tt)}</div>`:""}
+    <div style="margin-top:6px">${dong}</div>
+    <div class="rn-nut"><button class="btn sm" data-rall="1" type="button">Rảnh hết cả tuần</button>
+      <button class="btn pri" id="rn-gui" type="button"${chuaGui?"":" disabled"}>Gửi lịch rảnh</button></div>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0">Bấm chọn ca bạn làm được mỗi ngày, rồi bấm Gửi. Quản lý xếp lịch dựa trên lịch rảnh này — chưa gửi thì chưa được xếp ca.</p>
+  </div>`;
+}
+async function guiRanh(){
+  const nv=timNV(nvDangNhap)||{ten:nvDangNhap}, hom=ngayVN();
+  const ds=Object.keys(ranhSua).filter(n=>n>=hom).sort().map(n=>({ngay:n,ca:ranhSua[n]}));
+  if(!ds.length)return;
+  const nut=$("#rn-gui"); if(nut){nut.disabled=true;nut.textContent="Đang gửi…";}
+  try{
+    const r=await apiSheet("/api/sheet",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({action:"ranh",ten:nv.ten,ds})});
+    const d=await r.json().catch(()=>({})); if(!r.ok||d.ok===false)throw new Error(d.error||("Lỗi "+r.status));
+    if(ranhNV.ten!==nv.ten)ranhNV={ten:nv.ten,da:{},luc:Date.now(),loi:"",dangTai:false};
+    ds.forEach(x=>{ranhNV.da[x.ngay]=x.ca; delete ranhSua[x.ngay];});
+    toast("Đã gửi lịch rảnh "+ds.length+" ngày");
+  }catch(e){toast("Chưa gửi được: "+String((e&&e.message)||e));}
+  renderCong();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest("[data-rn],[data-rt],[data-rall],#rn-gui"); if(!t||t.disabled)return;
+  const ten=nvDangNhap; if(!ten)return;
+  if(t.id==="rn-gui"){guiRanh();return;}
+  if(t.dataset.rt){tuanRanh=Math.max(0,Math.min(TUAN_RANH_MAX,tuanRanh+(+t.dataset.rt)));}
+  else if(t.dataset.rall){const hom=ngayVN(), ca=caCuaToi(timNV(ten)||{});
+    tuanRanhNgay().filter(n=>n>=hom).forEach(n=>{ranhSua[n]=ca.slice();});}
+  else{const n=t.dataset.rn, c=t.dataset.rc, v=(ranhCua(ten,n)||[]).slice();
+    if(!c)ranhSua[n]=[]; else {const i=v.indexOf(c); if(i>=0)v.splice(i,1); else v.push(c); ranhSua[n]=v;}}
+  renderCong();
+});
+
+function veLichNV(ten){
+  const hom=ngayVN(), L=lichNV.ten===ten?lichNV:{ds:[],dangTai:true,loi:""};
+  const nay=L.ds.filter(x=>x.ngay===hom), toi=L.ds.filter(x=>x.ngay>hom).slice(0,10);
+  const gioCa=x=>x.vao&&x.ra?x.vao+" – "+x.ra:"";
+  const bay=L.ds.filter(x=>x.ngay>hom&&x.ngay<=ngayCong(hom,7)).reduce((a,x)=>a+(+x.gio||0),0);
+  let than;
+  if(!L.ds.length&&L.dangTai)than='<div class="empty" style="padding:14px">Đang tải lịch…</div>';
+  else if(L.loi&&!L.ds.length)than=`<div class="empty" style="padding:14px">Chưa đọc được lịch làm. ${esc(L.loi)}</div>`;
+  else than=`
+    <div style="padding:6px 0 12px">${nay.length
+      ?nay.map(x=>`<div style="font-size:17px;font-weight:700">Hôm nay: ${esc(x.ca)}
+          <span style="font-weight:500;color:var(--ink-2)">· ${esc(gioCa(x))}</span></div>`).join("")
+      :'<div style="font-size:16px;font-weight:600;color:var(--ink-2)">Hôm nay bạn nghỉ</div>'}</div>
+    ${toi.length?`<div class="tw"><table><thead><tr><th>Ngày</th><th>Ca</th><th>Giờ</th>
+        <th class="num">Số giờ</th></tr></thead><tbody>${toi.map(x=>
+        `<tr><td>${thuVN(x.ngay)} ${x.ngay.slice(8,10)}/${x.ngay.slice(5,7)}</td><td><b>${esc(x.ca)}</b></td>
+          <td>${esc(gioCa(x))}</td><td class="num">${x.gio?(+x.gio).toFixed(1):""}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0">7 ngày tới: ${bay.toFixed(1)} giờ.</p>`
+     :'<div class="empty" style="padding:10px 0">Chưa có ca nào được xếp sắp tới.</div>'}`;
+  return `<div class="card"><div class="lbl">Lịch làm của bạn</div>${than}</div>`;
+}
+
+/* Lich tong theo thang: moi o ngay luon co du 3 ca chinh (Sang, Gay, Toi),
+   nguoi part-time ghep vao ca chinh cung nhom. Ngay da qua de trong. Doc tu sheet. */
+let lichTong={ds:[],caChinh:[],luc:0,loi:"",dangTai:false};
+let thangLT=0, tuanLT=0; const THANG_LT_MAX=2, TUAN_LT_MAX=8;
+/* Lich tong co 2 che do: thang (luoi 7 cot) va tuan (7 ngay; dien thoai xep doc). Dien thoai mac dinh xem tuan. */
+let cheDoLT=(()=>{try{return localStorage.getItem("xm.lt")||(innerWidth<700?"tuan":"thang");}catch(e){return "thang";}})();
+const THU_LT=["CN","T2","T3","T4","T5","T6","T7"];
+async function layLichTong(ep){
+  if(!ep&&Date.now()-lichTong.luc<5*60e3)return;
+  lichTong={...lichTong,luc:Date.now(),loi:"",dangTai:true};
+  try{
+    const r=await apiSheet("/api/sheet?action=lichtong",{cache:"no-store"});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||r.status);
+    lichTong.ds=d.lich||[]; lichTong.caChinh=d.caChinh||[];
+  }catch(e){lichTong.loi=String((e&&e.message)||e);}
+  lichTong.dangTai=false;
+  if(!$("#v-cong").hidden)renderCong();
+  if(!$("#v-shift").hidden){const el=$("#lich-tong");if(el)el.innerHTML=veLichTong(null);}
+}
+function thangCong(n){const v=gioVN().d;const d=new Date(Date.UTC(v.getFullYear(),v.getMonth()+n,1));
+  return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1};}
+const gioNgan=t=>{const [h,m]=String(t||"").split(":");return h?String(+h)+(m&&m!=="00"?":"+m:""):"";};
+function veLichTong(toi){
+  const hom=ngayVN(), L=lichTong, {y,m}=thangCong(thangLT), tuan=cheDoLT==="tuan";
+  const dauThang=y+"-"+hai(m)+"-01", soNgay=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const lech=(new Date(dauThang+"T12:00:00Z").getUTCDay()+6)%7;
+  let o;
+  if(tuan){const t2=ngayCong(hom,-((new Date(hom+"T12:00:00Z").getUTCDay()+6)%7)+7*tuanLT);
+    o=[...Array(7)].map((_,i)=>ngayCong(t2,i));}
+  else{o=[...Array(lech).fill(null),...[...Array(soNgay)].map((_,i)=>ngayCong(dauThang,i))];
+    while(o.length%7)o.push(null);}
+  const dm=n=>n.slice(8,10)+"/"+n.slice(5,7);
+  const nhanLT=tuan?dm(o[0])+" – "+dm(o[6]):"Tháng "+m+"/"+y;
+  const sau=tuan?tuanLT:thangLT, toiDa=tuan?TUAN_LT_MAX:THANG_LT_MAX;
+  const theoNgay={}; L.ds.forEach(x=>{(theoNgay[x.ngay]=theoNgay[x.ngay]||[]).push(x);});
+  const k=t=>boDau(String(t||"")).trim(), ai=k(toi);
+  const ten=p=>`<i${ai&&k(p)===ai?' class="toi"':""}>${esc(p)}</i>`;
+  /* Moi o ngay: ca full-time o tren (Sang, Gay, Toi), ca part-time ghi rieng o duoi, dung thu tu bang ca
+     trong sheet. Ca chua ai lam van hien "—". Thieu tinh rieng tung ca theo cot "Can". */
+  function o3(n){
+    const ca=(theoNgay[n]||[]).slice().sort((a,b)=>
+      ((a.thu===undefined?99:a.thu)-(b.thu===undefined?99:b.thu))||String(a.vao).localeCompare(String(b.vao)));
+    const dong=c=>{
+      const ng=c.nguoi||[], thieu=Math.max(0,(+c.can||0)-ng.length), pt=c.loai==="Part-time";
+      return `<div class="lt-ca${pt?" pt":""}${ng.length?"":" trong"}${thieu?" thieu":""}">
+        <b>${esc(c.ca)}</b> <span>${esc(c.vao)}–${esc(c.ra)}</span>${thieu?`<span class="th">thiếu ${thieu}</span>`:""}
+        <div>${ng.length?ng.map(ten).join(", "):"—"}</div></div>`;};
+    /* Nhom full-time o tren (dien thoai: cot trai), part-time o duoi (dien thoai: cot phai). */
+    const ft=ca.filter(c=>c.loai!=="Part-time"), pt=ca.filter(c=>c.loai==="Part-time");
+    return (ft.length?`<div class="lt-nhom">${ft.map(dong).join("")}</div>`:"")+
+           (pt.length?`<div class="lt-nhom">${pt.map(dong).join("")}</div>`:"");
+  }
+  let tt="";
+  if(!L.ds.length&&L.dangTai)tt="Đang tải lịch…";
+  else if(L.loi&&!L.ds.length)tt="Chưa đọc được lịch tổng. "+L.loi;
+  else if(!L.ds.length)tt="Chưa có lịch cho khoảng này.";
+  return `<div class="card"><div class="lt-dau"><div class="lbl" style="margin:0">Lịch tổng</div>
+      <div class="lt-nut"><span class="lt-che"><button data-ltm="thang" class="${tuan?"":"on"}">Tháng</button><button data-ltm="tuan" class="${tuan?"on":""}">Tuần</button></span>
+        <button data-lt="-1" aria-label="${tuan?"Tuần":"Tháng"} trước"${sau<=0?" disabled":""}>‹</button>
+        <b>${esc(nhanLT)}</b>
+        <button data-lt="1" aria-label="${tuan?"Tuần":"Tháng"} sau"${sau>=toiDa?" disabled":""}>›</button></div></div>
+    ${tt?`<div class="empty" style="padding:14px">${esc(tt)}</div>`:""}
+    <div class="lt-cuon"><div class="lt${tuan?" tuan":""}">
+      ${["T2","T3","T4","T5","T6","T7","CN"].map(t=>`<div class="lt-th">${t}</div>`).join("")}
+      ${o.map(n=>{
+        if(!n)return '<div class="lt-o ngoai"></div>';
+        const qua=n<hom;
+        return `<div class="lt-o${n===hom?" nay":""}${qua?" qua":""}">
+          <div class="lt-n"><span class="lt-thu">${THU_LT[new Date(n+"T12:00:00Z").getUTCDay()]} </span>${tuan?dm(n):+n.slice(8,10)}${n===hom?" · hôm nay":""}</div>${qua?"":o3(n)}</div>`;}).join("")}
+    </div></div>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0">${laQuanLy()?'Xếp ca ở Google Sheet, tab Xếp lịch. Ô đỏ là ca thiếu người so với cột "Cần". ':""}Lịch tự cập nhật 5 phút một lần.</p>
+  </div>`;
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest&&e.target.closest("[data-ltm]"), b=e.target.closest&&e.target.closest("[data-lt]");
+  if(c){cheDoLT=c.dataset.ltm; try{localStorage.setItem("xm.lt",cheDoLT);}catch(x){}}
+  else if(b&&!b.disabled){
+    if(cheDoLT==="tuan")tuanLT=Math.max(0,Math.min(TUAN_LT_MAX,tuanLT+(+b.dataset.lt)));
+    else thangLT=Math.max(0,Math.min(THANG_LT_MAX,thangLT+(+b.dataset.lt)));}
+  else return;
+  if(!$("#v-cong").hidden)renderCong();
+  if(!$("#v-shift").hidden){const el=$("#lich-tong");if(el)el.innerHTML=veLichTong(null);}
+});
+
+/* Doi chieu gio vao/ra voi lich: chon ca da xep cho nguoi do hom do co gio bat dau gan gio vao nhat.
+   Sheet cung tu tinh lai y het khi ghi ca (cot Ca theo lich / Tre / Ve som). */
+const soPhutVN=t=>{const m=String(t||"").match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null;};
+function caTheoLich(ten,ngay,vao){
+  const kk=khoaTen(ten); let ds=[];
+  if(lichNV.ten&&khoaTen(lichNV.ten)===kk)ds=lichNV.ds.filter(x=>x.ngay===ngay);
+  if(!ds.length)ds=lichTong.ds.filter(x=>x.ngay===ngay&&(x.nguoi||[]).some(p=>khoaTen(p)===kk));
+  const pv=soPhutVN(vao); ds=ds.filter(x=>soPhutVN(x.vao)!==null);
+  if(!ds.length||pv===null)return null;
+  ds.sort((a,b)=>Math.abs(soPhutVN(a.vao)-pv)-Math.abs(soPhutVN(b.vao)-pv));
+  const x=ds[0]; return {ca:x.ca,vao:x.vao,ra:x.ra,tre:Math.max(0,pv-soPhutVN(x.vao))};
+}
+function veSom(sh){
+  if(!sh.caLich||!sh.ra)return 0;
+  let kt=soPhutVN(sh.caLich.ra), pr=soPhutVN(sh.ra), pv=soPhutVN(sh.vao), bd=soPhutVN(sh.caLich.vao);
+  if(kt===null||pr===null)return 0; if(pr<pv)pr+=1440; if(kt<bd)kt+=1440;
+  return Math.max(0,kt-pr);
+}
+const NGUONG_TRE=5;
+
+function veBangCham(body,nv){
+  layLich(nv.ten); layLichTong(); layRanh(nv.ten);
+  const mo=caDangMo(nv.ten), lg=luongGio(nv.ten), gt=gioThangNay(nv.ten);
+  $("#cg-sub").textContent=nv.ten+" · "+(nv.vaiTro||"—")+
+    (lg?" · "+tienVN(lg)+"/giờ":" · quản lý chưa đặt lương/giờ");
+
+  const hom=S.shifts.filter(s=>s.ngay===ngayVN()&&s.staff===nv.ten)
+    .sort((a,b)=>String(a.vao).localeCompare(String(b.vao)));
+
+  body.innerHTML=`
+    <div class="card">
+      <div class="lbl">${mo?"Đang trong ca":"Chưa vào ca"}</div>
+      <div style="text-align:center;padding:14px 0 4px">
+        <div style="font-size:34px;font-weight:700;letter-spacing:-1px;
+          font-variant-numeric:tabular-nums">${esc(phutVN())}</div>
+        <div style="font-size:12.5px;color:var(--ink-3);margin-top:4px">${
+          mo?"Vào ca lúc "+esc(mo.vao)+" · đã làm "+gioGiua(mo.vao,phutVN()).toFixed(1)+" giờ"
+            :"Bấm nút bên dưới khi bắt đầu ca"}</div>
+        ${(()=>{const c=(lichNV.ten===nv.ten?lichNV.ds:[]).filter(x=>x.ngay===ngayVN());
+          return c.length&&!mo?`<div style="font-size:12.5px;color:var(--ink-2);margin-top:6px">Theo lịch: ${
+            c.map(x=>esc(x.ca)+" "+esc(x.vao)+"–"+esc(x.ra)).join(" · ")}</div>`:"";})()}
+      </div>
+      <button class="btn ${mo?"":"pri"}" id="cg-btn"
+        style="width:100%;margin-top:12px;padding:14px;font-size:15px">${
+        mo?"Kết ca":"Vào ca"}</button>
+    </div>
+    ${veLichNV(nv.ten)}
+    ${veRanh(nv)}
+    ${veLichTong(nv.ten)}
+    <div class="g2">
+      <div class="card"><div class="lbl">Ca hôm nay</div>${
+        hom.length?`<div class="tw"><table><thead><tr><th>Vào</th><th>Ra</th><th>Theo lịch</th>
+          <th class="num">Giờ</th><th class="num">Tiền công</th></tr></thead><tbody>`+
+          hom.map(s=>`<tr><td>${esc(s.vao)}</td>
+            <td>${s.ra?esc(s.ra):'<span class="st good">đang làm</span>'}</td>
+            <td>${s.caLich?esc(s.caLich.ca)+((+s.tre||0)>NGUONG_TRE?` <span class="st crit">trễ ${+s.tre}′</span>`:"")
+              +(veSom(s)>NGUONG_TRE?` <span class="st crit">về sớm ${veSom(s)}′</span>`:"")
+              :'<span style="color:var(--ink-3)">ngoài lịch</span>'}</td>
+            <td class="num">${s.gio?s.gio.toFixed(1):""}</td>
+            <td class="num">${s.gio&&lg?esc(tienVN(s.gio*lg)):""}</td></tr>`).join("")+
+          "</tbody></table></div>"
+         :'<div class="empty" style="padding:14px">Hôm nay chưa có ca nào.</div>'}</div>
+      <div class="card"><div class="lbl">Tháng này</div>
+        <div class="mrow"><div class="nm">Tổng giờ</div><b>${gt.toFixed(1)}</b></div>
+        <div class="mrow"><div class="nm">Tạm tính tiền công</div>
+          <b>${lg?esc(tienVN(gt*lg)):"—"}</b></div>
+        <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
+          Số tạm tính. Số chốt trả lương do quản lý gửi.</p></div>
+    </div>`;
+
+  $("#cg-btn").onclick=()=>{
+    if(mo)dongCa(mo.id); else moCa(nv.ten);
+    renderCong(); if(!$("#v-shift").hidden)renderShift();};
+}
+
 /* ===================== CA LÀM ===================== */
 function gioGiua(a,b){const [h1,m1]=a.split(":").map(Number),[h2,m2]=b.split(":").map(Number);
   let p=(h2*60+m2)-(h1*60+m1); if(p<0)p+=1440; return Math.round(p/6)/10;}
 
 function renderShift(){
+  layLichTong(); const lt=$("#lich-tong"); if(lt)lt.innerHTML=veLichTong(null);
   renderRoster();
   const hom=ngayVN();
   const dangCa=S.shifts.filter(s=>s.ngay===hom&&!s.ra);
@@ -1893,37 +3224,34 @@ function renderShift(){
   }).join(""):'<div class="empty">Chưa có nhân sự. Thêm ở ô bên phải.</div>';
 
   $("#clock").querySelectorAll("[data-in]").forEach(b=>b.onclick=()=>{
-    const g=gioVN().d, id="s"+Date.now().toString(36);
-    const sh={id,staff:b.dataset.in,ngay:hom,
-      vao:String(g.getUTCHours()).padStart(2,"0")+":"+String(g.getUTCMinutes()).padStart(2,"0"),
-      ra:"",gio:0};
-    S.shifts.push(sh);renderShift();ghi("shifts/"+id,sh);toast("Đã vào ca");});
+    moCa(b.dataset.in);renderShift();});
   $("#clock").querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>{
-    const sh=S.shifts.find(x=>x.id===b.dataset.out);if(!sh)return;
-    const g=gioVN().d;
-    sh.ra=String(g.getUTCHours()).padStart(2,"0")+":"+String(g.getUTCMinutes()).padStart(2,"0");
-    sh.gio=gioGiua(sh.vao,sh.ra);
-    renderShift();ghi("shifts/"+sh.id,sh);toast("Đã kết ca: "+sh.gio+" giờ");});
+    dongCa(b.dataset.out);renderShift();});
 
   const ds=[...S.shifts].sort((a,b)=>(b.ngay+b.vao).localeCompare(a.ngay+a.vao)).slice(0,25);
   $("#shifts").innerHTML=ds.length?`<table><thead><tr>
-    <th>Ngày</th><th>Người</th><th>Vào</th><th>Ra</th><th class="num">Giờ</th><th></th>
-    </tr></thead><tbody>`+ds.map(s=>
-      `<tr><td>${esc(s.ngay)}</td><td>${esc(s.staff)}</td><td>${esc(s.vao)}</td>
+    <th>Ngày</th><th>Người</th><th>Vào</th><th>Ra</th><th class="num">Giờ</th>
+    <th class="num">Tiền công</th><th></th>
+    </tr></thead><tbody>`+ds.map(s=>{
+      const lg=luongGio(s.staff);
+      return `<tr><td>${esc(s.ngay)}</td><td>${esc(s.staff)}</td><td>${esc(s.vao)}</td>
        <td>${s.ra?esc(s.ra):'<span class="st good">đang làm</span>'}</td>
        <td class="num">${s.gio?s.gio.toFixed(1):""}</td>
-       <td class="num"><button class="btn sm" data-sx="${esc(s.id)}">Xoá</button></td></tr>`
-    ).join("")+"</tbody></table>":'<div class="empty">Chưa có ca nào.</div>';
+       <td class="num">${s.gio&&lg?esc(tienVN(s.gio*lg)):""}</td>
+       <td class="num"><button class="btn sm" data-sx="${esc(s.id)}">Xoá</button></td></tr>`;
+    }).join("")+"</tbody></table>":'<div class="empty">Chưa có ca nào.</div>';
   $("#shifts").querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{
     S.shifts=S.shifts.filter(x=>x.id!==b.dataset.sx);renderShift();xoa("shifts/"+b.dataset.sx);});
 
   $("#staff").innerHTML=S.staff.length?S.staff.map(p=>
-    `<div class="mrow"><div class="nm">${esc(p.ten)}<small>${esc(p.vaiTro)}</small></div>
-     <button class="btn sm" data-px="${esc(p.id)}">Xoá</button></div>`).join("")
-    :'<div class="empty" style="padding:14px">Chưa có ai.</div>';
-  $("#staff").querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>{
-    S.staff=S.staff.filter(x=>x.id!==b.dataset.px);renderShift();dsNhanSu();
-    xoa("staff/"+b.dataset.px);});
+    `<div class="mrow" style="gap:8px"><div class="nm">${esc(p.ten)}
+       <small>${[p.vaiTro,p.loai,p.sdt].filter(Boolean).map(esc).join(" · ")||"—"} · ${
+         p.coTaiKhoan?esc(p.quyen||"Nhân viên"):'<span style="color:var(--crit)">chưa có tài khoản</span>'}</small></div>
+     <b style="white-space:nowrap;font-size:13px">${p.luong?esc(tienVN(p.luong))+"/giờ":
+       '<span style="color:var(--crit)">chưa có lương</span>'}</b></div>`).join("")
+    :'<div class="empty" style="padding:14px">Chưa có ai. Thêm tên ở tab Nhân sự trong sheet rồi bấm Tải lại.</div>';
+
+  /* Tai khoan, mat khau, quyen dat o sheet Nhan su — app khong giu mat khau. */
 }
 
 function dauTuan(d){const x=new Date(d); let k=x.getDay(); k=k===0?6:k-1;
@@ -1960,11 +3288,12 @@ function renderRoster(){
     const o={...(S.roster[d]||{})};
     if(next)o[ten]=next; else delete o[ten];
     S.roster[d]=o; renderRoster();
-    if(!$("#v-home").hidden)renderAiLam();
+    if(!anHien("#v-home"))renderAiLam();
     ghi("roster/"+d,o);});
 }
 
 function renderAiLam(){
+  if(!$("#ai-lam"))return;
   const hom=ngayVN(), r=S.roster[hom]||{};
   const ten=Object.keys(r);
   if(!ten.length){
@@ -2272,19 +3601,21 @@ function renderPosts(){
 }
 
 /* ===================== ĐIỀU HƯỚNG + KHOÁ ===================== */
-const VIEWS=["home","duan","kitchen","sale","cyo","shift","perf"];
+const VIEWS=["duan","cong","kitchen","cyo","shift","perf"];
+/* Man Trang chu va Ban hang da bo (21/12/2026). Ham cu con lai khong ve gi. */
+const anHien=id=>{const e=document.querySelector(id);return !e||e.hidden;};
 const TABS=["trend","cal","write","posts"];
 const NHAN_TAB={trend:"Tín hiệu đang lên, chấm theo mức hợp Xanh Mơ.",
   cal:"Lịch đăng bài theo tháng.",write:"Viết một lần, đăng nhiều nơi.",
   posts:"Toàn bộ bài nháp, đã lên lịch và đã đăng."};
-const TEN_VIEW={home:"Trang chủ",duan:"Marketing",kitchen:"Bếp",
+const TEN_VIEW={home:"Trang chủ",duan:"Marketing",cong:"Chấm công",kitchen:"Bếp",
   sale:"Bán hàng",cyo:"Tự chọn món",shift:"Ca làm",perf:"Hiệu năng"};
-let moKhoa=false, doi=null, tabHienTai="trend";
+let tabHienTai="trend";
 
 function go(v){
-  if(v==="duan"&&!moKhoa){doi=v;moLock();return;}
+  if(!nguoiDung)return;
+  if(!duocXem(v))v="kitchen";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=(x!==v);});
-  $("#v-lock").hidden=true;
   document.querySelectorAll(".nb[data-v]").forEach(b=>
     b.setAttribute("aria-current",String(b.dataset.v===v)));
   document.querySelectorAll(".tb[data-tv]").forEach(b=>
@@ -2293,8 +3624,10 @@ function go(v){
   dongSheet();
   window.scrollTo({top:0,behavior:"instant"});
   if(v==="duan")goTab(tabHienTai);
-  else ({home:renderHome,kitchen:renderKitchen,sale:renderSale,cyo:renderCyo,
-         shift:renderShift,perf:renderPerf}[v]||(()=>{}))();
+  else ({home:renderHome,cong:renderCong,kitchen:renderKitchen,sale:renderSale,
+         cyo:renderCyo,shift:renderShift,perf:renderPerf}[v]||(()=>{}))();
+  /* Doc lai nhan su tu sheet o nen, toi da 1 lan/phut; doc xong tu ve lai. */
+  if((v==="cong"||v==="shift")&&Date.now()-lanDocNS>60000)docNhanSu(false);
   try{localStorage.setItem("xm.v",v);}catch(e){}
 }
 function goTab(t){
@@ -2325,21 +3658,90 @@ function theoDoiCuon(){
   xet(); window.addEventListener("scroll",xet,{passive:true});
 }
 
-function moLock(){
-  VIEWS.forEach(x=>{$("#v-"+x).hidden=true;});
-  $("#v-lock").hidden=false;$("#pin-err").textContent="";
-  $("#pin").value="";setTimeout(()=>$("#pin").focus(),60);
+/* ===================== ĐĂNG NHẬP =====================
+   Tai khoan + mat khau nam o Google Sheet (tab Nhan su, chi quan ly xem sheet).
+   App gui len /api/sheet -> Vercel hoi Apps Script -> dung thi nhan "phien" co chu ky (7 ngay).
+   Moi lan doc/ghi sheet deu kem phien; may chu tu chan neu phien sai, het han, hoac nguoi da bi xoa.
+   Quan ly thay het; Nhan vien chi thay Bep, Cham cong, Tu chon mon. */
+let phien=null, nguoiDung=null, daVaoApp=false;
+const QL="Quản lý", VIEW_NV=["kitchen","cong","cyo"];
+const laQuanLy=()=>!!nguoiDung&&nguoiDung.quyen===QL;
+const duocXem=v=>laQuanLy()||VIEW_NV.includes(v);
+function docTaiPhien(p){
+  try{let t=String(p).split(".")[0].replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4)t+="=";
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));}
+  catch(e){return null;}
 }
-async function thuPin(){
-  const v=$("#pin").value.trim();
-  if(!v){$("#pin-err").textContent="Nhập mã đã.";return;}
-  if(!S.pin){S.pin=v;await ghi("state/pin",{pin:v});moKhoa=true;
-    capNhatKhoa();toast("Đã đặt mã cho quán");go("duan");return;}
-  if(v===S.pin){moKhoa=true;capNhatKhoa();go("duan");}
-  else{$("#pin-err").textContent="Mã không đúng.";$("#pin").value="";}
+function luuPhien(p,nv){
+  const d=docTaiPhien(p); if(!d)return false;
+  phien=p; nguoiDung={ten:d.ten,quyen:d.quyen,vaiTro:(nv&&nv.vaiTro)||(nguoiDung&&nguoiDung.vaiTro)||""};
+  try{localStorage.setItem("xm.phien",p);}catch(e){}
+  return true;
 }
-function capNhatKhoa(){
-  document.querySelectorAll("[data-lk]").forEach(e=>e.innerHTML=moKhoa?"":ic("lock"));
+function napPhien(){
+  try{const p=localStorage.getItem("xm.phien"), d=p&&docTaiPhien(p);
+    if(d&&d.ten&&d.exp>Date.now())return luuPhien(p);}catch(e){}
+  return false;
+}
+async function apiSheet(duong,o={}){
+  const r=await fetch(duong,{...o,headers:{...(o.headers||{}),"x-phien":phien||""}});
+  if(r.status===401){dangXuat("Phiên đăng nhập đã hết hạn hoặc tài khoản đã đổi. Đăng nhập lại nhé.");
+    throw new Error("Chưa đăng nhập");}
+  return r;
+}
+function moDangNhap(){
+  document.body.classList.add("chua-dn"); $("#dn").hidden=false;
+  let loi=""; try{loi=sessionStorage.getItem("xm.dnloi")||"";sessionStorage.removeItem("xm.dnloi");}catch(e){}
+  $("#dn-loi").textContent=loi;
+  setTimeout(()=>$("#dn-tk").focus(),60);
+}
+async function thuDangNhap(){
+  const tk=$("#dn-tk").value.trim(), mk=$("#dn-mk").value;
+  if(!tk||!mk){$("#dn-loi").textContent="Nhập tài khoản và mật khẩu.";return;}
+  const nut=$("#dn-go"); nut.disabled=true; nut.textContent="Đang kiểm tra…"; $("#dn-loi").textContent="";
+  try{
+    const r=await fetch("/api/sheet",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({action:"dangnhap",taiKhoan:tk,matKhau:mk})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.phien)throw new Error(d.error||("Lỗi "+r.status));
+    luuPhien(d.phien,d.nv); $("#dn-mk").value="";
+    vaoApp();
+  }catch(e){
+    $("#dn-loi").textContent=String((e&&e.message)||e)==="Failed to fetch"?"Không có mạng. Thử lại nhé.":String((e&&e.message)||e);
+    $("#dn-mk").value=""; $("#dn-mk").focus();
+  }finally{nut.disabled=false; nut.textContent="Đăng nhập";}
+}
+function apDungQuyen(){
+  document.querySelectorAll(".nb[data-v]").forEach(b=>b.hidden=!duocXem(b.dataset.v));
+  document.querySelectorAll(".srow[data-sv]").forEach(b=>b.hidden=!duocXem(b.dataset.sv));
+  document.querySelectorAll(".tb[data-tv]").forEach(b=>b.hidden=!duocXem(b.dataset.tv));
+  document.querySelectorAll(".grp").forEach(g=>{let n=g.nextElementSibling, co=false;
+    while(n&&!n.classList.contains("grp")&&!n.classList.contains("navsp")){if(n.matches(".nb[data-v]")&&!n.hidden)co=true;n=n.nextElementSibling;}
+    g.hidden=!co;});
+  $("#ai-ten").textContent=nguoiDung?nguoiDung.ten:"";
+  $("#ai-quyen").textContent=nguoiDung?nguoiDung.quyen:"";
+  $("#sheet-ai").textContent=nguoiDung?"Đăng xuất ("+nguoiDung.ten+")":"Đăng xuất";
+}
+function vaoApp(){
+  document.body.classList.remove("chua-dn"); $("#dn").hidden=true;
+  nvDangNhap=nguoiDung.ten; apDungQuyen();
+  let v="kitchen"; try{v=localStorage.getItem("xm.v")||"kitchen";}catch(e){}
+  go(duocXem(v)?v:"kitchen");
+  if(!daVaoApp){daVaoApp=true; ketNoi(); docNhanSu(false);}
+  kiemPhien();
+}
+/* Kiem lai phien voi may chu (nguoi bi xoa / doi quyen trong sheet) va gia han them 7 ngay. */
+async function kiemPhien(){
+  try{const r=await apiSheet("/api/sheet?action=toi",{cache:"no-store"});
+    if(!r.ok)return; const d=await r.json();
+    const cu=nguoiDung&&nguoiDung.quyen;
+    if(d.phien)luuPhien(d.phien,d.nv);
+    if(nguoiDung&&cu!==nguoiDung.quyen){apDungQuyen(); go("kitchen");}
+  }catch(e){}
+}
+function dangXuat(loi){
+  try{localStorage.removeItem("xm.phien");if(loi)sessionStorage.setItem("xm.dnloi",loi);}catch(e){}
+  location.reload();
 }
 
 /* ===================== KHỞI ĐỘNG ===================== */
@@ -2357,33 +3759,15 @@ function bind(){
   $("#theme-btn").onclick=()=>
     doiMau(document.documentElement.getAttribute("data-theme")!=="dark");
   document.querySelectorAll(".nb[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
-  $("#pin-go").onclick=thuPin;
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
-  $("#pin").addEventListener("keydown",e=>{if(e.key==="Enter")thuPin();});
 
-  $("#t-add").onclick=()=>{
-    const ten=$("#t-name").value.trim(); if(!ten){toast("Chưa nhập việc");return;}
-    const id="k"+Date.now().toString(36);
-    const t={id,ten,giaoCho:$("#t-who").value||"",uuTien:$("#t-pri").value,
-             trangThai:"cho",han:ngayVN(),tao:Date.now()};
-    S.tasks.push(t);$("#t-name").value="";renderHome();ghi("tasks/"+id,t);};
-  $("#t-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#t-add").click();});
 
-  $("#n-add").onclick=()=>{
-    const s=$("#n-txt").value.trim(); if(!s){toast("Chưa nhập nội dung");return;}
-    const id="n"+Date.now().toString(36);
-    const n={id,noiDung:s,tu:$("#ck-who").value||"",luc:Date.now()};
-    S.notices.push(n);$("#n-txt").value="";renderNotices();ghi("notices/"+id,n);
-    toast("Đã gửi lên quản lý");};
-  $("#n-txt").addEventListener("keydown",e=>{if(e.key==="Enter")$("#n-add").click();});
+  $("#st-tai").onclick=()=>docNhanSu(true);
 
-  $("#ck-who").onchange=renderChecklist;
-
-  $("#st-add").onclick=()=>{
-    const ten=$("#st-name").value.trim(); if(!ten){toast("Chưa nhập tên");return;}
-    const id="e"+Date.now().toString(36);
-    const p={id,ten,vaiTro:$("#st-role").value};
-    S.staff.push(p);$("#st-name").value="";renderShift();dsNhanSu();ghi("staff/"+id,p);};
+  $("#cg-out").onclick=()=>dangXuat();
+  $("#dx-btn").onclick=()=>dangXuat();
+  $("#sheet-dx").onclick=()=>dangXuat();
+  $("#dn-form").addEventListener("submit",e=>{e.preventDefault();thuDangNhap();});
 
   $("#k-add").onclick=()=>{
     const ten=$("#k-ten").value.trim(); if(!ten){toast("Chưa nhập tên nguyên liệu");return;}
@@ -2409,22 +3793,16 @@ function bind(){
     doiMau(document.documentElement.getAttribute("data-theme")!=="dark"); dongSheet();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape")dongSheet();});
 
-  $("#s-tabs").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>tabBanGo(b.dataset.st));
-  $("#s-ngay").onchange=renderSale;
-  $("#s-doc").onclick=docBillTay;
-  $("#s-ai").onclick=docBillAI;
-  $("#s-clear").onclick=()=>{
-    const ngay=ngayBan();
-    if(!Object.keys(banNgay(ngay)).length){toast("Ngày này chưa có số nào");return;}
-    luuBan(ngay,{}); veLaiBan(); toast("Đã xoá số bán ngày "+ngay.slice(8,10)+"/"+ngay.slice(5,7));};
-  $("#s-csv").onchange=async e=>{
-    const f=e.target.files&&e.target.files[0]; if(!f)return;
-    try{
-      const o=docHoaDon(await f.text());
-      if(!Object.keys(o).length)toast("File không khớp món nào trong menu");
-      else apDungBan(o,"File "+f.name);
-    }catch(err){toast("Không đọc được file này");}
-    e.target.value="";};
+  $("#b-tabs").querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>tabBepGo(b.dataset.bt));
+  $("#mn-tim").addEventListener("input",renderMenu);
+  $("#mn-gio").onclick=moGio;
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#mn-modal").hidden)dongModal();});
+  $("#qt-ca").onchange=renderQuyTrinh;
+  $("#sc-tim").addEventListener("input",renderSoChe);
+  $("#ph-ngay").value=ngayVN();
+  $("#ph-ngay").onchange=renderPhieu;
+  $("#ph-cu").onchange=renderPhieu;
+
 
   $("#k-ngay").onchange=renderKho;
   $("#k-copy").onclick=()=>{
@@ -2451,7 +3829,6 @@ function bind(){
 
   const v=gioVN().d;
   $("#k-ngay").value=ngayVN();
-  $("#s-ngay").value=ngayVN();
   $("#w-date").value=v.toISOString().slice(0,10);
   $("#w-time").value="11:00";
 }
@@ -2464,8 +3841,12 @@ function start(){
   let toi=false; try{toi=localStorage.getItem("xm.toi")==="1";}catch(e){}
   doiMau(toi);
   try{tabHienTai=localStorage.getItem("xm.t")||"trend";}catch(e){}
+  try{localStorage.removeItem("xm.nv");}catch(e){}
+  try{tabBep=localStorage.getItem("xm.bt")||"nay";}catch(e){}
   theoDoiCuon();
-  go("home");ketNoi();
+  /* Dong ho tren man Cham cong tu chay lai moi nua phut. */
+  setInterval(()=>{if(!$("#v-cong").hidden&&nguoiDung)renderCong();},30000);
+  if(napPhien())vaoApp(); else moDangNhap();
 }
 
 async function ketNoi(){
@@ -2482,36 +3863,40 @@ async function ketNoi(){
   const subD=(path,fn)=>{try{db.doc(path).onSnapshot(s=>{
     if(s.exists)fn(s.data());},()=>{});}catch(e){}};
 
-  try{const ms=await db.collection("menu").get();
-    if(!ms.empty){S.menu=ms.docs.map(d=>({id:d.id,...d.data()}));renderHome();}}catch(e){}
+  /* Menu lay tu code (MENU0), khong doc menu cu trong Firestore nua. */
 
   sub("posts",  v=>{S.posts=v;  if(!$("#p-posts").hidden)renderPosts(); if(!$("#p-cal").hidden)renderCal();});
-  sub("tasks",  v=>{S.tasks=v;  if(!$("#v-home").hidden)renderHome(); if(!$("#v-perf").hidden)renderPerf();});
-  sub("staff",  v=>{S.staff=v;  dsNhanSu(); if(!$("#v-shift").hidden)renderShift();});
-  sub("shifts", v=>{S.shifts=v; if(!$("#v-shift").hidden)renderShift(); if(!$("#v-perf").hidden)renderPerf();});
-  sub("notices",v=>{S.notices=v;if(!$("#v-home").hidden)renderNotices();});
+  sub("tasks",  v=>{S.tasks=v;  if(!anHien("#v-home"))renderHome(); if(!$("#v-perf").hidden)renderPerf();});
+  sub("staff",  v=>{S.staff=v;  staffDaNap=true; dsNhanSu(); if(!$("#v-shift").hidden)renderShift();
+                    if(!$("#v-cong").hidden)renderCong();});
+  sub("shifts", v=>{S.shifts=v; if(!$("#v-shift").hidden)renderShift();
+                    if(!$("#v-cong").hidden)renderCong(); if(!$("#v-perf").hidden)renderPerf();});
+  sub("notices",v=>{S.notices=v;if(!anHien("#v-home"))renderNotices();});
   sub("nhap",   v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.nhap=o;
-                    if(!$("#v-home").hidden)renderHome();
+                    if(!anHien("#v-home"))renderHome();
                     if(!$("#v-kitchen").hidden)renderKho();});
   sub("roster", v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.roster=o;
-                    if(!$("#v-home").hidden)renderAiLam();
+                    if(!anHien("#v-home"))renderAiLam();
                     if(!$("#v-shift").hidden)renderRoster();});
   sub("combos", v=>{S.combos=v; if(!$("#v-cyo").hidden)renderCyoCombo();});
   sub("sales",  v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.ban=o;
-                    if(!$("#v-home").hidden)renderHome();
-                    if(!$("#v-sale").hidden)renderSale();
+                    if(!anHien("#v-home"))renderHome();
+                    if(!anHien("#v-sale"))renderSale();
                     if(!$("#v-kitchen").hidden)renderKho();});
   sub("stock",  v=>{if(v.length){S.kho=v;
-                    if(!$("#v-home").hidden)renderHome();
+                    if(!anHien("#v-home"))renderHome();
                     if(!$("#v-kitchen").hidden)renderKho();}});
   sub("checks", v=>{const o={};v.forEach(x=>{const {id,...r}=x;o[id]=r;});S.checks=o;
-                    if(!$("#v-home").hidden)renderChecklist();});
+                    if(!anHien("#v-home"))renderChecklist();});
+  sub("qtca",   v=>{const o={};v.forEach(x=>{const {id,...r}=x;o[id]=r;});S.qtca=o;
+                    if(!$("#v-kitchen").hidden&&tabBep==="ca")renderQuyTrinh();});
+  sub("phieu",  v=>{const o={};v.forEach(x=>{const {id,...r}=x;o[id]=r;});S.phieu=o;
+                    if(!$("#v-kitchen").hidden&&tabBep==="phieu")renderPhieu();});
 
-  subD("state/today", d=>{if(d.wx&&d.wx!==S.wx){S.wx=d.wx;if(!$("#v-home").hidden)renderHome();}});
+  subD("state/today", d=>{if(d.wx&&d.wx!==S.wx){S.wx=d.wx;if(!anHien("#v-home"))renderHome();}});
   subD("state/trends",d=>{if(Array.isArray(d.list)){S.trends=d.list;
                           if(!$("#p-trend").hidden)renderTrend();}});
   subD("state/sauces",d=>{S.sauceOff=d||{};if(!$("#v-kitchen").hidden)renderKitchen();});
-  try{const p=await db.doc("state/pin").get(); if(p.exists)S.pin=(p.data()||{}).pin||null;}catch(e){}
 }
 
 start();
