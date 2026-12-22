@@ -602,6 +602,18 @@ tbody tr:first-child td{border-top:0}
 .rn-d small.cho{color:#B5651D}
 .rn-c{display:flex;flex-wrap:wrap;gap:6px}
 .rn-c button.chip{border:1px solid var(--line)}
+.lt-nhom.rg{grid-column:1/-1}
+.lt-ca.rieng{border-left-color:#5B8DEF;background:#EAF1FD}
+.rn-c button.chip.gio.on{background:#EAF1FD;color:#1E3A8A;border-color:#9DB8F2}
+.rn-gio{display:flex;align-items:center;gap:6px;flex-basis:100%;margin-top:2px;font-size:13px;color:var(--ink-3)}
+.rn-gio input[type=time]{width:auto;min-width:112px;min-height:36px;padding:6px 10px}
+.rt td{vertical-align:top}
+.rt .rt-o{font-size:11.5px;line-height:1.35;white-space:normal;min-width:84px}
+.rt .rt-o span{display:inline-block;margin:0 3px 3px 0;padding:1px 6px;border-radius:6px;background:var(--sunk)}
+.rt .rt-o span.g{background:#EAF1FD;color:#1E3A8A}
+.rt .rt-o span.n{color:var(--ink-3)}
+.rt .rt-o.chua{color:var(--ink-3)}
+.rt td.qua{opacity:.45}
 .rn-c button.chip.nghi.on{background:var(--sunk);color:var(--ink-2);border-color:var(--line)}
 .rn.qua{opacity:.45}
 .rn-nut{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -837,7 +849,7 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
       <div class="stack">
         <div id="lich-tong"></div>
         <div class="card">
-          <div class="lbl">Lịch làm việc</div>
+          <div class="lbl">Lịch rảnh nhân viên gửi</div>
           <div class="fr" style="margin:-4px 0 12px;align-items:center">
             <button class="btn sm" id="r-prev">← Tuần trước</button>
             <span id="r-range" style="font-size:12.5px;color:var(--ink-2);font-weight:600"></span>
@@ -846,11 +858,7 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
           </div>
           <div class="tw"><div id="roster"></div></div>
           <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
-            Bấm vào ô để đổi: Sáng → Chiều → Cả ngày → Nghỉ → bỏ trống.</p>
-        </div>
-        <div class="card">
-          <div class="lbl">Chấm ca hôm nay</div>
-          <div id="clock"></div>
+            Mỗi người tự gửi lịch rảnh ở mục Chấm công và chỉ thấy phần của mình. Ô trống là chưa gửi. Ô xanh là giờ riêng. Xếp ca ở tab Xếp lịch trong sheet.</p>
         </div>
         <div class="g2">
           <div class="card">
@@ -2830,6 +2838,9 @@ async function layLich(ten,ep){
 /* Lich ranh: nhan vien tu bao ngay nao, ca nao minh ranh (toi da 6 tuan toi).
    Quan ly bam "Xep tu dong" trong sheet: chi nguoi da bao ranh moi duoc xep vao ca do. */
 let ranhNV={ten:null,da:{},luc:0,loi:"",dangTai:false}, ranhSua={}, tuanRanh=0;
+/* Giờ riêng trong lịch rảnh: một mục dạng "11:00-18:00" nằm chung danh sách với tên ca. */
+const laGio=c=>/^\d\d:\d\d-\d\d:\d\d$/.test(String(c||""));
+let ranhMoGio={}, ranhGioTam={};
 const TUAN_RANH_MAX=5;
 async function layRanh(ten,ep){
   if(!ep&&ranhNV.ten===ten&&Date.now()-ranhNV.luc<5*60e3)return;
@@ -2862,10 +2873,14 @@ function veRanh(nv){
   const dong=ngay.map(n=>{
     const qua=n<hom, v=ranhCua(nv.ten,n)||[], daGui=ranhNV.ten===nv.ten&&ranhNV.da[n]!==undefined, sua=ranhSua[n]!==undefined;
     const tt=sua?'<small class="cho">chưa gửi</small>':daGui?'<small>đã gửi</small>':"";
+    const g=v.find(laGio)||"", moGio=!!g||ranhMoGio[n], tam=ranhGioTam[n]||{tu:g.slice(0,5),den:g.slice(6)};
     return `<div class="rn${qua?" qua":""}"><div class="rn-d">${thuVN(n)} ${dm(n)}${qua?"":tt}</div>
       <div class="rn-c">${qua?'<span style="font-size:12.5px;color:var(--ink-3);padding-top:6px">đã qua</span>'
         :ca.map(c=>`<button class="chip${v.includes(c)?" on":""}" data-rn="${n}" data-rc="${esc(c)}">${esc(c)}</button>`).join("")
-         +`<button class="chip nghi${(daGui||sua)&&!v.length?" on":""}" data-rn="${n}" data-rc="">Nghỉ</button>`}</div></div>`;}).join("");
+         +`<button class="chip gio${moGio?" on":""}" data-rn="${n}" data-rg="1">Giờ riêng</button>`
+         +`<button class="chip nghi${(daGui||sua)&&!v.length?" on":""}" data-rn="${n}" data-rc="">Nghỉ</button>`
+         +(moGio?`<div class="rn-gio">Từ <input type="time" data-rgt="${n}" data-p="tu" value="${esc(tam.tu||"")}" aria-label="Rảnh từ">
+             đến <input type="time" data-rgt="${n}" data-p="den" value="${esc(tam.den||"")}" aria-label="Rảnh đến"></div>`:"")}</div></div>`;}).join("");
   const tt=ranhNV.dangTai&&ranhNV.ten!==nv.ten?"Đang tải…":ranhNV.loi?"Chưa đọc được lịch rảnh đã gửi. "+ranhNV.loi:"";
   return `<div class="card"><div class="lt-dau"><div class="lbl" style="margin:0">Lịch rảnh của bạn</div>
       <div class="lt-nut"><button data-rt="-1" aria-label="Tuần trước"${tuanRanh<=0?" disabled":""}>‹</button>
@@ -2875,7 +2890,7 @@ function veRanh(nv){
     <div style="margin-top:6px">${dong}</div>
     <div class="rn-nut"><button class="btn sm" data-rall="1" type="button">Rảnh hết cả tuần</button>
       <button class="btn pri" id="rn-gui" type="button"${chuaGui?"":" disabled"}>Gửi lịch rảnh</button></div>
-    <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0">Bấm chọn ca bạn làm được mỗi ngày, rồi bấm Gửi. Quản lý xếp lịch dựa trên lịch rảnh này — chưa gửi thì chưa được xếp ca.</p>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0">Bấm chọn ca bạn làm được mỗi ngày. Chỉ làm được trong một khoảng giờ thì bấm Giờ riêng rồi chọn từ mấy giờ đến mấy giờ. Xong bấm Gửi. Quản lý xếp lịch dựa trên lịch rảnh này, chưa gửi thì chưa được xếp ca.</p>
   </div>`;
 }
 async function guiRanh(){
@@ -2897,12 +2912,30 @@ document.addEventListener("click",e=>{
   const t=e.target.closest&&e.target.closest("[data-rn],[data-rt],[data-rall],#rn-gui"); if(!t||t.disabled)return;
   const ten=nvDangNhap; if(!ten)return;
   if(t.id==="rn-gui"){guiRanh();return;}
+  if(t.dataset.rg){const n=t.dataset.rn, v=(ranhCua(ten,n)||[]).slice();
+    if(v.some(laGio)||ranhMoGio[n]){ranhSua[n]=v.filter(c=>!laGio(c)); ranhMoGio[n]=false; delete ranhGioTam[n];}
+    else ranhMoGio[n]=true;
+    renderCong(); return;}
   if(t.dataset.rt){tuanRanh=Math.max(0,Math.min(TUAN_RANH_MAX,tuanRanh+(+t.dataset.rt)));}
   else if(t.dataset.rall){const hom=ngayVN(), ca=caCuaToi(timNV(ten)||{});
     tuanRanhNgay().filter(n=>n>=hom).forEach(n=>{ranhSua[n]=ca.slice();});}
   else{const n=t.dataset.rn, c=t.dataset.rc, v=(ranhCua(ten,n)||[]).slice();
-    if(!c)ranhSua[n]=[]; else {const i=v.indexOf(c); if(i>=0)v.splice(i,1); else v.push(c); ranhSua[n]=v;}}
+    if(!c){ranhSua[n]=[]; ranhMoGio[n]=false; delete ranhGioTam[n];}
+    else {const i=v.indexOf(c); if(i>=0)v.splice(i,1); else v.push(c); ranhSua[n]=v;}}
   renderCong();
+});
+/* Chọn giờ riêng: đủ cả "từ" và "đến" thì mới ghi vào lịch rảnh của ngày đó. */
+document.addEventListener("change",e=>{
+  const t=e.target.closest&&e.target.closest("[data-rgt]"); if(!t)return;
+  const ten=nvDangNhap; if(!ten)return;
+  const n=t.dataset.rgt, tam=ranhGioTam[n]=ranhGioTam[n]||{};
+  tam[t.dataset.p]=t.value;
+  if(tam.tu&&tam.den){
+    if(tam.tu===tam.den){toast("Giờ bắt đầu và kết thúc trùng nhau");return;}
+    const v=(ranhCua(ten,n)||[]).filter(c=>!laGio(c));
+    ranhSua[n]=v.concat([tam.tu+"-"+tam.den]);
+    renderCong();
+  }
 });
 
 function veLichNV(ten){
@@ -2971,14 +3004,16 @@ function veLichTong(toi){
     const ca=(theoNgay[n]||[]).slice().sort((a,b)=>
       ((a.thu===undefined?99:a.thu)-(b.thu===undefined?99:b.thu))||String(a.vao).localeCompare(String(b.vao)));
     const dong=c=>{
-      const ng=c.nguoi||[], thieu=Math.max(0,(+c.can||0)-ng.length), pt=c.loai==="Part-time";
-      return `<div class="lt-ca${pt?" pt":""}${ng.length?"":" trong"}${thieu?" thieu":""}">
+      const ng=c.nguoi||[], thieu=Math.max(0,(+c.can||0)-ng.length), pt=c.loai==="Part-time", rieng=c.loai==="Riêng";
+      return `<div class="lt-ca${pt?" pt":""}${rieng?" rieng":""}${ng.length?"":" trong"}${thieu?" thieu":""}">
         <b>${esc(c.ca)}</b> <span>${esc(c.vao)}–${esc(c.ra)}</span>${thieu?`<span class="th">thiếu ${thieu}</span>`:""}
         <div>${ng.length?ng.map(ten).join(", "):"—"}</div></div>`;};
     /* Nhom full-time o tren (dien thoai: cot trai), part-time o duoi (dien thoai: cot phai). */
-    const ft=ca.filter(c=>c.loai!=="Part-time"), pt=ca.filter(c=>c.loai==="Part-time");
+    const ft=ca.filter(c=>c.loai!=="Part-time"&&c.loai!=="Riêng"), pt=ca.filter(c=>c.loai==="Part-time"),
+          rg=ca.filter(c=>c.loai==="Riêng");
     return (ft.length?`<div class="lt-nhom">${ft.map(dong).join("")}</div>`:"")+
-           (pt.length?`<div class="lt-nhom">${pt.map(dong).join("")}</div>`:"");
+           (pt.length?`<div class="lt-nhom">${pt.map(dong).join("")}</div>`:"")+
+           (rg.length?`<div class="lt-nhom rg">${rg.map(dong).join("")}</div>`:"");
   }
   let tt="";
   if(!L.ds.length&&L.dangTai)tt="Đang tải lịch…";
@@ -3094,8 +3129,7 @@ async function goCa(id){
 function veBangCham(body,nv){
   layLich(nv.ten); layLichTong(); layRanh(nv.ten);
   const lg=luongGio(nv.ten), gt=gioThangNay(nv.ten), mo=caChuaKet(nv.ten);
-  $("#cg-sub").textContent=nv.ten+(nv.vaiTro?" · "+nv.vaiTro:"")+
-    (lg?" · "+tienVN(lg)+"/giờ":" · quản lý chưa đặt lương/giờ");
+  $("#cg-sub").textContent=nv.ten+(nv.vaiTro?" · "+nv.vaiTro:"");
 
   const ngayForm=mo?mo.ngay:ngayVN();
   const gVao=nhapCa?nhapCa.vao:(mo?mo.vao:""), gRa=nhapCa?nhapCa.ra:"";
@@ -3170,20 +3204,6 @@ function renderShift(){
   const dangCa=S.shifts.filter(s=>s.ngay===hom&&!s.ra);
   $("#s-sub").textContent=`${S.staff.length} nhân sự · ${dangCa.length} người đang trong ca`;
 
-  $("#clock").innerHTML=S.staff.length?S.staff.map(p=>{
-    const mo=S.shifts.find(s=>s.ngay===hom&&s.staff===p.ten&&!s.ra);
-    return `<div class="mrow"><div class="nm">${esc(p.ten)}
-      <small>${esc(p.vaiTro)}${mo?" · vào lúc "+esc(mo.vao):""}</small></div>
-      ${mo?`<span class="st good">Đang làm</span>
-            <button class="btn sm" data-out="${esc(mo.id)}">Kết ca</button>`
-          :`<button class="btn sm pri" data-in="${esc(p.ten)}">Vào ca</button>`}</div>`;
-  }).join(""):'<div class="empty">Chưa có nhân sự. Thêm ở ô bên phải.</div>';
-
-  $("#clock").querySelectorAll("[data-in]").forEach(b=>b.onclick=()=>{
-    moCa(b.dataset.in);renderShift();});
-  $("#clock").querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>{
-    dongCa(b.dataset.out);renderShift();});
-
   const ds=[...S.shifts].sort((a,b)=>(b.ngay+b.vao).localeCompare(a.ngay+a.vao)).slice(0,25);
   $("#shifts").innerHTML=ds.length?`<table><thead><tr>
     <th>Ngày</th><th>Người</th><th>Vào</th><th>Ra</th><th class="num">Giờ</th>
@@ -3216,36 +3236,41 @@ function ngay7(bat){return [...Array(7)].map((_,i)=>{
   const d=new Date(bat); d.setDate(d.getDate()+i);
   return d.toISOString().slice(0,10);});}
 
+/* Bang lich ranh moi nguoi da gui (chi quan ly xem), theo tuan. */
+let ranhTat={tu:"",ds:[],luc:0,loi:"",dangTai:false};
+async function layRanhTat(tu,den,ep){
+  if(!ep&&ranhTat.tu===tu&&Date.now()-ranhTat.luc<2*60e3)return;
+  ranhTat={tu,ds:ranhTat.tu===tu?ranhTat.ds:[],luc:Date.now(),loi:"",dangTai:true};
+  try{
+    const r=await apiSheet("/api/sheet?action=ranhtat&tu="+tu+"&den="+den,{cache:"no-store"});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||r.status);
+    if(ranhTat.tu===tu)ranhTat.ds=d.ranh||[];
+  }catch(e){if(ranhTat.tu===tu)ranhTat.loi=String((e&&e.message)||e);}
+  if(ranhTat.tu===tu){ranhTat.dangTai=false; if(!$("#v-shift").hidden)renderRoster();}
+}
 function renderRoster(){
   if(!S.tuan)S.tuan=dauTuan(gioVN().d);
   const ds=ngay7(S.tuan), hom=ngayVN();
   $("#r-range").textContent=ds[0].slice(8,10)+"/"+ds[0].slice(5,7)+" → "+
                             ds[6].slice(8,10)+"/"+ds[6].slice(5,7);
+  if(!laQuanLy()){$("#roster").innerHTML="";return;}
+  layRanhTat(ds[0],ds[6]);
   if(!S.staff.length){
-    $("#roster").innerHTML='<div class="empty">Chưa có nhân sự. Thêm người ở ô bên dưới rồi xếp ca.</div>';
+    $("#roster").innerHTML='<div class="empty">Chưa có nhân sự trong sheet.</div>';
     return;}
-  $("#roster").innerHTML=`<table><thead><tr><th>Nhân sự</th>`+
-    ds.map((d,i)=>`<th class="num" style="${d===hom?"color:var(--accent)":""}">${THU[i]}<br>
+  const theo={}; (ranhTat.tu===ds[0]?ranhTat.ds:[]).forEach(x=>{theo[x.ngay+"|"+khoaTen(x.ten)]=x;});
+  const o=(p,d)=>{const x=theo[d+"|"+khoaTen(p.ten)];
+    if(!x)return `<div class="rt-o chua">${ranhTat.dangTai&&ranhTat.tu===ds[0]?"…":"—"}</div>`;
+    if(!x.ca.length)return '<div class="rt-o"><span class="n">Nghỉ</span></div>';
+    return `<div class="rt-o">${x.ca.map(c=>`<span${laGio(c)?' class="g"':""}>${esc(laGio(c)?c.replace("-","–"):c)}</span>`).join("")}</div>`;};
+  $("#roster").innerHTML=(ranhTat.loi&&ranhTat.tu===ds[0]?`<div class="empty" style="padding:10px">Chưa đọc được lịch rảnh. ${esc(ranhTat.loi)}</div>`:"")+
+    `<table class="rt"><thead><tr><th>Nhân sự</th>`+
+    ds.map((d,i)=>`<th style="${d===hom?"color:var(--accent)":""}">${THU[i]}<br>
       <span style="font-weight:400;font-size:10px">${d.slice(8,10)}/${d.slice(5,7)}</span></th>`).join("")+
     `</tr></thead><tbody>`+
     S.staff.map(p=>`<tr><td style="white-space:nowrap">${esc(p.ten)}<br>
-      <span style="font-size:10.5px;color:var(--ink-3)">${esc(p.vaiTro)}</span></td>`+
-      ds.map(d=>{const ca=(S.roster[d]||{})[p.ten]||"";
-        const [,nhan,mau]=CA[ca]||["","",""];
-        return `<td class="num"><button class="btn sm" data-rc="${esc(d)}|${esc(p.ten)}"
-          style="min-width:64px;${ca?"":"opacity:.45"}">${
-          ca?`<span class="st ${mau}">${nhan}</span>`:"+"}</button></td>`;}).join("")+
-      `</tr>`).join("")+`</tbody></table>`;
-
-  $("#roster").querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{
-    const [d,ten]=b.dataset.rc.split("|");
-    const cur=(S.roster[d]||{})[ten]||"";
-    const next=VONG[(VONG.indexOf(cur)+1)%VONG.length];
-    const o={...(S.roster[d]||{})};
-    if(next)o[ten]=next; else delete o[ten];
-    S.roster[d]=o; renderRoster();
-    if(!anHien("#v-home"))renderAiLam();
-    ghi("roster/"+d,o);});
+      <span style="font-size:10.5px;color:var(--ink-3)">${esc(p.vaiTro||"")}</span></td>`+
+      ds.map(d=>`<td class="${d<hom?"qua":""}">${o(p,d)}</td>`).join("")+`</tr>`).join("")+`</tbody></table>`;
 }
 
 function renderAiLam(){
