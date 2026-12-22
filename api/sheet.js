@@ -144,11 +144,25 @@ export default async function handler(req, res) {
         res.status(200).json(await goiScript(url, token, { get: { action: "ranh", ten } }));
         return;
       }
+      if (a === "ranhtat") {
+        /* Lịch rảnh của mọi người trong một khoảng ngày: chỉ quản lý xem. */
+        const tu = String(req.query.tu || ""), den = String(req.query.den || "");
+        if (!laQL) {
+          res.status(403).json({ error: "Chỉ quản lý xem được lịch rảnh của mọi người" });
+          return;
+        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(tu) || !/^\d{4}-\d{2}-\d{2}$/.test(den)) {
+          res.status(400).json({ error: "Ngày không hợp lệ" });
+          return;
+        }
+        res.status(200).json(await goiScript(url, token, { get: { action: "ranhtat", tu, den } }));
+        return;
+      }
       if (a === "lichtong") {
         res.status(200).json(await goiScript(url, token, { get: { action: "lichtong" } }));
         return;
       }
-      res.status(400).json({ error: "GET chỉ hỗ trợ action=toi, nhansu, lich, lichtong hoặc ranh" });
+      res.status(400).json({ error: "GET chỉ hỗ trợ action=toi, nhansu, lich, lichtong, ranh hoặc ranhtat" });
       return;
     }
 
