@@ -705,7 +705,7 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
         <button data-bt="soche">Sơ chế</button>
         <button data-bt="congthuc">Công thức</button>
         <button data-bt="phieu">Phiếu sơ chế</button>
-        <button data-bt="kho">Sốt & nguyên liệu</button>
+        <button data-bt="kho">Sốt</button>
       </div>
 
       <div class="stack" id="b-nay">
@@ -725,32 +725,6 @@ body.chua-dn .app,body.chua-dn .tabbar,body.chua-dn .topbar,body.chua-dn .sheet,
             <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
               Bấm để đánh dấu đã hết.</p>
           </div>
-        <div class="card">
-          <div class="lbl">Nhập nguyên liệu trong ngày</div>
-          <div class="fr" style="margin:-4px 0 12px">
-            <div class="fl" style="max-width:170px"><label for="k-ngay">Ngày</label>
-              <input type="date" id="k-ngay"></div>
-            <button class="btn sm" id="k-copy">Chép số hôm qua</button>
-          </div>
-          <div class="tw"><div id="kho"></div></div>
-          <div class="fr" style="margin-top:12px">
-            <div class="fl"><label for="k-ten">Nguyên liệu</label>
-              <input type="text" id="k-ten" placeholder="Ví dụ: Đá viên"></div>
-            <div class="fl" style="max-width:80px"><label for="k-dv">Đơn vị</label>
-              <input type="text" id="k-dv" placeholder="kg"></div>
-            <div class="fl" style="max-width:86px"><label for="k-ton">Tồn</label>
-              <input type="number" id="k-ton" step="0.1" placeholder="0"></div>
-            <div class="fl" style="max-width:108px"><label for="k-dm">Dùng/ngày</label>
-              <input type="number" id="k-dm" step="0.1" placeholder="0"></div>
-            <div class="fl" style="max-width:112px"><label for="k-ms">Dùng/suất</label>
-              <input type="number" id="k-ms" step="0.01" placeholder="0"></div>
-            <div class="fl" style="max-width:126px"><label for="k-dong">Phục vụ</label>
-              <select id="k-dong"><option value="chung">Dùng chung</option>
-                <option value="salad">Salad</option><option value="bowl">Bowl</option>
-                <option value="smoothie">Smoothie</option></select></div>
-            <button class="btn pri" id="k-add">Thêm</button>
-          </div>
-        </div>
       </div>
 
       <div class="stack" id="b-ca" hidden>
@@ -2310,49 +2284,6 @@ function renderSotKho(){
   $("#sauces").querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{
     S.sauceOff[b.dataset.sc]=!S.sauceOff[b.dataset.sc];
     renderSotKho();ghi("state/sauces",S.sauceOff);});
-  renderKho();
-}
-
-function renderKho(){
-  const ngay=$("#k-ngay").value||ngayVN();
-  const {h}=gioVN(); const[kg]=khungGio(h);
-  const d=chamDiem(S.wx,kg,offMap());
-  const ds=tinhKho(d,ngay);
-  const NH={thieu:["crit","Thiếu"],sat:["warn","Vừa đủ"],ok:["good","Đủ"],chua:["idle","Chưa nhập"]};
-  const n=soNhap(ngay);
-  $("#kho").innerHTML=ds.length?`<table><thead><tr>
-    <th>Nguyên liệu</th><th>Phục vụ</th><th class="num">Nhập trong ngày</th>
-    <th class="num">Cần</th><th>Tình trạng</th><th></th>
-    </tr></thead><tbody>`+ds.map(k=>{
-      const [c,nh]=NH[k.tt];
-      return `<tr>
-        <td>${esc(k.ten)}<br><span style="font-size:10.5px;color:var(--ink-3)">thường dùng ~${
-          k.dinhMuc}${esc(k.donVi)}/ngày</span></td>
-        <td style="color:var(--ink-2)">${DONG_NHAN[k.dong]||k.dong}</td>
-        <td class="num"><input type="number" step="0.1" placeholder="0"
-            value="${k.nhap===null?"":k.nhap}" data-kt="${esc(k.id)}"
-            style="width:74px;text-align:right;padding:4px 7px">
-          <span style="font-size:11px;color:var(--ink-3)"> ${esc(k.donVi)}</span>${
-          k.that?`<br><span style="font-size:10.5px;color:var(--ink-3)">bán ${k.suat} suất → dùng ~${
-            k.daDung}, còn <b style="color:var(--${k.conLai<0?"crit":"ink-2"})">${
-            Math.max(0,k.conLai)}${esc(k.donVi)}</b>${
-            k.conLai<0?" (vượt "+Math.abs(k.conLai)+")":""}</span>`:""}</td>
-        <td class="num">${k.that?k.conCan:k.can}${esc(k.donVi)}${
-          k.that?'<br><span style="font-size:10.5px;color:var(--ink-3)">từ giờ tới hết ngày</span>':""}</td>
-        <td><span class="st ${c}">${nh}</span>${
-          k.thieu>0?` <span style="font-size:11px;color:var(--crit)">−${k.thieu}${esc(k.donVi)}</span>`:""}</td>
-        <td class="num"><button class="btn sm" data-kx="${esc(k.id)}">Xoá</button></td></tr>`;
-    }).join("")+"</tbody></table>"
-    :'<div class="empty">Chưa có nguyên liệu nào. Thêm bên dưới để cảnh báo bếp tính được.</div>';
-
-  $("#kho").querySelectorAll("[data-kt]").forEach(el=>el.onchange=()=>{
-    const o={...soNhap(ngay)};
-    if(el.value==="")delete o[el.dataset.kt]; else o[el.dataset.kt]=+el.value||0;
-    S.nhap[ngay]=o; ghi("nhap/"+ngay,o);
-    // ve lai sau khi thoat event, tranh xoa DOM dang focus
-    setTimeout(()=>{renderKho(); if(!anHien("#v-home"))renderHome();},0);});
-  $("#kho").querySelectorAll("[data-kx]").forEach(b=>b.onclick=()=>{
-    S.kho=S.kho.filter(x=>x.id!==b.dataset.kx); renderKho(); xoa("stock/"+b.dataset.kx);});
 }
 
 /* ===================== TỰ CHỌN MÓN =====================
@@ -3130,7 +3061,7 @@ async function goCa(id){
 
 function veBangCham(body,nv){
   layLich(nv.ten); layLichTong(); layRanh(nv.ten);
-  const lg=luongGio(nv.ten), gt=gioThangNay(nv.ten), mo=caChuaKet(nv.ten);
+  const mo=caChuaKet(nv.ten);
   $("#cg-sub").textContent=nv.ten+(nv.vaiTro?" · "+nv.vaiTro:"");
 
   const ngayForm=mo?mo.ngay:ngayVN();
@@ -3175,12 +3106,6 @@ function veBangCham(body,nv){
               :`<button class="btn sm" data-go="${esc(s.id)}" style="white-space:nowrap">Gỡ</button>`}</td></tr>`).join("")+
           "</tbody></table></div>"
          :'<div class="empty" style="padding:14px">Hôm nay chưa điền ca nào.</div>'}</div>
-      <div class="card"><div class="lbl">Tháng này</div>
-        <div class="mrow"><div class="nm">Tổng giờ</div><b>${gt.toFixed(1)}</b></div>
-        <div class="mrow"><div class="nm">Tạm tính tiền công</div>
-          <b>${lg?esc(tienVN(gt*lg)):"—"}</b></div>
-        <p style="font-size:11.5px;color:var(--ink-3);margin:11px 0 0">
-          Số tạm tính. Số chốt trả lương do quản lý gửi.</p></div>
     </div>`;
 
   const giu=()=>{nhapCa={vao:$("#cg-vao").value,ra:$("#cg-ra").value};};
@@ -3531,17 +3456,6 @@ function bind(){
   $("#sheet-dx").onclick=()=>dangXuat();
   $("#dn-form").addEventListener("submit",e=>{e.preventDefault();thuDangNhap();});
 
-  $("#k-add").onclick=()=>{
-    const ten=$("#k-ten").value.trim(); if(!ten){toast("Chưa nhập tên nguyên liệu");return;}
-    const id="nl"+Date.now().toString(36);
-    const k={id,ten,donVi:$("#k-dv").value.trim()||"kg",
-             ton:+$("#k-ton").value||0, dinhMuc:+$("#k-dm").value||0,
-             moiSuat:+$("#k-ms").value||0, dong:$("#k-dong").value};
-    S.kho.push(k);
-    ["#k-ten","#k-dv","#k-ton","#k-dm","#k-ms"].forEach(i=>$(i).value="");
-    renderKho(); ghi("stock/"+id,k); toast("Đã thêm "+ten);};
-  $("#k-ten").addEventListener("keydown",e=>{if(e.key==="Enter")$("#k-add").click();});
-
   $("#r-prev").onclick=()=>{const d=new Date(S.tuan);d.setDate(d.getDate()-7);S.tuan=d;renderRoster();};
   $("#r-next").onclick=()=>{const d=new Date(S.tuan);d.setDate(d.getDate()+7);S.tuan=d;renderRoster();};
   $("#r-now").onclick =()=>{S.tuan=dauTuan(gioVN().d);renderRoster();};
@@ -3566,18 +3480,8 @@ function bind(){
   $("#ph-cu").onchange=renderPhieu;
 
 
-  $("#k-ngay").onchange=renderKho;
-  $("#k-copy").onclick=()=>{
-    const ngay=$("#k-ngay").value||ngayVN();
-    const d=new Date(ngay); d.setDate(d.getDate()-1);
-    const hq=d.toISOString().slice(0,10), o=soNhap(hq);
-    if(!Object.keys(o).length){toast("Hôm qua chưa nhập gì");return;}
-    S.nhap[ngay]={...o}; renderKho(); ghi("nhap/"+ngay,{...o});
-    toast("Đã chép số ngày "+hq.slice(8,10)+"/"+hq.slice(5,7));};
-
   $("#pf-range").onchange=renderPerf;
 
-  $("#k-ngay").value=ngayVN();
 }
 
 function start(){
@@ -3616,19 +3520,16 @@ async function ketNoi(){
                     if(!$("#v-cong").hidden)renderCong(); if(!$("#v-perf").hidden)renderPerf();});
   sub("notices",v=>{S.notices=v;if(!anHien("#v-home"))renderNotices();});
   sub("nhap",   v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.nhap=o;
-                    if(!anHien("#v-home"))renderHome();
-                    if(!$("#v-kitchen").hidden)renderKho();});
+                    if(!anHien("#v-home"))renderHome();});
   sub("roster", v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.roster=o;
                     if(!anHien("#v-home"))renderAiLam();
                     if(!$("#v-shift").hidden)renderRoster();});
   sub("combos", v=>{S.combos=v; if(!$("#v-cyo").hidden)renderCyoCombo();});
   sub("sales",  v=>{const o={};v.forEach(x=>{const{id,...r}=x;o[id]=r;});S.ban=o;
                     if(!anHien("#v-home"))renderHome();
-                    if(!anHien("#v-sale"))renderSale();
-                    if(!$("#v-kitchen").hidden)renderKho();});
+                    if(!anHien("#v-sale"))renderSale();});
   sub("stock",  v=>{if(v.length){S.kho=v;
-                    if(!anHien("#v-home"))renderHome();
-                    if(!$("#v-kitchen").hidden)renderKho();}});
+                    if(!anHien("#v-home"))renderHome();}});
   sub("checks", v=>{const o={};v.forEach(x=>{const {id,...r}=x;o[id]=r;});S.checks=o;
                     if(!anHien("#v-home"))renderChecklist();});
   sub("qtca",   v=>{const o={};v.forEach(x=>{const {id,...r}=x;o[id]=r;});S.qtca=o;
