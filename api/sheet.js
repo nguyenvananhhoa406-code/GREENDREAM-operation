@@ -159,7 +159,17 @@ export default async function handler(req, res) {
           res.status(403).json({ error: "Chỉ chấm công được cho chính mình" });
           return;
         }
-        res.status(200).json(await goiScript(url, token, { post: { action, ca } }));
+        res.status(200).json(await goiScript(url, token, { post: { action, ca, quanLy: laQL } }));
+        return;
+      }
+      if (action === "xoaca") {
+        const id = String(body.id || "").slice(0, 40);
+        const nhanVien = laQL ? String(body.nhanVien || "").slice(0, 80) : ai.ten;
+        if (!id || !nhanVien) {
+          res.status(400).json({ error: "Thiếu mã ca" });
+          return;
+        }
+        res.status(200).json(await goiScript(url, token, { post: { action, id, nhanVien, quanLy: laQL } }));
         return;
       }
       if (action === "ranh") {
@@ -187,7 +197,7 @@ export default async function handler(req, res) {
         res.status(200).json(await goiScript(url, token, { post: { action, phieu } }));
         return;
       }
-      res.status(400).json({ error: "action phải là 'dangnhap', 'ca', 'phieu' hoặc 'ranh'" });
+      res.status(400).json({ error: "action phải là 'dangnhap', 'ca', 'xoaca', 'phieu' hoặc 'ranh'" });
       return;
     }
 
